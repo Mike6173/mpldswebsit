@@ -109,7 +109,8 @@ export function Header({ areas }: { areas: NavArea[] }) {
   const active = (href: string) => pathname === href || (href !== "/" && pathname?.startsWith(href + "/"));
 
   return (
-    <header className={`sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${scrolled || open ? "bg-paper/80 shadow-[0_1px_0_rgba(15,17,21,0.08)] backdrop-blur-xl" : "bg-paper"}`}>
+    // No blur while the phone menu is open: backdrop-filter traps the fixed menu panel inside the header.
+    <header className={`sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${open ? "bg-paper shadow-[0_1px_0_rgba(15,17,21,0.08)]" : scrolled ? "bg-paper/80 shadow-[0_1px_0_rgba(15,17,21,0.08)] backdrop-blur-xl" : "bg-paper"}`}>
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <Link href="/" className="flex-shrink-0" aria-label={`${BRAND} home`}>
           <Logo className="text-[15px] sm:text-[17px]" />

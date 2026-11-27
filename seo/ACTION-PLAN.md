@@ -33,7 +33,7 @@
 
 - Can customers text (732) 533-8578? If yes, add "Call or text" and a text link like VS Home.
 - Is meeting in person around Monmouth County something you want to promise on every town page? (Currently yes.)
-- Do you want the 3-day automated SEO check-in (like Aqua-Pro) once Search Console is connected?
+- Daily automated SEO check-in is set up (scheduled task `mplds-seo-daily`, about 9:30 AM, since Nov 27, 2026). Runs only while the Claude app is open; missed runs start on next launch.
 
 ## Page strategy (added Nov 27, 2026)
 

@@ -47,14 +47,14 @@ export default function HomePage() {
             <RiseWords text="Digital services for small businesses." serifFrom={3} />
           </h1>
           <div className="anim-rise" style={{ animationDelay: "0.35s" }}>
-            <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-lg text-ink md:text-xl">
+            <ul className="mx-auto mt-8 flex max-w-3xl flex-col items-center justify-center gap-x-3 gap-y-2 text-lg text-ink sm:flex-row sm:flex-wrap md:text-xl">
               {[
                 { label: "Web design", href: "/services/web-design" },
                 { label: "Social media management", href: "/services/social-media" },
                 { label: "AI automation", href: "/services/tech-consulting" },
               ].map((s, i) => (
                 <li key={s.href} className="flex items-center gap-3">
-                  {i > 0 && <span className="size-1.5 rounded-full bg-ink/25" aria-hidden="true" />}
+                  {i > 0 && <span className="hidden size-1.5 rounded-full bg-ink/25 sm:block" aria-hidden="true" />}
                   <Link href={s.href} className="underline decoration-ink/20 underline-offset-[6px] transition-colors hover:decoration-ink">{s.label}</Link>
                 </li>
               ))}

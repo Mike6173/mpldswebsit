@@ -5,7 +5,7 @@ import { Reveal, Frame } from "@/components/motion";
 import { SERVICES } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Services: Websites, Social Media & AI in Marlboro, NJ",
+  title: "Services: Websites, Social Media & AI, Marlboro NJ",
   description:
     "Website and app development, social media posting and automation, and tech and AI consulting for small businesses in Marlboro, NJ. Video editing coming soon.",
   alternates: { canonical: "/services" },

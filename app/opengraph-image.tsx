@@ -10,11 +10,11 @@ export default function OgImage() {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#f5f5f3", color: "#0f1115", fontFamily: "sans-serif" }}>
         <div style={{ fontSize: 30, color: "#868b94", fontWeight: 600 }}>MPL Digital Services · Marlboro, NJ</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -3, lineHeight: 1.05 }}>Web design for small businesses</div>
-          <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -3, lineHeight: 1.05, color: "#4a4f58", fontStyle: "italic" }}>in Marlboro, NJ.</div>
+          <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -3, lineHeight: 1.05 }}>Digital services</div>
+          <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -3, lineHeight: 1.05, color: "#4a4f58", fontStyle: "italic" }}>for small businesses.</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 32 }}>
-          <span>Websites · Apps · Social media · AI help</span>
+          <span>Web design · Social media · AI automation</span>
           <span style={{ background: "#0f1115", color: "#fff", padding: "10px 26px", borderRadius: 999, fontWeight: 600 }}>(732) 533-8578</span>
         </div>
       </div>

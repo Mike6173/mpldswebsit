@@ -1,0 +1,284 @@
+// Industry pages, built around the real sites Mike has made.
+//   /services/web-design/<slug>   e.g. "Water Restoration Web Design"
+//   /services/social-media/<slug> e.g. "Social Media for Window Cleaning Companies"
+// Only describe what is visible on the live client sites. No results, numbers or claims
+// about running a client's social media unless Mike confirms it.
+
+import { SERVICE_PROJECTS, ECOMMERCE_PROJECTS, type Project } from "@/lib/site";
+
+const byName = (n: string): Project => [...SERVICE_PROJECTS, ...ECOMMERCE_PROJECTS].find((p) => p.name === n)!;
+
+export interface Industry {
+  slug: string;
+  trade: string; // "Water Restoration"
+  who: string; // "restoration companies"
+  projects: Project[];
+  web: {
+    title: string; // under 60 characters (layout adds " | MPLDS")
+    description: string; // under 160 characters
+    h1: string;
+    intro: string;
+    needs: { term: string; detail: string }[];
+    built: string; // one plain sentence about the real project
+  };
+  social?: {
+    title: string;
+    description: string;
+    h1: string;
+    intro: string;
+    ideas: string[];
+  };
+  faq: { question: string; answer: string };
+}
+
+export const INDUSTRIES: Industry[] = [
+  {
+    slug: "water-restoration",
+    trade: "Water Restoration",
+    who: "restoration companies",
+    projects: [byName("Aqua-Pro Restoration")],
+    web: {
+      title: "Water Restoration Web Design | Restoration Websites",
+      description: "Websites for water damage and restoration companies: 24/7 call buttons, service and town pages, built to show up on Google. By Mike Lopez in NJ.",
+      h1: "Water restoration web design",
+      intro: "When a pipe bursts, people grab their phone and search. Your site has to load fast, show your number right away and make it obvious you can come now.",
+      needs: [
+        { term: "A call button everywhere", detail: "Your number at the top of every page and a sticky call button on phones. Most of these calls happen in a panic." },
+        { term: "A page for each job type", detail: "Water damage, flooded basements, burst pipes, mold, fire and sewage each get their own page, because people search for each one." },
+        { term: "Town pages", detail: "Pages for the towns you cover, so you show up when someone searches with their town name." },
+        { term: "Proof up front", detail: "Your certifications, Google rating and how fast you respond, right next to the call button." },
+        { term: "Insurance help", detail: "Plain answers about working with insurance, since that's the first question most people have." },
+      ],
+      built: "I built the site for Aqua-Pro Restoration, a water damage restoration company serving Long Island and New York City, with call buttons on every page and pages for the towns they cover.",
+    },
+    social: {
+      title: "Social Media for Restoration Companies",
+      description: "Social media posting and automation for water damage and restoration companies. Real job photos, tips and seasonal posts. Mike Lopez, NJ.",
+      h1: "Social media for restoration companies",
+      intro: "Nobody follows a restoration company for fun. But when they need one, they check your page. It should look active and show real work.",
+      ideas: [
+        "Before and after photos from real jobs (with the owner's OK)",
+        "Winter posts on keeping pipes from freezing",
+        "What to do in the first hour after water damage",
+        "Your crew and trucks out on a job",
+        "Storm warnings with a reminder that you answer 24/7",
+        "Plain answers to common insurance questions",
+      ],
+    },
+    faq: {
+      question: "Do you build websites for water damage restoration companies?",
+      answer: "Yes. I built the site for Aqua-Pro Restoration. I set up call buttons, pages for each type of job and pages for the towns you serve. Call (732) 533-8578.",
+    },
+  },
+  {
+    slug: "cleaning-services",
+    trade: "Cleaning Services",
+    who: "cleaning companies",
+    projects: [byName("Diverse Dynamics"), byName("One Source Solutions")],
+    web: {
+      title: "Cleaning Company Web Design | Websites for Cleaners",
+      description: "Websites for cleaning and property service companies: quote forms, service pages and town pages, built to show up on Google. By Mike Lopez in NJ.",
+      h1: "Web design for cleaning companies",
+      intro: "People shopping for a cleaning company want to know three things fast: what you clean, where you work and how to get a price. Your site should answer all three in a few seconds.",
+      needs: [
+        { term: "An easy quote form", detail: "Home or business, size, how often, and a phone number. Short enough that people actually fill it out." },
+        { term: "Residential and commercial pages", detail: "Separate pages for homes and businesses, because they search differently." },
+        { term: "Before and after photos", detail: "Real photos from your jobs do more than any sales line." },
+        { term: "Town pages", detail: "The towns you cover named on the site, so locals find you." },
+      ],
+      built: "I built sites for Diverse Dynamics, a cleaning and property services company, and One Source Solutions, which does exterior cleaning and facility maintenance.",
+    },
+    social: {
+      title: "Social Media for Cleaning Companies",
+      description: "Social media posting and automation for cleaning companies: before and after posts, tips and seasonal reminders. Mike Lopez in Marlboro, NJ.",
+      h1: "Social media for cleaning companies",
+      intro: "Cleaning is one of the best businesses for social media. Before and after photos are satisfying to look at and they sell the job for you.",
+      ideas: [
+        "Before and after photos (the most shared posts in this trade)",
+        "Quick cleaning tips people can use at home",
+        "Spring cleaning and move-out reminders",
+        "Your team at work, in uniform",
+        "Office cleaning schedules for local businesses",
+        "Answers to the questions customers always ask",
+      ],
+    },
+    faq: {
+      question: "Do you build websites for cleaning companies?",
+      answer: "Yes. I built sites for Diverse Dynamics and One Source Solutions. I set up quote forms, service pages and town pages. Call (732) 533-8578.",
+    },
+  },
+  {
+    slug: "window-cleaning",
+    trade: "Window Cleaning",
+    who: "window cleaning companies",
+    projects: [byName("Upgrade Services")],
+    web: {
+      title: "Window Cleaning Web Design | Websites for Window Cleaners",
+      description: "Websites for window cleaning companies: commercial and residential pages, quote forms and town pages that show up on Google. By Mike Lopez in NJ.",
+      h1: "Window cleaning web design",
+      intro: "Building managers and homeowners both hire window cleaners, but they look for different things. Your site should speak to each one and make getting a quote easy.",
+      needs: [
+        { term: "Commercial and residential pages", detail: "Storefronts and office buildings on one page, homes on another." },
+        { term: "Safety and insurance", detail: "Building managers want to see that you're insured and work safely, especially up high." },
+        { term: "A quote form", detail: "Type of building, number of floors or windows, and how often. Short and simple." },
+        { term: "Photos of real buildings", detail: "Jobs you've done say more than stock photos." },
+      ],
+      built: "I built the site for Upgrade Services, a commercial window cleaning company in New York City.",
+    },
+    social: {
+      title: "Social Media for Window Cleaning Companies",
+      description: "Social media posting and automation for window cleaning companies. Job photos, before and afters and seasonal posts. Mike Lopez in Marlboro, NJ.",
+      h1: "Social media for window cleaning companies",
+      intro: "Window cleaning makes great photos: tall buildings, crews on ropes and lifts, and sparkling glass. Posting them regularly keeps you in front of building managers and homeowners.",
+      ideas: [
+        "Crews at work on tall buildings (always popular)",
+        "Before and after shots of dirty and clean glass",
+        "Spring and fall reminders to book a cleaning",
+        "Safety gear and training, which builds trust",
+        "Storefronts you keep clean around town",
+        "Short videos of a squeegee pass",
+      ],
+    },
+    faq: {
+      question: "Do you build websites for window cleaning companies?",
+      answer: "Yes. I built the site for Upgrade Services, a commercial window cleaning company. I set up commercial and residential pages and a quote form. Call (732) 533-8578.",
+    },
+  },
+  {
+    slug: "painting-contractors",
+    trade: "Painting Contractors",
+    who: "painting contractors",
+    projects: [byName("Gradiant Services")],
+    web: {
+      title: "Painting Contractor Web Design | Websites for Painters",
+      description: "Websites for painting contractors: photo galleries, estimate forms, interior and exterior pages, built to show up on Google. By Mike Lopez in NJ.",
+      h1: "Web design for painting contractors",
+      intro: "Painting is visual. Your site should be mostly photos of your work, with a clear way to ask for an estimate.",
+      needs: [
+        { term: "A photo gallery", detail: "Big, clear photos of finished rooms and houses, sorted by interior and exterior." },
+        { term: "An estimate form", detail: "Interior or exterior, rooms or square footage, and when they want it done." },
+        { term: "Residential and commercial pages", detail: "Homes, offices and stores each get their own page." },
+        { term: "Town pages", detail: "The towns you paint in named on the site, so locals find you." },
+      ],
+      built: "I built the site for Gradiant Services, a commercial and residential painting company.",
+    },
+    social: {
+      title: "Social Media for Painting Contractors",
+      description: "Social media posting and automation for painting contractors. Before and after photos, color ideas and job updates. Mike Lopez in Marlboro, NJ.",
+      h1: "Social media for painting contractors",
+      intro: "A fresh paint job is one of the most satisfying before and afters there is. That's free marketing if you post it.",
+      ideas: [
+        "Before and after photos of rooms and houses",
+        "Popular paint colors this season",
+        "Prep work, which shows you do it right",
+        "Exterior jobs in local neighborhoods",
+        "Quick tips on picking a finish",
+        "Your crew at work",
+      ],
+    },
+    faq: {
+      question: "Do you build websites for painting contractors?",
+      answer: "Yes. I built the site for Gradiant Services, a painting company. I set up photo galleries and an estimate form. Call (732) 533-8578.",
+    },
+  },
+  {
+    slug: "industrial-equipment",
+    trade: "Industrial & Equipment Companies",
+    who: "industrial and equipment companies",
+    projects: [byName("Global BMU")],
+    web: {
+      title: "Industrial & Equipment Company Web Design",
+      description: "Websites for industrial and equipment companies: clear product and service pages, project photos and quote requests. By Mike Lopez in NJ.",
+      h1: "Web design for industrial and equipment companies",
+      intro: "Buyers in these industries are engineers, building owners and contractors. They want clear information, real project photos and an easy way to ask a question.",
+      needs: [
+        { term: "Clear product and service pages", detail: "What you sell, install and service, in plain words, with photos." },
+        { term: "Project photos", detail: "Real installs and jobs, which matter more than anything you can write." },
+        { term: "A quote or contact form", detail: "Simple, with room for project details." },
+        { term: "A clean, serious look", detail: "Something that matches the size of the jobs you do." },
+      ],
+      built: "I built the site for Global BMU, a company that specializes in facade access systems for buildings.",
+    },
+    faq: {
+      question: "Do you build websites for industrial and equipment companies?",
+      answer: "Yes. I built the site for Global BMU, a facade access equipment company. Call (732) 533-8578.",
+    },
+  },
+  {
+    slug: "food-and-beverage",
+    trade: "Food & Beverage Suppliers",
+    who: "food and beverage suppliers",
+    projects: [byName("Roma Syrups")],
+    web: {
+      title: "Food & Beverage Supplier Web Design",
+      description: "Websites for food and beverage suppliers and distributors: product catalogs, online ordering and service pages. By Mike Lopez in Marlboro, NJ.",
+      h1: "Web design for food and beverage suppliers",
+      intro: "Bars, restaurants and caterers want to see what you carry, know you can service it, and order without a phone tag game.",
+      needs: [
+        { term: "A product catalog", detail: "Everything you carry, with photos and easy browsing." },
+        { term: "Online ordering", detail: "A cart and checkout for repeat customers, if that fits how you sell." },
+        { term: "Service pages", detail: "Installs, repairs and maintenance explained clearly." },
+        { term: "A call button", detail: "When a system goes down on a Friday night, they need your number fast." },
+      ],
+      built: "I built the site for Roma Syrups, which installs and services soda, draft and beverage systems and has an online catalog.",
+    },
+    social: {
+      title: "Social Media for Food & Beverage Businesses",
+      description: "Social media posting and automation for food and beverage suppliers, bars and restaurants. New products, behind the scenes and more. Mike Lopez, NJ.",
+      h1: "Social media for food and beverage businesses",
+      intro: "Food and drinks are made for social media. Good photos of products and the places that use them keep you top of mind.",
+      ideas: [
+        "New products and seasonal flavors",
+        "Behind the scenes at installs and deliveries",
+        "Local bars and restaurants you work with (with permission)",
+        "Drink recipes using your products",
+        "Holiday and summer specials",
+        "Short videos of a fresh pour",
+      ],
+    },
+    faq: {
+      question: "Do you build websites for food and beverage suppliers?",
+      answer: "Yes. I built the site for Roma Syrups, including an online catalog. Call (732) 533-8578.",
+    },
+  },
+  {
+    slug: "online-stores",
+    trade: "Online Stores",
+    who: "online stores",
+    projects: [byName("Modern Sober"), byName("Roma Syrups")],
+    web: {
+      title: "E-commerce Web Design | Shopify Online Stores in NJ",
+      description: "Online store and Shopify web design for small brands: product pages, checkout and shipping set up right. By Mike Lopez in Marlboro, NJ.",
+      h1: "E-commerce web design",
+      intro: "An online store has one job: make it easy to find a product and buy it. Clean product pages, a simple checkout and fast load times on phones.",
+      needs: [
+        { term: "Built on Shopify (usually)", detail: "Payments, shipping and taxes handled for you, and easy for you to update." },
+        { term: "Product pages that sell", detail: "Good photos, clear descriptions and the price where people expect it." },
+        { term: "A simple checkout", detail: "As few steps as possible, so people don't give up halfway." },
+        { term: "Found on Google", detail: "Product and collection pages set up so people can find them in search." },
+      ],
+      built: "I built online stores for Modern Sober, a non-alcoholic lifestyle brand, and Roma Syrups.",
+    },
+    social: {
+      title: "Social Media for Online Stores",
+      description: "Social media posting and automation for small online stores and brands: product posts, launches and customer photos. Mike Lopez in Marlboro, NJ.",
+      h1: "Social media for online stores",
+      intro: "For an online store, social media is the shop window. Steady posts about products and the people who use them bring people back to buy.",
+      ideas: [
+        "New product drops and restocks",
+        "Customer photos (with permission)",
+        "Short videos showing a product in use",
+        "Behind the scenes of packing orders",
+        "Sales and holiday promotions",
+        "The story behind the brand",
+      ],
+    },
+    faq: {
+      question: "Do you build online stores?",
+      answer: "Yes. I built online stores for Modern Sober and Roma Syrups, usually on Shopify. Call (732) 533-8578.",
+    },
+  },
+];
+
+export const getIndustry = (slug: string) => INDUSTRIES.find((i) => i.slug === slug);
+export const SOCIAL_INDUSTRIES = INDUSTRIES.filter((i) => i.social);

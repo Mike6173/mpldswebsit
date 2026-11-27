@@ -27,22 +27,17 @@ export function Reveal({ children, delay = 0, className, y = 28 }: { children: R
   );
 }
 
-/** Headline that rises in word by word on page load. */
+/** Headline that rises in word by word on page load (CSS, so it starts before scripts load). */
 export function RiseWords({ text, className, serifFrom }: { text: string; className?: string; serifFrom?: number }) {
   const words = text.split(" ");
   return (
     <span className={className}>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span
-            className={`inline-block ${serifFrom !== undefined && i >= serifFrom ? "serif" : ""}`}
-            initial={{ y: "110%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.9, delay: 0.08 * i, ease }}
-          >
+          <span className={`anim-word ${serifFrom !== undefined && i >= serifFrom ? "serif" : ""}`} style={{ animationDelay: `${0.08 * i}s` }}>
             {w}
-            {i < words.length - 1 ? " " : ""}
-          </motion.span>
+            {i < words.length - 1 ? "\u00a0" : ""}
+          </span>
         </span>
       ))}
     </span>
@@ -79,6 +74,20 @@ export function Frame({ src, alt, host, priority }: { src: string; alt: string; 
   );
 }
 
+/** A framed screenshot that lifts on hover and opens the Work page. */
+function ShotLink({ shot, priority }: { shot: { src: string; alt: string; host: string }; priority?: boolean }) {
+  return (
+    <Link href="/portfolio" aria-label={`See ${shot.host} and more work`} className="group block">
+      <motion.div whileHover={{ y: -14, scale: 1.03 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className="relative">
+        <Frame {...shot} priority={priority} />
+        <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          See my work
+        </span>
+      </motion.div>
+    </Link>
+  );
+}
+
 /**
  * Big rounded showcase under the home headline. Three real sites lean back in 3D
  * and straighten out as you scroll (Ramotion style).
@@ -98,13 +107,13 @@ export function Showcase({ shots }: { shots: { src: string; alt: string; host: s
       <motion.div style={{ rotateX, scale }} className="relative mx-auto origin-bottom rounded-[32px] bg-[#e9e9e6] px-4 pt-10 pb-0 sm:px-10 sm:pt-14 overflow-hidden">
         <div className="relative mx-auto grid max-w-6xl grid-cols-12 items-end gap-4">
           <motion.div style={{ x: left }} className="col-span-12 hidden sm:block sm:col-span-4 sm:translate-y-10">
-            <Frame {...b} />
+            <ShotLink shot={b} />
           </motion.div>
           <div className="col-span-12 sm:col-span-4 relative z-10">
-            <Frame {...a} priority />
+            <ShotLink shot={a} priority />
           </div>
           <motion.div style={{ x: spread }} className="col-span-12 hidden sm:block sm:col-span-4 sm:translate-y-10">
-            <Frame {...c} />
+            <ShotLink shot={c} />
           </motion.div>
         </div>
         <Link href="/portfolio" className="absolute left-5 top-4 sm:left-8 sm:top-5 rounded-full bg-white/90 px-4 py-1.5 text-[13px] font-medium text-ink shadow-sm backdrop-blur hover:bg-white">

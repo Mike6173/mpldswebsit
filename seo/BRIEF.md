@@ -39,4 +39,5 @@ Web search for Marlboro, NJ web design returns mostly directories (DesignRush, S
 
 ## CORRECTIONS
 
-(none yet)
+- Nov 27, 2026: Mike does not want "Marlboro, NJ" in the homepage headline. Headline is "Digital services for small businesses." Town targeting lives in titles, town pages and the local section.
+- Nov 27, 2026: Design is light (Ramotion style), no navy/orange, no photo banners. Client screenshots always shown in a browser frame.

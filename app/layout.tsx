@@ -9,7 +9,8 @@ import { Tracker } from "@/components/tracker";
 import { JsonLd } from "@/components/blocks";
 import { MotionRoot } from "@/components/motion";
 import { SERVICES } from "@/lib/services";
-import { TOWNS } from "@/lib/town-data";
+import { TOWNS, COUNTIES, townsIn } from "@/lib/town-data";
+import { INDUSTRIES } from "@/lib/industries";
 import { BRAND, SHORT, SITE_URL, OWNER, EMAIL, TOWN, STATE, ZIP, COUNTY } from "@/lib/site";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
@@ -69,7 +70,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <MotionRoot>
-          <Header />
+          <Header
+            areas={COUNTIES.map((c) => ({ name: c.name, slug: c.slug, towns: townsIn(c.name).map((t) => ({ name: t.name, slug: t.slug })) }))}
+            industries={INDUSTRIES.map((i) => ({ label: i.trade, note: "Web design", href: `/services/web-design/${i.slug}` }))}
+          />
           <main id="main" className="flex-1">{children}</main>
           <Footer />
         </MotionRoot>

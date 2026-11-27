@@ -1,6 +1,7 @@
 import { SITE_URL, BRAND, SHORT, OWNER, PHONE, EMAIL, TOWN, STATE, ZIP, COUNTY, PLATFORMS, ALL_PROJECTS } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
-import { TOWNS } from "@/lib/town-data";
+import { TOWNS, COUNTIES, townsIn } from "@/lib/town-data";
+import { INDUSTRIES, SOCIAL_INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
@@ -24,8 +25,17 @@ export function GET() {
     ...SERVICES.map((s) => `- [${s.name}](${SITE_URL}/services/${s.slug}): ${s.short}`),
     "- Video editing: coming soon",
     "",
+    "## Web design by industry",
+    ...INDUSTRIES.map((i) => `- [${i.web.h1}](${SITE_URL}/services/web-design/${i.slug}): ${i.web.built}`),
+    "",
+    "## Social media by industry",
+    ...SOCIAL_INDUSTRIES.map((i) => `- [${i.social!.h1}](${SITE_URL}/services/social-media/${i.slug})`),
+    "",
     "## Areas served",
-    ...TOWNS.map((t) => `- [${t.name}, ${STATE}${t.includes?.length ? ` (incl. ${t.includes.join(", ")})` : ""}](${SITE_URL}/locations/${t.slug})`),
+    ...COUNTIES.flatMap((c) => [
+      `- [${c.name}, ${STATE}](${SITE_URL}/locations/${c.slug})`,
+      ...townsIn(c.name).map((t) => `  - [${t.name}, ${STATE}${t.includes?.length ? ` (incl. ${t.includes.join(", ")})` : ""}](${SITE_URL}/locations/${t.slug})`),
+    ]),
     "",
     "## Websites built (live)",
     ...ALL_PROJECTS.map((p) => `- ${p.name}: ${p.url} (${p.blurb})`),

@@ -51,15 +51,11 @@ export function PageHead({ title, intro, children, small }: { title: React.React
     <section className="pt-14 pb-14 md:pt-24 md:pb-20">
       <Wrap className="text-center">
         {small && <p className="text-[15px] text-ink-3">{small}</p>}
-        <Reveal y={20}>
-          <h1 className="mx-auto mt-3 max-w-5xl text-[clamp(2.6rem,7.5vw,6rem)] text-balance">{title}</h1>
-        </Reveal>
+        <h1 className="anim-rise mx-auto mt-3 max-w-5xl text-[clamp(2.6rem,7.5vw,6rem)] text-balance">{title}</h1>
         {intro && (
-          <Reveal delay={0.1} y={20}>
-            <div className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-2 md:text-xl">{intro}</div>
-          </Reveal>
+          <div className="anim-rise mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-2 md:text-xl" style={{ animationDelay: "0.1s" }}>{intro}</div>
         )}
-        {children && <Reveal delay={0.2} y={20}><div className="mt-9">{children}</div></Reveal>}
+        {children && <div className="anim-rise mt-9" style={{ animationDelay: "0.2s" }}>{children}</div>}
       </Wrap>
     </section>
   );

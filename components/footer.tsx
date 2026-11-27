@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { SERVICES } from "@/lib/services";
-import { TOWNS } from "@/lib/town-data";
+import { TOWNS, COUNTIES } from "@/lib/town-data";
+import { INDUSTRIES } from "@/lib/industries";
 import { BRAND, EMAIL, PHONE, PHONE_HREF, STATE, TOWN, ZIP } from "@/lib/site";
 
 function Col({ title, links }: { title: string; links: { label: string; href: string }[] }) {
@@ -21,7 +22,7 @@ export function Footer() {
   return (
     <footer className="pb-24 pt-16 sm:pb-10">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" aria-label={`${BRAND} home`} className="inline-flex">
               <Logo className="text-[22px]" />
@@ -33,7 +34,8 @@ export function Footer() {
             <a href={`mailto:${EMAIL}`} className="mt-1 block text-[15px] text-ink-2 hover:text-ink">{EMAIL}</a>
           </div>
           <Col title="Services" links={[...SERVICES.map((s) => ({ label: s.name, href: `/services/${s.slug}` })), { label: "All services", href: "/services" }]} />
-          <Col title="Areas" links={[...TOWNS.map((t) => ({ label: `${t.name}, NJ`, href: `/locations/${t.slug}` })), { label: "All areas", href: "/locations" }]} />
+          <Col title="Web design by industry" links={INDUSTRIES.map((i) => ({ label: i.trade, href: `/services/web-design/${i.slug}` }))} />
+          <Col title="Locations" links={[...TOWNS.slice(0, 7).map((t) => ({ label: `${t.name}, NJ`, href: `/locations/${t.slug}` })), ...COUNTIES.map((c) => ({ label: c.name, href: `/locations/${c.slug}` })), { label: "All locations", href: "/locations" }]} />
           <Col title="More" links={[
             { label: "Work", href: "/portfolio" },
             { label: "Guides", href: "/blog" },

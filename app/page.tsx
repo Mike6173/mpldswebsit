@@ -42,20 +42,30 @@ export default function HomePage() {
       {/* Headline */}
       <section className="pt-14 pb-12 md:pt-24 md:pb-16">
         <Wrap className="text-center">
-          <Reveal y={10}>
-            <p className="text-[15px] text-ink-3">Mike Lopez · MPL Digital Services</p>
-          </Reveal>
+          <p className="anim-rise text-[15px] text-ink-3">Mike Lopez · MPL Digital Services</p>
           <h1 className="mx-auto mt-5 max-w-5xl text-[clamp(3rem,9vw,7.5rem)]">
-            <RiseWords text="Web design for small businesses in Marlboro, NJ." serifFrom={6} />
+            <RiseWords text="Digital services for small businesses." serifFrom={3} />
           </h1>
-          <Reveal delay={0.35} y={16}>
-            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-ink-2 md:text-xl">
-              Websites, apps, social media and AI help, for businesses in Marlboro and around {COUNTY}. Tell me what you need and I&apos;ll give you a straight quote.
+          <div className="anim-rise" style={{ animationDelay: "0.35s" }}>
+            <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-lg text-ink md:text-xl">
+              {[
+                { label: "Web design", href: "/services/web-design" },
+                { label: "Social media management", href: "/services/social-media" },
+                { label: "AI automation", href: "/services/tech-consulting" },
+              ].map((s, i) => (
+                <li key={s.href} className="flex items-center gap-3">
+                  {i > 0 && <span className="size-1.5 rounded-full bg-ink/25" aria-hidden="true" />}
+                  <Link href={s.href} className="underline decoration-ink/20 underline-offset-[6px] transition-colors hover:decoration-ink">{s.label}</Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-ink-2">
+              Tell me what you need and I&apos;ll give you a straight quote.
             </p>
-          </Reveal>
-          <Reveal delay={0.45} y={16}>
+          </div>
+          <div className="anim-rise" style={{ animationDelay: "0.45s" }}>
             <Buttons center className="mt-9" />
-          </Reveal>
+          </div>
         </Wrap>
       </section>
 
@@ -149,7 +159,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={0.1}>
             <ul className="border-t border-ink/15">
-              {TOWNS.map((t) => (
+              {TOWNS.slice(0, 7).map((t) => (
                   <li key={t.slug} className="border-b border-ink/15">
                     <Link href={`/locations/${t.slug}`} className="group flex items-baseline justify-between gap-4 py-4">
                       <span className="text-2xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-2">{t.name}</span>
@@ -160,6 +170,7 @@ export default function HomePage() {
                   </li>
               ))}
             </ul>
+            <p className="mt-6"><TextLink href="/locations">All {TOWNS.length} towns in Monmouth, Middlesex and Ocean County</TextLink></p>
             </Reveal>
           </div>
         </div>

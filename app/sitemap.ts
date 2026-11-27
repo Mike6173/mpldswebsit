@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
-import { TOWNS } from "@/lib/town-data";
+import { TOWNS, COUNTIES } from "@/lib/town-data";
+import { INDUSTRIES, SOCIAL_INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,9 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("", 1),
     ...SERVICES.map((s) => page(`/services/${s.slug}`, 0.9)),
+    ...INDUSTRIES.map((i) => page(`/services/web-design/${i.slug}`, 0.8)),
+    ...SOCIAL_INDUSTRIES.map((i) => page(`/services/social-media/${i.slug}`, 0.6)),
     page("/services", 0.7),
     page("/portfolio", 0.8),
     page("/locations", 0.7),
+    ...COUNTIES.map((c) => page(`/locations/${c.slug}`, 0.7)),
     ...TOWNS.map((t) => page(`/locations/${t.slug}`, t.slug === "marlboro-nj" ? 0.9 : 0.7)),
     page("/blog", 0.6),
     ...getMarkdownPosts().map((p) => page(`/blog/${p.slug}`, 0.6, new Date(`${p.updatedIso ?? p.isoDate}T12:00:00Z`))),

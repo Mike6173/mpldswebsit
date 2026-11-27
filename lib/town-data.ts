@@ -1,7 +1,7 @@
 // Town pages: /locations/<slug>. One page per town, each with its own local copy.
 // Small neighbors go in `includes` (no thin doorway pages). Keep facts general and true:
 // roads, county, well-known places. No statistics, client counts, prices or promises.
-// Add new towns only when Search Console shows impressions for them.
+// Every town needs at least two sentences of its own true local detail.
 
 export interface TownData {
   slug: string;
@@ -9,14 +9,17 @@ export interface TownData {
   county: string;
   includes?: string[];
   intro: string[];
-  notes: { term: string; detail: string }[];
-  nearby: string[]; // slugs of other town pages
-  faq: { question: string; answer: string };
+  fit?: string; // what kinds of businesses are here, used in "Good fit for"
+  notes?: { term: string; detail: string }[];
+  nearby?: string[]; // slugs of other town pages (defaults to same-county towns)
+  faq?: { question: string; answer: string };
   seoTitle?: string; // set from Search Console wording later, under 60 characters
   seoDescription?: string;
 }
 
 const MON = "Monmouth County";
+const MID = "Middlesex County";
+const OCE = "Ocean County";
 
 export const TOWNS: TownData[] = [
   {
@@ -142,7 +145,7 @@ export const TOWNS: TownData[] = [
   {
     slug: "old-bridge-nj",
     name: "Old Bridge",
-    county: "Middlesex County",
+    county: MID,
     intro: [
       "Old Bridge is just over the county line in Middlesex County, right next to Marlboro. A lot of its businesses sit along Route 9, Route 18 and Route 516.",
       "Busy road, lots of competition. A site that loads fast on a phone, shows exactly what you do and puts your phone number front and center is what gets the call.",
@@ -161,3 +164,183 @@ export const TOWNS: TownData[] = [
 ];
 
 export const getTown = (slug: string) => TOWNS.find((t) => t.slug === slug);
+
+// Shorter town entries: two sentences of real local detail plus the kinds of businesses there.
+function town(slug: string, name: string, county: string, a: string, b: string, fit: string, includes?: string[]): TownData {
+  return { slug, name, county, intro: [a, b], fit, includes };
+}
+
+TOWNS.push(
+  // ---------------- Monmouth County ----------------
+  town("middletown-nj", "Middletown", MON,
+    "Middletown is one of the biggest towns in Monmouth County, with Route 35 and the Garden State Parkway running through it and sections like Lincroft, Leonardo, Belford and Port Monmouth.",
+    "With that many neighborhoods, people here tend to search with their section or town name. A site that names where you work helps them find you.",
+    "Home service businesses, contractors, shops along Route 35 and professional offices", ["Lincroft", "Leonardo", "Belford"]),
+  town("red-bank-nj", "Red Bank", MON,
+    "Red Bank sits on the Navesink River, with a busy downtown on Broad Street and Monmouth Street and the Count Basie Center for the Arts.",
+    "Downtown shops, restaurants and salons here need a site that shows hours, a menu or services, and makes booking easy from a phone.",
+    "Restaurants, boutiques, salons, galleries and professional offices"),
+  town("hazlet-nj", "Hazlet", MON,
+    "Hazlet runs along Route 35 and Route 36 and has its own train station on the North Jersey Coast Line.",
+    "Plenty of local shops and service businesses here compete with chains on the highway. A fast site with your town name on it gives you a fair shot.",
+    "Shops and service businesses along Route 35 and Route 36, and contractors"),
+  town("keyport-nj", "Keyport", MON,
+    "Keyport is a small borough on Raritan Bay with a waterfront and a walkable downtown.",
+    "Small downtown businesses here do best with a simple site that shows what they offer, their hours and how to find them.",
+    "Restaurants, shops and small service businesses"),
+  town("howell-nj", "Howell", MON,
+    "Howell is a large township with Route 9 and Interstate 195 running through it and a lot of home-based and service businesses.",
+    "Contractors and home service companies here cover a lot of ground. Your site should list the towns you serve and make calling you easy.",
+    "Contractors, landscapers, home service businesses and shops on Route 9"),
+  town("wall-nj", "Wall Township", MON,
+    "Wall Township is home to Allaire State Park and sits between the shore towns and the highways, with Route 34, Route 35 and Route 138.",
+    "Lots of trades and small businesses are based here and work across the shore. A site that names the towns you cover helps them find you.",
+    "Contractors, home service businesses, shops and offices"),
+  town("long-branch-nj", "Long Branch", MON,
+    "Long Branch is an oceanfront city with Pier Village on the boardwalk and a mix of year-round and summer businesses.",
+    "Shore businesses here need to look good on a phone and show hours, menus or bookings clearly, especially in summer.",
+    "Restaurants, shops, salons, rentals and service businesses"),
+  town("asbury-park-nj", "Asbury Park", MON,
+    "Asbury Park is known for its boardwalk, Convention Hall, the Stone Pony and the shops and restaurants on Cookman Avenue.",
+    "Businesses here have a strong local style. Your site and social media should match it and make it easy to find you.",
+    "Restaurants, bars, shops, studios, music and event businesses"),
+  town("ocean-township-nj", "Ocean Township", MON,
+    "Ocean Township includes Oakhurst and Wanamassa and sits right next to Asbury Park and Long Branch.",
+    "Local service businesses and offices here should name the sections and nearby towns they serve, so people searching locally find them.",
+    "Home service businesses, offices, medical practices and shops", ["Oakhurst", "Wanamassa"]),
+  town("tinton-falls-nj", "Tinton Falls", MON,
+    "Tinton Falls sits along the Garden State Parkway and has a lot of office parks and small businesses.",
+    "Offices and professional firms here usually need a clean site that explains what they do in plain English and makes it easy to book a call.",
+    "Professional offices, medical practices and service businesses"),
+  town("eatontown-nj", "Eatontown", MON,
+    "Eatontown sits where Route 35 and Route 36 meet and is home to Monmouth Mall.",
+    "Shops and service businesses here compete with big chains nearby. A fast local site with your town on it helps you stand out.",
+    "Retail shops, restaurants, auto businesses and service companies"),
+  town("rumson-nj", "Rumson", MON,
+    "Rumson is a borough between the Navesink and Shrewsbury rivers, known for its large homes and quiet streets.",
+    "Businesses that serve Rumson homes, like contractors, landscapers and designers, need a polished site with real photos of their work.",
+    "Contractors, landscapers, designers and home service businesses"),
+  town("little-silver-nj", "Little Silver", MON,
+    "Little Silver is a small borough with its own stop on the North Jersey Coast Line, between Red Bank and Long Branch.",
+    "Small local businesses here benefit from a simple site and a Google Business Profile that match, so neighbors can find them.",
+    "Shops, home service businesses and small offices"),
+  town("shrewsbury-nj", "Shrewsbury", MON,
+    "Shrewsbury runs along Route 35 and is home to The Grove at Shrewsbury and plenty of local shops and offices.",
+    "Shops and offices here need a site that looks sharp, loads fast on a phone and makes it easy to stop in or call.",
+    "Retail shops, restaurants, salons and professional offices"),
+  town("neptune-nj", "Neptune", MON,
+    "Neptune Township includes Ocean Grove and is home to Jersey Shore University Medical Center.",
+    "Service businesses, shops and medical offices here should name Neptune and Ocean Grove clearly so locals find them.",
+    "Medical and wellness practices, shops, restaurants and home service businesses", ["Ocean Grove"]),
+  town("belmar-nj", "Belmar", MON,
+    "Belmar is a shore town on the Shark River with a boardwalk and a busy summer season.",
+    "Restaurants, shops and rentals here need a mobile-friendly site with hours, menus and bookings that are easy to find.",
+    "Restaurants, bars, shops, rentals and surf and beach businesses"),
+  town("manasquan-nj", "Manasquan", MON,
+    "Manasquan is a shore borough on the Manasquan Inlet with a small downtown and beaches.",
+    "Local businesses here do well with a simple, fast site and social media that shows off the shore.",
+    "Restaurants, shops, fishing and charter businesses, and home services"),
+  town("spring-lake-nj", "Spring Lake", MON,
+    "Spring Lake is a quiet shore borough known for its long boardwalk, its lake and its historic homes.",
+    "Inns, shops and home service businesses here need a clean, classy site with real photos.",
+    "Inns, boutiques, restaurants, contractors and home service businesses"),
+  town("millstone-nj", "Millstone Township", MON,
+    "Millstone Township is a rural township in western Monmouth County with farms, horse properties and wide-open land.",
+    "Farms and local businesses here often run on word of mouth. A simple site with hours, photos and a way to reach you helps new customers find you.",
+    "Farms, farm stands, equestrian businesses, landscapers and contractors"),
+  town("fair-haven-nj", "Fair Haven", MON,
+    "Fair Haven is a small borough on the Navesink River, next to Red Bank and Rumson.",
+    "Local shops and service businesses here benefit from a clean site and a Google Business Profile so neighbors can find them.",
+    "Shops, restaurants, contractors and home service businesses"),
+  town("atlantic-highlands-nj", "Atlantic Highlands", MON,
+    "Atlantic Highlands has a harbor on Sandy Hook Bay with the SeaStreak ferry to Manhattan and a small downtown on First Avenue.",
+    "Restaurants, shops and marine businesses here need a site that works on a phone and shows hours and directions clearly.",
+    "Restaurants, shops, marinas and marine services, and home service businesses"),
+  // ---------------- Middlesex County ----------------
+  town("east-brunswick-nj", "East Brunswick", MID,
+    "East Brunswick sits along Route 18 and the New Jersey Turnpike and is home to Brunswick Square mall.",
+    "The Route 18 corridor is full of shops, offices and service businesses competing for the same searches. A fast local site helps you stand out.",
+    "Shops, restaurants, medical offices and service businesses on Route 18"),
+  town("sayreville-nj", "Sayreville", MID,
+    "Sayreville sits on the Raritan River near the Garden State Parkway and Route 9, and is home to the Starland Ballroom.",
+    "Contractors and local businesses here cover a lot of nearby towns. Your site should say which ones.",
+    "Contractors, home service businesses, shops and restaurants", ["Parlin"]),
+  town("south-amboy-nj", "South Amboy", MID,
+    "South Amboy is a small city on Raritan Bay with its own NJ Transit station.",
+    "Small businesses here do best with a simple site and a Google listing that match, so locals and commuters can find them.",
+    "Shops, restaurants and home service businesses"),
+  town("monroe-township-nj", "Monroe Township", MID,
+    "Monroe Township in southern Middlesex County has a lot of active-adult communities and a growing number of local businesses.",
+    "Businesses serving Monroe residents need a site that's easy to read, easy to call from and clear about what they do.",
+    "Home service businesses, medical and wellness practices, and shops"),
+  town("edison-nj", "Edison", MID,
+    "Edison is home to Menlo Park, where Thomas Edison had his lab, and Menlo Park Mall, with Route 1 and Route 27 running through it.",
+    "It's a big, busy market. Local businesses need fast sites and town pages to get found over the chains.",
+    "Restaurants, shops, offices, medical practices and service businesses"),
+  town("new-brunswick-nj", "New Brunswick", MID,
+    "New Brunswick is home to Rutgers University and a downtown with the State Theatre and plenty of restaurants.",
+    "Restaurants and shops here serve students, workers and theater crowds. A fast mobile site with hours and menus is a must.",
+    "Restaurants, bars, shops, studios and professional offices"),
+  town("woodbridge-nj", "Woodbridge", MID,
+    "Woodbridge is a large township with Woodbridge Center mall and Route 1 and 9, the Turnpike and the Parkway all nearby.",
+    "With that much competition, local businesses need a fast site, town pages and a Google Business Profile that all match.",
+    "Shops, restaurants, auto businesses, offices and service businesses", ["Iselin", "Colonia", "Fords"]),
+  town("spotswood-nj", "Spotswood", MID,
+    "Spotswood is a small borough between East Brunswick and Monroe Township.",
+    "Small local businesses here do well with a simple, clear site and a matching Google listing.",
+    "Shops, home service businesses and small offices"),
+  // ---------------- Ocean County ----------------
+  town("jackson-nj", "Jackson", OCE,
+    "Jackson is a large township in Ocean County, home to Six Flags Great Adventure.",
+    "Contractors and home service businesses here cover a lot of ground. Your site should list the towns you serve and make calling easy.",
+    "Contractors, landscapers, home service businesses and shops"),
+  town("lakewood-nj", "Lakewood", OCE,
+    "Lakewood is a busy township along Route 9, home to ShoreTown Ballpark and a lot of local businesses.",
+    "It's a competitive market. A fast site, clear service pages and your town name on the page help you get found.",
+    "Shops, contractors, offices and service businesses"),
+  town("toms-river-nj", "Toms River", OCE,
+    "Toms River is the Ocean County seat, with Route 37 and Route 9 running through it and a downtown along the river.",
+    "Lots of service businesses here compete for the same searches. Town pages and a matching Google listing make a real difference.",
+    "Contractors, home service businesses, shops, restaurants and offices"),
+  town("brick-nj", "Brick", OCE,
+    "Brick sits on Barnegat Bay and the Metedeconk River, with Route 70 and Route 88 running through it.",
+    "Shore and home service businesses here need a site that works on a phone and names the towns they cover.",
+    "Marinas, contractors, home service businesses, shops and restaurants"),
+  town("point-pleasant-nj", "Point Pleasant", OCE,
+    "Point Pleasant and Point Pleasant Beach sit on the Manasquan Inlet, with Jenkinson's Boardwalk on the beach side.",
+    "Shore businesses here get a summer rush. A fast mobile site with hours, menus and bookings helps you catch it.",
+    "Restaurants, shops, rentals, fishing charters and home service businesses", ["Point Pleasant Beach"]),
+);
+
+export interface County {
+  slug: string;
+  name: string;
+  intro: string;
+}
+
+export const COUNTIES: County[] = [
+  { slug: "monmouth-county-nj", name: MON, intro: "I live in Marlboro, so Monmouth County is home. I meet with businesses in person all over the county, from the shore towns to the western farms." },
+  { slug: "middlesex-county-nj", name: MID, intro: "Middlesex County is right over the line from Marlboro. Old Bridge, Sayreville, East Brunswick and the rest are an easy drive to meet in person." },
+  { slug: "ocean-county-nj", name: OCE, intro: "Ocean County is a drive south from Marlboro. I work with shore businesses and contractors from Jackson and Lakewood down to Toms River and Brick." },
+];
+
+export const getCounty = (slug: string) => COUNTIES.find((c) => c.slug === slug);
+export const countyOf = (t: TownData) => COUNTIES.find((c) => c.name === t.county)!;
+export const townsIn = (countyName: string) => TOWNS.filter((t) => t.county === countyName);
+
+/** Fill in the parts shorter town entries leave out. */
+export function townDetails(t: TownData) {
+  const notes = t.notes ?? [
+    { term: "Meeting in person", detail: `Yes. ${t.name} is a drive from Marlboro, where I'm based. We can also do everything by phone and email.` },
+    { term: "Good fit for", detail: `${t.fit ?? "Local businesses"}.` },
+    { term: "Getting found", detail: `Your site names ${t.name}${t.includes?.length ? `, ${t.includes.join(", ")}` : ""} and the towns around it, and your Google listing matches, so people searching nearby find you.` },
+  ];
+  const faq = t.faq ?? {
+    question: `Do you build websites for ${t.name} businesses?`,
+    answer: `Yes. I'm Mike Lopez, based in Marlboro, and I work with businesses in ${t.name} and around ${t.county}. Websites, social media and AI help. Call (732) 533-8578.`,
+  };
+  const nearby = (t.nearby ?? townsIn(t.county).filter((x) => x.slug !== t.slug).slice(0, 6).map((x) => x.slug))
+    .map(getTown)
+    .filter((x): x is TownData => x !== undefined);
+  return { notes, faq, nearby };
+}

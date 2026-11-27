@@ -3,23 +3,30 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Wrap, H2, PageHead, Breadcrumbs, Buttons, SpecList, WorkCard, ClosingCTA, FaqList, JsonLd, faqSchema, TextLink } from "@/components/blocks";
 import { Reveal, HoverList } from "@/components/motion";
-import { TOWNS, getTown } from "@/lib/town-data";
+import { TOWNS, COUNTIES, getTown, getCounty, countyOf, townsIn, townDetails } from "@/lib/town-data";
 import { SERVICES } from "@/lib/services";
+import { INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
 import { SITE_URL, BRAND, PHONE, STATE, ALL_PROJECTS } from "@/lib/site";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return TOWNS.map((t) => ({ town: t.slug }));
+  return [...COUNTIES.map((c) => ({ town: c.slug })), ...TOWNS.map((t) => ({ town: t.slug }))];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ town: string }> }): Promise<Metadata> {
   const { town } = await params;
+  const c = getCounty(town);
+  if (c) {
+    const title = `Web Design in ${c.name}, NJ`;
+    const description = `Web design, social media and AI help for small businesses across ${c.name}, NJ, by Mike Lopez in Marlboro. Pick your town or call ${PHONE}.`;
+    return { title, description, alternates: { canonical: `/locations/${town}` }, openGraph: { title, description, url: `${SITE_URL}/locations/${town}` } };
+  }
   const t = getTown(town);
   if (!t) return {};
   // Titles past about 60 characters get cut (the layout adds " | MPLDS")
-  const title = t.seoTitle ?? `Web Design in ${t.name}, ${STATE} | Websites & SEO`;
+  const title = t.seoTitle ?? [`Web Design in ${t.name}, ${STATE} | Websites & SEO`, `Web Design in ${t.name}, ${STATE}`].find((x) => x.length <= 52)!;
   const description =
     t.seoDescription ??
     [
@@ -29,18 +36,21 @@ export async function generateMetadata({ params }: { params: Promise<{ town: str
   return { title, description, alternates: { canonical: `/locations/${town}` }, openGraph: { title, description, url: `${SITE_URL}/locations/${town}` } };
 }
 
-export default async function TownPage({ params }: { params: Promise<{ town: string }> }) {
+export default async function LocationPage({ params }: { params: Promise<{ town: string }> }) {
   const { town } = await params;
+  const county = getCounty(town);
+  if (county) return <CountyPage slug={town} />;
   const t = getTown(town);
   if (!t) notFound();
+  const { notes, faq, nearby } = townDetails(t);
+  const c = countyOf(t);
   const place = `${t.name}, ${STATE}`;
-  const nearby = t.nearby.map(getTown).filter((x) => x !== undefined);
   const guides = getMarkdownPosts().slice(0, 3);
   const idx = TOWNS.findIndex((x) => x.slug === town);
   const work = [ALL_PROJECTS[idx % ALL_PROJECTS.length], ALL_PROJECTS[(idx + 3) % ALL_PROJECTS.length]];
   const faqs = [
-    t.faq,
-    { question: `Can we meet in person in ${t.name}?`, answer: `Yes. I'm based in Marlboro, so ${t.name} is a short drive. We can also do everything by phone and email.` },
+    faq,
+    { question: `Can we meet in person in ${t.name}?`, answer: `Yes. I'm based in Marlboro, so ${t.name} is a drive away. We can also do everything by phone and email.` },
     { question: `How do I get a quote for a website in ${t.name}?`, answer: `Call ${PHONE} or fill out the quote form with what you need. I'll get back to you with a straight price, usually within a day.` },
   ];
 
@@ -60,7 +70,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
           faqSchema(faqs),
         ]}
       />
-      <Breadcrumbs items={[{ name: "Areas I serve", href: "/locations" }, { name: t.name }]} />
+      <Breadcrumbs items={[{ name: "Locations", href: "/locations" }, { name: c.name, href: `/locations/${c.slug}` }, { name: t.name }]} />
       <PageHead
         small={t.includes?.length ? `Also covering ${t.includes.join(", ")}` : t.county}
         title={<>Web design in <span className="serif">{t.name},</span> NJ</>}
@@ -77,7 +87,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
               {t.intro.slice(1).map((p) => <p key={p.slice(0, 30)}>{p}</p>)}
             </div>
           </Reveal>
-          <SpecList rows={t.notes} cols="md:grid-cols-[200px_1fr]" />
+          <SpecList rows={notes} cols="md:grid-cols-[200px_1fr]" />
         </Wrap>
       </section>
 
@@ -103,26 +113,36 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
       <FaqList title={`${t.name} questions`} items={faqs} />
 
       <section className="pb-20 md:pb-28">
-        <Wrap className="grid gap-12 md:grid-cols-2">
+        <Wrap className="grid gap-12 md:grid-cols-3">
           <Reveal>
             <p className="text-[15px] text-ink-3">Nearby towns</p>
             <ul className="mt-4 border-t border-ink/15">
               {nearby.map((n) => (
                 <li key={n.slug} className="border-b border-ink/15">
-                  <Link href={`/locations/${n.slug}`} className="group block py-4 text-2xl font-semibold tracking-tight">
+                  <Link href={`/locations/${n.slug}`} className="group block py-3 text-xl font-semibold tracking-tight">
                     <span className="inline-block transition-transform duration-500 group-hover:translate-x-2">{n.name}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-5"><TextLink href="/locations">All areas</TextLink></p>
+            <p className="mt-5"><TextLink href={`/locations/${c.slug}`}>All of {c.name}</TextLink></p>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.08}>
+            <p className="text-[15px] text-ink-3">Web design by industry</p>
+            <ul className="mt-4 border-t border-ink/15">
+              {INDUSTRIES.slice(0, 5).map((i) => (
+                <li key={i.slug} className="border-b border-ink/15">
+                  <Link href={`/services/web-design/${i.slug}`} className="block py-3 text-[17px] text-ink-2 hover:text-ink">{i.trade}</Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.16}>
             <p className="text-[15px] text-ink-3">Guides</p>
             <ul className="mt-4 border-t border-ink/15">
               {guides.map((g) => (
                 <li key={g.slug} className="border-b border-ink/15">
-                  <Link href={`/blog/${g.slug}`} className="block py-4 text-[17px] text-ink-2 hover:text-ink">{g.title}</Link>
+                  <Link href={`/blog/${g.slug}`} className="block py-3 text-[17px] text-ink-2 hover:text-ink">{g.title}</Link>
                 </li>
               ))}
             </ul>
@@ -131,6 +151,50 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
       </section>
 
       <ClosingCTA title={`Need a website in ${t.name}?`} />
+    </>
+  );
+}
+
+function CountyPage({ slug }: { slug: string }) {
+  const c = getCounty(slug)!;
+  const towns = townsIn(c.name);
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: `Web Design in ${c.name}, NJ`,
+          serviceType: "Web design",
+          url: `${SITE_URL}/locations/${slug}`,
+          provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#business`, name: BRAND, telephone: "+17325338578" },
+          areaServed: [{ "@type": "AdministrativeArea", name: `${c.name}, NJ` }, ...towns.map((t) => ({ "@type": "City", name: `${t.name}, NJ` }))],
+        }}
+      />
+      <Breadcrumbs items={[{ name: "Locations", href: "/locations" }, { name: c.name }]} />
+      <PageHead small={`${towns.length} towns`} title={<>Web design in <span className="serif">{c.name.replace(" County", "")}</span> County</>} intro={c.intro}>
+        <Buttons center />
+      </PageHead>
+      <section className="pb-20 md:pb-28">
+        <Wrap>
+          <Reveal>
+            <ul className="grid border-t border-ink/15 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+              {towns.map((t) => (
+                <li key={t.slug} className="border-b border-ink/15">
+                  <Link href={`/locations/${t.slug}`} className="group block py-5">
+                    <span className="block text-2xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-2">{t.name}</span>
+                    {t.includes?.length ? <span className="mt-0.5 block text-[14px] text-ink-3">and {t.includes.join(", ")}</span> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <p className="mt-10 text-center text-lg text-ink-2">
+            Don&apos;t see your town? I work with businesses anywhere. <TextLink href="/contact">Get a free quote</TextLink>.
+          </p>
+        </Wrap>
+      </section>
+      <ClosingCTA title={`Need a website in ${c.name}?`} />
     </>
   );
 }

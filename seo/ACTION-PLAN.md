@@ -34,3 +34,21 @@
 - Can customers text (732) 533-8578? If yes, add "Call or text" and a text link like VS Home.
 - Is meeting in person around Monmouth County something you want to promise on every town page? (Currently yes.)
 - Do you want the 3-day automated SEO check-in (like Aqua-Pro) once Search Console is connected?
+
+## Page strategy (added Nov 27, 2026)
+
+Three page families, each aimed at a different kind of search. All linked from the menu, footer, sitemap and llms.txt.
+
+| Family | URL | Target searches | Count |
+|---|---|---|---|
+| Town pages | /locations/<town>-nj | "web design [town] nj", "website designer near me" | 41 towns |
+| County hubs | /locations/<county>-county-nj | "web design monmouth county", "middlesex county web designer" | 3 |
+| Industry web design | /services/web-design/<industry> | "water restoration web design", "window cleaning website design", "cleaning company website" | 7 |
+| Industry social media | /services/social-media/<industry> | "social media for window cleaning", "social media for restaurants" | 6 |
+
+Rules for these pages:
+- Every town page has its own true local detail (roads, landmarks, sections of town). No copy-paste pages. Google ignores thin, duplicate location pages.
+- Industry pages only describe what is visible on the real client sites. Social media pages do not claim Mike ran a client's social media.
+- Internal links: each town links to 6 nearby towns, its county hub, industry pages and guides. Each industry page links to the other industries, its web or social twin, and town pages.
+- Once Search Console has 3 to 4 weeks of data: rewrite titles on pages with impressions but no clicks, and add towns that show up in queries but don't have a page yet. Never delete a page that has impressions.
+- Ask Mike which client sites also got social media work from him. If any did, say so on that social media page.

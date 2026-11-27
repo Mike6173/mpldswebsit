@@ -9,35 +9,38 @@ import { PhoneIcon } from "@/components/blocks";
 import { BRAND, PHONE, PHONE_HREF } from "@/lib/site";
 
 type NavLink = { label: string; href: string; note?: string };
-type MenuId = "services" | "about";
+type MenuId = "services" | "work" | "locations" | "about";
 type NavItem = NavLink & { id?: MenuId; children?: NavLink[] };
+export type NavArea = { name: string; slug: string; towns: { name: string; slug: string }[] };
 
-const NAV: NavItem[] = [
-  {
-    id: "services",
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "Website & App Development", href: "/services/web-design", note: "Any platform, built to show up on Google" },
-      { label: "Social Media", href: "/services/social-media", note: "Posting and automation" },
-      { label: "Tech & AI Consulting", href: "/services/tech-consulting", note: "AI tools and automations" },
-      { label: "All services", href: "/services" },
-    ],
-  },
-  { label: "Work", href: "/portfolio" },
-  { label: "Guides", href: "/blog" },
-  {
-    id: "about",
-    label: "About",
-    href: "/about",
-    children: [
-      { label: "About Mike", href: "/about" },
-      { label: "Areas I serve", href: "/locations" },
-      { label: "Newsletter", href: "/newsletter" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-];
+function buildNav(industries: NavLink[]): NavItem[] {
+  return [
+    {
+      id: "services",
+      label: "Services",
+      href: "/services",
+      children: [
+        { label: "Website & App Development", href: "/services/web-design", note: "Any platform, built to show up on Google" },
+        { label: "Social Media", href: "/services/social-media", note: "Posting and automation" },
+        { label: "Tech & AI Consulting", href: "/services/tech-consulting", note: "AI tools and automations" },
+        { label: "All services", href: "/services" },
+      ],
+    },
+    { id: "work", label: "Work", href: "/portfolio", children: [{ label: "All work", href: "/portfolio", note: "Every site I've built" }, ...industries] },
+    { id: "locations", label: "Locations", href: "/locations" },
+    { label: "Guides", href: "/blog" },
+    {
+      id: "about",
+      label: "About",
+      href: "/about",
+      children: [
+        { label: "About Mike", href: "/about" },
+        { label: "Newsletter", href: "/newsletter" },
+        { label: "Contact", href: "/contact" },
+      ],
+    },
+  ];
+}
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -55,9 +58,15 @@ function useMenus(pathname: string | null) {
   useEffect(() => setOpen(null), [pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    // A tap outside the header closes any open menu (tablets have no hover)
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element | null)?.closest?.("header")) setOpen(null);
+    };
     window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
       cancel();
     };
   }, []);
@@ -65,11 +74,13 @@ function useMenus(pathname: string | null) {
     open,
     show: (m: MenuId) => { cancel(); setOpen(m); },
     hide: () => { cancel(); timer.current = window.setTimeout(() => setOpen(null), 250); },
-    toggle: (m: MenuId) => { cancel(); setOpen((cur) => (cur === m ? null : m)); },
+    // Click only opens: hovering already opened it, so a toggle here would snap it shut.
+    toggle: (m: MenuId) => { cancel(); setOpen(m); },
   };
 }
 
-export function Header() {
+export function Header({ areas, industries }: { areas: NavArea[]; industries: NavLink[] }) {
+  const NAV = buildNav(industries);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -98,7 +109,47 @@ export function Header() {
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {NAV.map((item) =>
-            item.children && item.id ? (
+            item.id === "locations" ? (
+              <div key={item.label} onMouseEnter={() => menus.show("locations")} onMouseLeave={menus.hide}>
+                <button
+                  type="button"
+                  onClick={() => menus.toggle("locations")}
+                  aria-expanded={menus.open === "locations"}
+                  aria-controls="menu-locations"
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] transition-colors hover:bg-black/5 ${menus.open === "locations" || pathname?.startsWith("/locations") ? "text-ink" : "text-ink-2"}`}
+                >
+                  Locations <Chevron open={menus.open === "locations"} />
+                </button>
+                <AnimatePresence>
+                  {menus.open === "locations" && (
+                    <motion.div
+                      id="menu-locations"
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2 }}
+                      className="absolute inset-x-0 top-full z-50 px-5 pt-2 md:px-8"
+                    >
+                      <div className="mx-auto grid max-h-[calc(100vh-110px)] max-w-6xl grid-cols-[1.6fr_1fr_0.8fr] gap-10 overflow-y-auto rounded-3xl border border-black/5 bg-white p-8 shadow-[0_24px_60px_-20px_rgba(15,17,21,0.3)]">
+                        {areas.map((a) => (
+                          <div key={a.slug}>
+                            <Link href={`/locations/${a.slug}`} className="block border-b border-ink/15 pb-2 text-[15px] font-semibold text-ink hover:text-accent">{a.name}</Link>
+                            <ul className={`mt-3 gap-x-6 text-[14px] leading-7 ${a.towns.length > 12 ? "columns-3" : a.towns.length > 6 ? "columns-2" : ""}`}>
+                              {a.towns.map((t) => (
+                                <li key={t.slug}><Link href={`/locations/${t.slug}`} className="text-ink-2 hover:text-ink">{t.name}</Link></li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                        <p className="col-span-3 border-t border-ink/10 pt-4 text-[14px]">
+                          <Link href="/locations" className="font-medium text-ink hover:text-accent">See every area I serve</Link>
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : item.children && item.id ? (
               <div key={item.label} className="relative" onMouseEnter={() => menus.show(item.id!)} onMouseLeave={menus.hide}>
                 <button
                   type="button"
@@ -119,7 +170,7 @@ export function Header() {
                       transition={{ duration: 0.2 }}
                       className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2"
                     >
-                      <ul className="w-80 rounded-2xl border border-black/5 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(15,17,21,0.3)]">
+                      <ul className="max-h-[calc(100vh-110px)] w-80 overflow-y-auto rounded-2xl border border-black/5 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(15,17,21,0.3)]">
                         {item.children.map((c) => (
                           <li key={c.href + c.label}>
                             <Link href={c.href} className="block rounded-xl px-4 py-3 transition-colors hover:bg-paper">
@@ -184,6 +235,13 @@ export function Header() {
                 {[{ label: "Home", href: "/" } as NavItem, ...NAV].map((item, i) => (
                   <motion.li key={item.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i }} className="border-b border-ink/10 py-4">
                     <Link href={item.href} className="text-3xl font-semibold tracking-tight">{item.label}</Link>
+                    {item.id === "locations" && (
+                      <ul className="mt-2 grid gap-1">
+                        {areas.map((a) => (
+                          <li key={a.slug}><Link href={`/locations/${a.slug}`} className="block py-1 text-[17px] text-ink-2">{a.name}</Link></li>
+                        ))}
+                      </ul>
+                    )}
                     {item.children && (
                       <ul className="mt-2 grid gap-1">
                         {item.children.map((c) => (

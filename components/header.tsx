@@ -13,7 +13,7 @@ type MenuId = "services" | "work" | "locations" | "about";
 type NavItem = NavLink & { id?: MenuId; children?: NavLink[] };
 export type NavArea = { name: string; slug: string; towns: { name: string; slug: string }[] };
 
-function buildNav(industries: NavLink[]): NavItem[] {
+function buildNav(): NavItem[] {
   return [
     {
       id: "services",
@@ -26,7 +26,15 @@ function buildNav(industries: NavLink[]): NavItem[] {
         { label: "All services", href: "/services" },
       ],
     },
-    { id: "work", label: "Work", href: "/portfolio", children: [{ label: "All work", href: "/portfolio", note: "Every site I've built" }, ...industries] },
+    {
+      id: "work",
+      label: "Work",
+      href: "/portfolio",
+      children: [
+        { label: "All work", href: "/portfolio", note: "Every site I've built" },
+        { label: "Work by industry", href: "/industries", note: "Restoration, cleaning, painting and more" },
+      ],
+    },
     { id: "locations", label: "Locations", href: "/locations" },
     { label: "Guides", href: "/blog" },
     {
@@ -79,8 +87,8 @@ function useMenus(pathname: string | null) {
   };
 }
 
-export function Header({ areas, industries }: { areas: NavArea[]; industries: NavLink[] }) {
-  const NAV = buildNav(industries);
+export function Header({ areas }: { areas: NavArea[] }) {
+  const NAV = buildNav();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

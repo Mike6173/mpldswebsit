@@ -36,6 +36,7 @@ export default function PortfolioPage() {
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <H2>By <span className="serif">industry.</span></H2>
             <p className="mt-5 max-w-sm text-lg leading-relaxed text-ink-2">What a good site looks like for your kind of business, with the real sites I built for each.</p>
+            <p className="mt-5"><Link href="/industries" className="font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">See work by industry</Link></p>
           </Reveal>
           <Reveal delay={0.1}>
             <ul className="border-t border-ink/15">

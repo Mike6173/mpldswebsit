@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SOCIAL_INDUSTRIES.map((i) => page(`/services/social-media/${i.slug}`, 0.6)),
     page("/services", 0.7),
     page("/portfolio", 0.8),
+    page("/industries", 0.7),
     page("/locations", 0.7),
     ...COUNTIES.map((c) => page(`/locations/${c.slug}`, 0.7)),
     ...TOWNS.map((t) => page(`/locations/${t.slug}`, t.slug === "marlboro-nj" ? 0.9 : 0.7)),

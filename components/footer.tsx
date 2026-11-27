@@ -38,6 +38,7 @@ export function Footer() {
           <Col title="Locations" links={[...TOWNS.slice(0, 7).map((t) => ({ label: `${t.name}, NJ`, href: `/locations/${t.slug}` })), ...COUNTIES.map((c) => ({ label: c.name, href: `/locations/${c.slug}` })), { label: "All locations", href: "/locations" }]} />
           <Col title="More" links={[
             { label: "Work", href: "/portfolio" },
+            { label: "Work by industry", href: "/industries" },
             { label: "Guides", href: "/blog" },
             { label: "About Mike", href: "/about" },
             { label: "Newsletter", href: "/newsletter" },

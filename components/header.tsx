@@ -3,26 +3,29 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "@/components/logo";
 import { PhoneIcon } from "@/components/blocks";
-import { BRAND, PHONE, PHONE_HREF, TOWN, STATE } from "@/lib/site";
+import { BRAND, PHONE, PHONE_HREF } from "@/lib/site";
 
-type NavLink = { label: string; href: string };
+type NavLink = { label: string; href: string; note?: string };
+type MenuId = "services" | "about";
 type NavItem = NavLink & { id?: MenuId; children?: NavLink[] };
-type MenuId = "web" | "about";
 
 const NAV: NavItem[] = [
   {
-    id: "web",
-    label: "Websites & Apps",
-    href: "/services/web-design",
+    id: "services",
+    label: "Services",
+    href: "/services",
     children: [
-      { label: "Website & App Development", href: "/services/web-design" },
-      { label: "Website Portfolio", href: "/portfolio" },
+      { label: "Website & App Development", href: "/services/web-design", note: "Any platform, built to show up on Google" },
+      { label: "Social Media", href: "/services/social-media", note: "Posting and automation" },
+      { label: "Tech & AI Consulting", href: "/services/tech-consulting", note: "AI tools and automations" },
+      { label: "All services", href: "/services" },
     ],
   },
-  { label: "Social Media", href: "/services/social-media" },
-  { label: "Tech & AI Consulting", href: "/services/tech-consulting" },
+  { label: "Work", href: "/portfolio" },
+  { label: "Guides", href: "/blog" },
   {
     id: "about",
     label: "About",
@@ -30,21 +33,21 @@ const NAV: NavItem[] = [
     children: [
       { label: "About Mike", href: "/about" },
       { label: "Areas I serve", href: "/locations" },
-      { label: "Guides", href: "/blog" },
       { label: "Newsletter", href: "/newsletter" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
 
-function Chevron() {
+function Chevron({ open }: { open: boolean }) {
   return (
-    <svg className="w-3.5 h-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+    <svg className={`h-3.5 w-3.5 opacity-50 transition-transform duration-300 ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
     </svg>
   );
 }
 
-// Only one menu open at a time. Opens on hover or click, closes after the pointer leaves for a moment.
+// One menu open at a time. Opens on hover or click, closes shortly after the pointer leaves.
 function useMenus(pathname: string | null) {
   const [open, setOpen] = useState<MenuId | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -61,7 +64,7 @@ function useMenus(pathname: string | null) {
   return {
     open,
     show: (m: MenuId) => { cancel(); setOpen(m); },
-    hide: () => { cancel(); timer.current = window.setTimeout(() => setOpen(null), 300); },
+    hide: () => { cancel(); timer.current = window.setTimeout(() => setOpen(null), 250); },
     toggle: (m: MenuId) => { cancel(); setOpen((cur) => (cur === m ? null : m)); },
   };
 }
@@ -69,56 +72,73 @@ function useMenus(pathname: string | null) {
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menus = useMenus(pathname);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
   if (pathname?.startsWith("/dashboard")) return null;
+  const active = (href: string) => pathname === href || (href !== "/" && pathname?.startsWith(href + "/"));
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
-      <div className="bg-navy text-white text-[13px]">
-        <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">
-          <p className="truncate">Websites, apps, social media and AI help · {TOWN}, {STATE}</p>
-          <a href={PHONE_HREF} className="hidden sm:flex items-center gap-1.5 font-semibold hover:text-[#8cc4f5]">
-            <PhoneIcon className="w-3.5 h-3.5" /> Call {PHONE}
-          </a>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 h-[72px] flex items-center justify-between gap-4">
+    <header className={`sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${scrolled || open ? "bg-paper/80 shadow-[0_1px_0_rgba(15,17,21,0.08)] backdrop-blur-xl" : "bg-paper"}`}>
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <Link href="/" className="flex-shrink-0" aria-label={`${BRAND} home`}>
-          <Logo className="text-[16px] sm:text-[19px]" />
+          <Logo className="text-[15px] sm:text-[17px]" />
         </Link>
 
-        <nav className="hidden lg:flex items-center" aria-label="Main navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {NAV.map((item) =>
             item.children && item.id ? (
-              <div key={item.label} className="relative">
+              <div key={item.label} className="relative" onMouseEnter={() => menus.show(item.id!)} onMouseLeave={menus.hide}>
                 <button
                   type="button"
                   onClick={() => menus.toggle(item.id!)}
-                  onMouseEnter={() => menus.show(item.id!)}
-                  onMouseLeave={menus.hide}
                   aria-expanded={menus.open === item.id}
                   aria-controls={`menu-${item.id}`}
-                  className={`flex items-center gap-1 px-3 py-2 text-[15px] font-semibold whitespace-nowrap hover:text-accent-dark ${menus.open === item.id ? "text-accent-dark" : "text-navy"}`}
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] transition-colors hover:bg-black/5 ${menus.open === item.id || item.children.some((c) => active(c.href)) ? "text-ink" : "text-ink-2"}`}
                 >
-                  {item.label} <Chevron />
+                  {item.label} <Chevron open={menus.open === item.id} />
                 </button>
-                {menus.open === item.id && (
-                  <div id={`menu-${item.id}`} onMouseEnter={() => menus.show(item.id!)} onMouseLeave={menus.hide} className="absolute left-0 top-full z-50 pt-1">
-                    <ul className="w-64 bg-white border border-gray-300 shadow-[0_12px_32px_rgba(14,50,96,0.14)] py-2">
-                      {item.children.map((c) => (
-                        <li key={c.href}>
-                          <Link href={c.href} className="block px-4 py-2 text-sm text-gray-800 hover:bg-paper hover:text-accent-dark">{c.label}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                <AnimatePresence>
+                  {menus.open === item.id && (
+                    <motion.div
+                      id={`menu-${item.id}`}
+                      initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                      transition={{ duration: 0.2 }}
+                      className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2"
+                    >
+                      <ul className="w-80 rounded-2xl border border-black/5 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(15,17,21,0.3)]">
+                        {item.children.map((c) => (
+                          <li key={c.href + c.label}>
+                            <Link href={c.href} className="block rounded-xl px-4 py-3 transition-colors hover:bg-paper">
+                              <span className="block text-[15px] font-medium text-ink">{c.label}</span>
+                              {c.note && <span className="block text-[13px] text-ink-3">{c.note}</span>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             ) : (
-              <Link key={item.href} href={item.href} className="px-3 py-2 text-[15px] font-semibold text-navy whitespace-nowrap hover:text-accent-dark">
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-full px-4 py-2 text-[15px] transition-colors hover:bg-black/5 ${active(item.href) ? "text-ink" : "text-ink-2"}`}
+              >
                 {item.label}
               </Link>
             ),
@@ -126,61 +146,62 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className="hidden xl:inline-flex items-center border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold px-4 py-2 text-[15px] whitespace-nowrap">
+          <a href={PHONE_HREF} className="hidden items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[15px] text-ink-2 transition-colors hover:text-ink xl:flex">
+            <PhoneIcon /> {PHONE}
+          </a>
+          <Link href="/contact" className="hidden whitespace-nowrap rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-white transition-transform duration-300 hover:-translate-y-0.5 sm:inline-flex">
             Get a quote
           </Link>
-          <a href={PHONE_HREF} className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold px-4 py-2.5 text-[15px] whitespace-nowrap">
-            <PhoneIcon className="w-4 h-4" />
-            <span className="hidden sm:inline">{PHONE}</span>
-            <span className="sm:hidden">Call</span>
+          <a href={PHONE_HREF} className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white sm:hidden" aria-label={`Call ${PHONE}`}>
+            <PhoneIcon />
           </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-gray-300 text-navy"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-              {open ? <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" /> : <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />}
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              {open ? <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" /> : <path strokeLinecap="round" d="M4 8h16M4 16h16" />}
             </svg>
           </button>
         </div>
       </div>
 
-      {open && (
-        <div id="mobile-menu" className="lg:hidden border-t border-gray-200 bg-white max-h-[calc(100dvh-108px)] overflow-y-auto overscroll-contain">
-          <div className="max-w-7xl mx-auto px-4 py-4 grid gap-5">
-            <div className="grid gap-2">
-              <a href={PHONE_HREF} className="flex items-center justify-center gap-2 bg-accent text-white font-bold py-3.5 text-lg">
-                <PhoneIcon /> Call {PHONE}
-              </a>
-              <Link href="/contact" className="flex items-center justify-center border-2 border-navy text-navy font-bold py-3 text-lg">
-                Get a free quote
-              </Link>
-            </div>
-            <ul className="border-t-2 border-navy">
-              <li><Link href="/" className="block py-3 font-heading font-bold text-navy border-b border-gray-200">Home</Link></li>
-              {NAV.map((item) =>
-                item.children ? (
-                  <li key={item.label} className="border-b border-gray-200 py-3">
-                    <p className="font-heading font-bold text-navy">{item.label}</p>
-                    <ul className="mt-1">
-                      {item.children.map((c) => (
-                        <li key={c.href}><Link href={c.href} className="block py-1.5 text-gray-800">{c.label}</Link></li>
-                      ))}
-                    </ul>
-                  </li>
-                ) : (
-                  <li key={item.label}><Link href={item.href} className="block py-3 font-heading font-bold text-navy border-b border-gray-200">{item.label}</Link></li>
-                ),
-              )}
-              <li><Link href="/contact" className="block py-3 font-heading font-bold text-navy border-b border-gray-200">Contact</Link></li>
-            </ul>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-x-0 bottom-0 top-[76px] overflow-y-auto overscroll-contain bg-paper lg:hidden"
+          >
+            <nav className="mx-auto max-w-7xl px-5 pb-16 pt-4" aria-label="Mobile">
+              <ul>
+                {[{ label: "Home", href: "/" } as NavItem, ...NAV].map((item, i) => (
+                  <motion.li key={item.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i }} className="border-b border-ink/10 py-4">
+                    <Link href={item.href} className="text-3xl font-semibold tracking-tight">{item.label}</Link>
+                    {item.children && (
+                      <ul className="mt-2 grid gap-1">
+                        {item.children.map((c) => (
+                          <li key={c.href + c.label}><Link href={c.href} className="block py-1 text-[17px] text-ink-2">{c.label}</Link></li>
+                        ))}
+                      </ul>
+                    )}
+                  </motion.li>
+                ))}
+              </ul>
+              <div className="mt-8 grid gap-3">
+                <Link href="/contact" className="rounded-full bg-ink py-4 text-center text-[17px] font-medium text-white">Get a free quote</Link>
+                <a href={PHONE_HREF} className="flex items-center justify-center gap-2 rounded-full border border-ink/20 py-4 text-[17px] font-medium"><PhoneIcon /> Call {PHONE}</a>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

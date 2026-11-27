@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageTop, Breadcrumbs, H2, SpecList, ClosingCTA, JsonLd, Wrap, CallButtons } from "@/components/blocks";
+import { Wrap, PageHead, Breadcrumbs, Buttons, SpecList, ClosingCTA, JsonLd, TextLink } from "@/components/blocks";
+import { Reveal, ScrollWords } from "@/components/motion";
 import { Logo } from "@/components/logo";
 import { SITE_URL, OWNER, TOWN, STATE, COUNTY, PHONE, PHONE_HREF, EMAIL } from "@/lib/site";
 
@@ -26,50 +27,49 @@ export default function AboutPage() {
         }}
       />
       <Breadcrumbs items={[{ name: "About" }]} />
-      <PageTop title="Hey, I'm Mike." intro={`I run MPL Digital Services out of ${TOWN}, NJ.`} />
+      <PageHead title={<>Hey, I&apos;m <span className="serif">Mike.</span></>} intro={`I run MPL Digital Services out of ${TOWN}, NJ.`} />
 
-      <section className="py-16 px-4 bg-white">
-        <Wrap className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <div className="space-y-5 text-lg leading-relaxed text-gray-700 max-w-[65ch]">
-            <p>
-              I&apos;ve always been into technology. These days I do a lot of tech consulting for businesses, mostly here in {TOWN} and around {COUNTY}.
-            </p>
-            <p>
-              A lot of my work comes from cold calling and networking. People tell me a problem in their business and I help them figure it out.
-              Sometimes that&apos;s a new website. Sometimes it&apos;s getting their social media running on autopilot. Sometimes it&apos;s an app or an AI tool that saves them a few hours a week.
-            </p>
-            <p>Whatever it is, I keep it simple and I explain it in plain English.</p>
-            <CallButtons dark={false} className="pt-3" />
-          </div>
-          <aside>
-            <Logo className="text-[26px]" />
-            <SpecList
-              cols="sm:grid-cols-[130px_1fr]"
-              rows={[
-                { term: "Name", detail: OWNER },
-                { term: "Based in", detail: `${TOWN}, ${STATE}` },
-                { term: "Websites & apps", detail: <Link href="/services/web-design" className="text-accent-dark hover:underline">Any platform, SEO included</Link> },
-                { term: "Social media", detail: <Link href="/services/social-media" className="text-accent-dark hover:underline">Posting and automation</Link> },
-                { term: "Tech & AI", detail: <Link href="/services/tech-consulting" className="text-accent-dark hover:underline">Tools, AI and automations</Link> },
-                { term: "Graphics", detail: "Digital art and graphics in Canva" },
-                { term: "Video editing", detail: "Coming soon" },
-                { term: "Contact", detail: <><a href={PHONE_HREF} className="font-semibold text-accent-dark hover:underline">{PHONE}</a><br /><a href={`mailto:${EMAIL}`} className="text-accent-dark hover:underline break-all">{EMAIL}</a></> },
-              ]}
-            />
-            <p className="mt-6 text-gray-700">
-              Want short tips once in a while? <Link href="/newsletter" className="font-semibold text-accent-dark hover:underline">Join the newsletter</Link>.
-            </p>
-          </aside>
+      <section className="pb-16 md:pb-24">
+        <Wrap>
+          <ScrollWords
+            className="mx-auto max-w-4xl text-center text-[clamp(1.7rem,3.8vw,3rem)] font-medium leading-[1.2] tracking-[-0.03em]"
+            text="People tell me a problem in their business and I help them figure it out. Sometimes that's a website. Sometimes it's social media on autopilot. Sometimes it's an AI tool that saves a few hours a week."
+          />
         </Wrap>
       </section>
 
-      <section className="py-14 px-4 bg-paper">
-        <Wrap>
-          <H2>See what I&apos;ve built</H2>
-          <p className="mt-3 text-lg text-gray-700">
-            The <Link href="/portfolio" className="font-semibold text-accent-dark hover:underline">website portfolio</Link> has real, live sites for service businesses and online stores.
-          </p>
-        </Wrap>
+      <section className="px-3 py-6 md:px-5">
+        <div className="rounded-[32px] bg-white px-5 py-16 md:px-12 md:py-20">
+          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.2fr_1fr]">
+            <Reveal className="space-y-5 text-lg leading-relaxed text-ink-2">
+              <p>I&apos;ve always been into technology. These days I do a lot of tech consulting for businesses, mostly here in {TOWN} and around {COUNTY}.</p>
+              <p>A lot of my work comes from cold calling and networking. You won&apos;t get passed around. You call me, I do the work, and I explain it in plain English.</p>
+              <p>Want short tips once in a while? <TextLink href="/newsletter">Join the newsletter</TextLink>.</p>
+              <Buttons className="pt-4" />
+            </Reveal>
+            <div>
+              <Reveal><Logo className="mb-8 text-[24px]" /></Reveal>
+              <SpecList
+                cols="md:grid-cols-[150px_1fr]"
+                rows={[
+                  { term: "Based in", detail: `${TOWN}, ${STATE}` },
+                  { term: "Websites & apps", detail: <Link href="/services/web-design" className="underline decoration-ink/30 underline-offset-4 hover:text-ink">Any platform, built to show up on Google</Link> },
+                  { term: "Social media", detail: <Link href="/services/social-media" className="underline decoration-ink/30 underline-offset-4 hover:text-ink">Posting and automation</Link> },
+                  { term: "Tech & AI", detail: <Link href="/services/tech-consulting" className="underline decoration-ink/30 underline-offset-4 hover:text-ink">Tools, AI and automations</Link> },
+                  { term: "Graphics", detail: "Digital art and graphics in Canva" },
+                  { term: "Video editing", detail: "Coming soon" },
+                  { term: "Contact", detail: <><a href={PHONE_HREF} className="font-medium text-ink">{PHONE}</a><br /><a href={`mailto:${EMAIL}`} className="break-all">{EMAIL}</a></> },
+                ]}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 text-center">
+        <Reveal>
+          <p className="text-lg text-ink-2">Want to see the work? <TextLink href="/portfolio">Here are the sites I&apos;ve built</TextLink>.</p>
+        </Reveal>
       </section>
 
       <ClosingCTA title="Tell me what's going on." />

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Source_Sans_3 } from "next/font/google";
+import { Geist, Instrument_Serif, Montserrat } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "@/components/header";
@@ -7,18 +7,20 @@ import { Footer } from "@/components/footer";
 import { MobileBar } from "@/components/mobile-bar";
 import { Tracker } from "@/components/tracker";
 import { JsonLd } from "@/components/blocks";
+import { MotionRoot } from "@/components/motion";
 import { SERVICES } from "@/lib/services";
 import { TOWNS } from "@/lib/town-data";
-import { BRAND, SHORT, SITE_URL, OWNER, EMAIL, PHONE, TOWN, STATE, ZIP, COUNTY } from "@/lib/site";
+import { BRAND, SHORT, SITE_URL, OWNER, EMAIL, TOWN, STATE, ZIP, COUNTY } from "@/lib/site";
 
-const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
-const sourceSans = Source_Sans_3({ variable: "--font-source", subsets: ["latin"], display: "swap" });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
+const instrument = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-instrument" });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["700", "800"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Web Design & Digital Services in Marlboro, NJ | MPLDS", template: "%s | MPLDS" },
   description:
-    "Mike Lopez builds websites, apps and social media for small businesses in Marlboro, NJ and Monmouth County. Any platform, SEO included. Call (732) 533-8578.",
+    "Mike Lopez builds websites, apps and social media for small businesses in Marlboro, NJ and Monmouth County. Any platform, built to show up on Google. Call (732) 533-8578.",
   applicationName: BRAND,
   authors: [{ name: OWNER }],
   // Add the Search Console meta tag token here once the property is created:
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 
-export const viewport: Viewport = { themeColor: "#0e3260" };
+export const viewport: Viewport = { themeColor: "#f5f5f3" };
 
 // Service-area business run from Mike's home: town and ZIP only, no street address.
 const business = {
@@ -60,15 +62,17 @@ const business = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${sourceSans.variable}`}>
+    <html lang="en" className={`${geist.variable} ${instrument.variable} ${montserrat.variable}`}>
       <body className="min-h-dvh flex flex-col antialiased">
         <JsonLd data={business} />
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-navy focus:text-white focus:px-4 focus:py-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-ink focus:text-white focus:rounded-full focus:px-4 focus:py-2">
           Skip to content
         </a>
-        <Header />
-        <main id="main" className="flex-1">{children}</main>
-        <Footer />
+        <MotionRoot>
+          <Header />
+          <main id="main" className="flex-1">{children}</main>
+          <Footer />
+        </MotionRoot>
         <MobileBar />
         <Tracker />
         <Analytics />

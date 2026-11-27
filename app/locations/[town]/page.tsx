@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Hero, Breadcrumbs, H2, SpecList, ClosingCTA, FaqList, JsonLd, faqSchema, Wrap } from "@/components/blocks";
+import { Wrap, H2, PageHead, Breadcrumbs, Buttons, SpecList, WorkCard, ClosingCTA, FaqList, JsonLd, faqSchema, TextLink } from "@/components/blocks";
+import { Reveal, HoverList } from "@/components/motion";
 import { TOWNS, getTown } from "@/lib/town-data";
 import { SERVICES } from "@/lib/services";
 import { getMarkdownPosts } from "@/lib/blog";
-import { SITE_URL, BRAND, PHONE, STATE, SERVICE_PROJECTS, ECOMMERCE_PROJECTS } from "@/lib/site";
+import { SITE_URL, BRAND, PHONE, STATE, ALL_PROJECTS } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -35,8 +36,8 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
   const place = `${t.name}, ${STATE}`;
   const nearby = t.nearby.map(getTown).filter((x) => x !== undefined);
   const guides = getMarkdownPosts().slice(0, 3);
-  const images = [SERVICE_PROJECTS, ECOMMERCE_PROJECTS].flat().map((p) => p.image);
-  const image = images[TOWNS.findIndex((x) => x.slug === town) % images.length];
+  const idx = TOWNS.findIndex((x) => x.slug === town);
+  const work = [ALL_PROJECTS[idx % ALL_PROJECTS.length], ALL_PROJECTS[(idx + 3) % ALL_PROJECTS.length]];
   const faqs = [
     t.faq,
     { question: `Can we meet in person in ${t.name}?`, answer: `Yes. I'm based in Marlboro, so ${t.name} is a short drive. We can also do everything by phone and email.` },
@@ -60,58 +61,72 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
         ]}
       />
       <Breadcrumbs items={[{ name: "Areas I serve", href: "/locations" }, { name: t.name }]} />
-      <Hero
-        title={`Web design in ${place}`}
-        subtitle={t.intro[0]}
-        images={[image]}
-        lead={t.includes?.length ? `Also covering ${t.includes.join(", ")}` : `Serving ${t.name} and ${t.county}`}
-      />
+      <PageHead
+        small={t.includes?.length ? `Also covering ${t.includes.join(", ")}` : t.county}
+        title={<>Web design in <span className="serif">{t.name},</span> NJ</>}
+        intro={t.intro[0]}
+      >
+        <Buttons center />
+      </PageHead>
 
-      <section className="py-16 px-4 bg-white">
-        <Wrap className="max-w-5xl">
-          <H2>Websites and social media for {t.name} businesses</H2>
-          <div className="mt-5 space-y-4 text-lg leading-relaxed text-gray-700 max-w-[70ch]">
-            {t.intro.slice(1).map((p) => <p key={p.slice(0, 30)}>{p}</p>)}
+      <section className="py-12 md:py-20">
+        <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <H2>For {t.name} <span className="serif">businesses.</span></H2>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-2">
+              {t.intro.slice(1).map((p) => <p key={p.slice(0, 30)}>{p}</p>)}
+            </div>
+          </Reveal>
+          <SpecList rows={t.notes} cols="md:grid-cols-[200px_1fr]" />
+        </Wrap>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <Wrap>
+          <Reveal className="mb-10"><H2>What I can do in {t.name}</H2></Reveal>
+          <HoverList rows={SERVICES.map((s) => ({ title: s.name, text: s.short, href: `/services/${s.slug}`, image: s.image }))} />
+        </Wrap>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <Wrap>
+          <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <H2>A couple of sites I&apos;ve <span className="serif">built.</span></H2>
+            <TextLink href="/portfolio">See all the work</TextLink>
+          </Reveal>
+          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+            {work.map((p, i) => <Reveal key={p.url} delay={i * 0.12}><WorkCard project={p} /></Reveal>)}
           </div>
-          <SpecList rows={t.notes} />
         </Wrap>
       </section>
 
-      <section className="py-16 px-4 bg-paper">
-        <Wrap className="max-w-5xl">
-          <H2>What I can do for you in {t.name}</H2>
-          <SpecList
-            rows={SERVICES.map((s) => ({
-              term: s.name,
-              detail: <>{s.short} <Link href={`/services/${s.slug}`} className="font-semibold text-accent-dark hover:underline">{s.name} details</Link></>,
-            }))}
-          />
-          <p className="mt-6 text-gray-700">
-            See real sites in the <Link href="/portfolio" className="font-semibold text-accent-dark hover:underline">website portfolio</Link>.
-          </p>
-        </Wrap>
-      </section>
+      <FaqList title={`${t.name} questions`} items={faqs} />
 
-      <FaqList title={`${t.name} questions`} items={faqs} bg="bg-white" />
-
-      <section className="py-14 px-4 bg-paper">
-        <Wrap className="max-w-5xl">
-          <H2>Also serving near {t.name}</H2>
-          <dl className="mt-6 border-t border-gray-300">
-            <div className="grid sm:grid-cols-[220px_1fr] gap-2 py-4 border-b border-gray-300">
-              <dt className="font-semibold text-navy">Nearby towns</dt>
-              <dd className="flex flex-wrap gap-x-5 gap-y-1">
-                {nearby.map((n) => <Link key={n.slug} href={`/locations/${n.slug}`} className="text-accent-dark hover:underline">{n.name}</Link>)}
-                <Link href="/locations" className="text-accent-dark hover:underline">All areas</Link>
-              </dd>
-            </div>
-            <div className="grid sm:grid-cols-[220px_1fr] gap-2 py-4 border-b border-gray-300">
-              <dt className="font-semibold text-navy">Guides</dt>
-              <dd className="grid gap-1">
-                {guides.map((g) => <Link key={g.slug} href={`/blog/${g.slug}`} className="text-accent-dark hover:underline">{g.title}</Link>)}
-              </dd>
-            </div>
-          </dl>
+      <section className="pb-20 md:pb-28">
+        <Wrap className="grid gap-12 md:grid-cols-2">
+          <Reveal>
+            <p className="text-[15px] text-ink-3">Nearby towns</p>
+            <ul className="mt-4 border-t border-ink/15">
+              {nearby.map((n) => (
+                <li key={n.slug} className="border-b border-ink/15">
+                  <Link href={`/locations/${n.slug}`} className="group block py-4 text-2xl font-semibold tracking-tight">
+                    <span className="inline-block transition-transform duration-500 group-hover:translate-x-2">{n.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5"><TextLink href="/locations">All areas</TextLink></p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="text-[15px] text-ink-3">Guides</p>
+            <ul className="mt-4 border-t border-ink/15">
+              {guides.map((g) => (
+                <li key={g.slug} className="border-b border-ink/15">
+                  <Link href={`/blog/${g.slug}`} className="block py-4 text-[17px] text-ink-2 hover:text-ink">{g.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </Wrap>
       </section>
 

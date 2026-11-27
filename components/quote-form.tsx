@@ -17,8 +17,8 @@ async function send(data: Record<string, string>) {
   if (!res.ok) throw new Error("Form failed");
 }
 
-const field = "w-full border border-gray-400 bg-white px-4 py-3 text-[16px] text-ink placeholder:text-gray-500 focus:border-navy focus:outline-none";
-const label = "mb-1.5 block text-[15px] font-semibold text-navy";
+const field = "w-full rounded-2xl border border-ink/15 bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-ink-3 transition-colors focus:border-ink focus:outline-none";
+const label = "mb-2 block text-[15px] font-medium text-ink";
 
 export function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -49,9 +49,9 @@ export function QuoteForm() {
 
   if (status === "sent") {
     return (
-      <div className="border-t-4 border-accent bg-paper p-8">
-        <p className="font-heading text-2xl font-extrabold text-navy">Got it, thanks.</p>
-        <p className="mt-2 text-gray-700">I&apos;ll get back to you soon, usually within a day.</p>
+      <div className="rounded-3xl bg-paper p-8">
+        <p className="text-3xl font-semibold tracking-tight">Got it, thanks.</p>
+        <p className="mt-2 text-ink-2">I&apos;ll get back to you soon, usually within a day.</p>
       </div>
     );
   }
@@ -74,7 +74,7 @@ export function QuoteForm() {
           <input id="name" name="name" required autoComplete="name" className={field} />
         </div>
         <div>
-          <label htmlFor="phone" className={label}>Phone <span className="font-normal text-gray-600">(optional)</span></label>
+          <label htmlFor="phone" className={label}>Phone <span className="font-normal text-ink-3">(optional)</span></label>
           <input id="phone" name="phone" type="tel" autoComplete="tel" className={field} />
         </div>
         <div>
@@ -82,13 +82,13 @@ export function QuoteForm() {
           <input id="email" name="email" type="email" required autoComplete="email" className={field} />
         </div>
         <div>
-          <label htmlFor="business" className={label}>Business <span className="font-normal text-gray-600">(optional)</span></label>
+          <label htmlFor="business" className={label}>Business <span className="font-normal text-ink-3">(optional)</span></label>
           <input id="business" name="business" autoComplete="organization" className={field} />
         </div>
       </div>
 
       <div>
-        <label htmlFor="town" className={label}>Town <span className="font-normal text-gray-600">(optional)</span></label>
+        <label htmlFor="town" className={label}>Town <span className="font-normal text-ink-3">(optional)</span></label>
         <input id="town" name="town" placeholder="Marlboro, Manalapan, Holmdel..." className={field} />
       </div>
 
@@ -98,7 +98,7 @@ export function QuoteForm() {
       </div>
 
       {status === "error" && (
-        <p role="alert" className="text-[15px] text-accent-dark">
+        <p role="alert" className="text-[15px] text-red-700">
           That didn&apos;t go through. Try again, or email me at <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>.
         </p>
       )}
@@ -106,7 +106,7 @@ export function QuoteForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex w-full items-center justify-center bg-accent hover:bg-accent-dark px-7 py-4 text-lg font-bold text-white disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center rounded-full bg-ink px-8 py-4 text-[16px] font-medium text-white transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? "Sending..." : "Send it"}
       </button>
@@ -130,7 +130,7 @@ export function NewsletterForm() {
     }
   }
 
-  if (status === "sent") return <p className="text-lg font-semibold">You&apos;re on the list. Thanks!</p>;
+  if (status === "sent") return <p className="text-lg font-medium">You&apos;re on the list. Thanks!</p>;
 
   return (
     <form onSubmit={onSubmit} className="max-w-lg">
@@ -138,11 +138,11 @@ export function NewsletterForm() {
       <label htmlFor="nl-email" className="sr-only">Email</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input id="nl-email" name="email" type="email" required placeholder="you@email.com" autoComplete="email" className={field} />
-        <button type="submit" disabled={status === "sending"} className="shrink-0 bg-accent hover:bg-accent-dark px-6 py-3 font-bold text-white disabled:opacity-60">
+        <button type="submit" disabled={status === "sending"} className="shrink-0 rounded-full bg-ink px-7 py-3.5 font-medium text-white disabled:opacity-60">
           {status === "sending" ? "Adding..." : "Sign me up"}
         </button>
       </div>
-      {status === "error" && <p role="alert" className="mt-3 text-[15px] text-accent-dark">Something went wrong. Try again in a minute.</p>}
+      {status === "error" && <p role="alert" className="mt-3 text-[15px] text-red-700">Something went wrong. Try again in a minute.</p>}
     </form>
   );
 }

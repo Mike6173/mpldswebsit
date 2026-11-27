@@ -31,7 +31,7 @@ export const TOWNS: TownData[] = [
     notes: [
       { term: "Meeting in person", detail: "Yes. I'm in Marlboro, so meeting at your shop, office or a coffee place in town is easy." },
       { term: "Who I work with", detail: "Contractors, shops, restaurants, home service businesses and people starting something new." },
-      { term: "Local search", detail: "Your town name on the right pages, Google Business Profile help and a sitemap Google can read, so people in Marlboro and Morganville find you." },
+      { term: "Local search", detail: "Your town name on the right pages and help getting on Google Maps, so people in Marlboro and Morganville find you." },
     ],
     nearby: ["manalapan-nj", "holmdel-nj", "colts-neck-nj", "freehold-nj", "matawan-nj", "old-bridge-nj"],
     faq: {

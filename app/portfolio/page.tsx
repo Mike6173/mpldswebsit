@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PageTop, Breadcrumbs, H2, WorkShot, ClosingCTA, Wrap } from "@/components/blocks";
+import { Wrap, PageHead, Breadcrumbs, ClosingCTA } from "@/components/blocks";
+import { Reveal, WorkFilter } from "@/components/motion";
 import { SERVICE_PROJECTS, ECOMMERCE_PROJECTS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,36 +11,24 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
+  const projects = [
+    ...SERVICE_PROJECTS.map((p) => ({ ...p, kind: "service" as const })),
+    ...ECOMMERCE_PROJECTS.map((p) => ({ ...p, kind: "store" as const })),
+  ];
   return (
     <>
-      <Breadcrumbs items={[{ name: "Website Portfolio" }]} />
-      <PageTop title="Sites I've built" intro="These are all real and live. Click any one to check it out.">
-        <nav aria-label="Jump to" className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-          <a href="#service-based" className="underline underline-offset-4 hover:text-[#ff8a5c]">Service businesses ({SERVICE_PROJECTS.length})</a>
-          <a href="#ecommerce" className="underline underline-offset-4 hover:text-[#ff8a5c]">Online stores ({ECOMMERCE_PROJECTS.length})</a>
-        </nav>
-      </PageTop>
-
-      <section id="service-based" className="scroll-mt-28 py-16 px-4 bg-white">
+      <Breadcrumbs items={[{ name: "Work" }]} />
+      {/* Old links point at these spots */}
+      <span id="service-based" />
+      <span id="ecommerce" />
+      <PageHead title={<>Sites I&apos;ve <span className="serif">built.</span></>} intro="Every one of these is real and live. Click any of them to check it out." />
+      <section className="pb-24">
         <Wrap>
-          <H2>Service businesses</H2>
-          <p className="mt-3 text-lg text-gray-700">Sites built to get calls and quote requests.</p>
-          <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
-            {SERVICE_PROJECTS.map((p, i) => <WorkShot key={p.url} project={p} priority={i < 2} />)}
-          </div>
+          <Reveal>
+            <WorkFilter projects={projects} />
+          </Reveal>
         </Wrap>
       </section>
-
-      <section id="ecommerce" className="scroll-mt-28 py-16 px-4 bg-paper">
-        <Wrap>
-          <H2>Online stores</H2>
-          <p className="mt-3 text-lg text-gray-700">Shops built to sell products online.</p>
-          <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
-            {ECOMMERCE_PROJECTS.map((p) => <WorkShot key={p.url} project={p} />)}
-          </div>
-        </Wrap>
-      </section>
-
       <ClosingCTA title="Want yours on this page?" />
     </>
   );

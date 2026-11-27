@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Hero, Breadcrumbs, H2, SpecList, ClosingCTA, FaqList, JsonLd, faqSchema, Wrap, WorkShot } from "@/components/blocks";
+import { Wrap, H2, PageHead, Breadcrumbs, Buttons, SpecList, WorkCard, ClosingCTA, FaqList, JsonLd, faqSchema, TextLink } from "@/components/blocks";
+import { Reveal, Frame, Marquee } from "@/components/motion";
 import { SERVICES, getService } from "@/lib/services";
 import { TOWNS } from "@/lib/town-data";
 import { getMarkdownPosts } from "@/lib/blog";
@@ -49,38 +50,55 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         ]}
       />
       <Breadcrumbs items={[{ name: "Services", href: "/services" }, { name: s.name }]} />
-      <Hero title={s.h1} subtitle={s.intro} images={[s.image]} imageAlt={s.imageAlt} />
+      <PageHead small={`${s.name} · ${TOWN}, ${STATE}`} title={s.h1} intro={s.intro}>
+        <Buttons center />
+      </PageHead>
 
-      <section className="py-16 px-4 bg-white">
-        <Wrap className="max-w-5xl">
-          <H2>{s.getTitle}</H2>
-          <SpecList rows={s.get} />
+      <section className="px-3 md:px-5">
+        <Reveal>
+          <figure className="rounded-[32px] bg-[#e9e9e6] px-4 pt-10 pb-8 sm:px-10 md:pt-16">
+            <div className="mx-auto max-w-4xl">
+              <Frame src={s.image} alt={s.imageAlt} host={s.imageHost} priority />
+            </div>
+            <figcaption className="mt-5 text-center text-[14px] text-ink-3">{s.imageCaption}</figcaption>
+          </figure>
+        </Reveal>
+      </section>
+
+      <section className="py-20 md:py-28">
+        <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <H2>{s.getTitle}.</H2>
+          </Reveal>
+          <SpecList rows={s.get} cols="md:grid-cols-[240px_1fr]" />
         </Wrap>
       </section>
 
       {slug === "web-design" && (
         <>
-          <section className="py-16 px-4 bg-paper">
-            <Wrap className="max-w-5xl">
-              <H2>I can build on pretty much anything</H2>
-              <p className="mt-3 text-lg text-gray-700">Already have a site on one of these? I can often fix it up instead of starting over.</p>
-              <SpecList rows={PLATFORMS.map((p) => ({ term: p.name, detail: p.note }))} />
-              {guide && (
-                <p className="mt-6 text-gray-700">
-                  Not sure which one fits? Read <Link href={`/blog/${guide.slug}`} className="font-semibold text-accent-dark hover:underline">{guide.title}</Link>.
-                </p>
-              )}
+          <section className="py-10 md:py-14">
+            <Reveal><p className="mb-6 text-center text-[15px] text-ink-3">I can build on pretty much anything</p></Reveal>
+            <Marquee items={PLATFORMS.map((p) => p.name)} />
+          </section>
+          <section className="py-16 md:py-24">
+            <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+              <Reveal className="lg:sticky lg:top-28 lg:self-start">
+                <H2>Which platform?</H2>
+                <p className="mt-5 max-w-sm text-lg leading-relaxed text-ink-2">Already have a site on one of these? I can often fix it up instead of starting over.</p>
+                {guide && <p className="mt-5"><TextLink href={`/blog/${guide.slug}`}>Read the guide: picking a platform</TextLink></p>}
+              </Reveal>
+              <SpecList rows={PLATFORMS.map((p) => ({ term: p.name, detail: p.note }))} cols="md:grid-cols-[240px_1fr]" />
             </Wrap>
           </section>
-          <section className="py-16 px-4 bg-white">
+          <section className="py-16 md:py-24">
             <Wrap>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <H2>Sites I&apos;ve built</H2>
-                <Link href="/portfolio" className="font-semibold text-accent-dark hover:underline">See the full portfolio</Link>
-              </div>
-              <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
-                <WorkShot project={SERVICE_PROJECTS[1]} />
-                <WorkShot project={ECOMMERCE_PROJECTS[0]} />
+              <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+                <H2>Sites I&apos;ve <span className="serif">built.</span></H2>
+                <TextLink href="/portfolio">See all the work</TextLink>
+              </Reveal>
+              <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+                <Reveal><WorkCard project={SERVICE_PROJECTS[1]} /></Reveal>
+                <Reveal delay={0.12}><WorkCard project={ECOMMERCE_PROJECTS[0]} /></Reveal>
               </div>
             </Wrap>
           </section>
@@ -89,29 +107,31 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <FaqList title={`${s.name} questions`} items={s.faq} />
 
-      <section className="py-14 px-4 bg-white">
-        <Wrap className="max-w-5xl">
-          <H2>Also good to know</H2>
-          <dl className="mt-6 border-t border-gray-300">
-            <div className="grid sm:grid-cols-[220px_1fr] gap-2 py-4 border-b border-gray-300">
-              <dt className="font-semibold text-navy">Other services</dt>
-              <dd className="flex flex-wrap gap-x-5 gap-y-1">
-                {others.map((o) => <Link key={o.slug} href={`/services/${o.slug}`} className="text-accent-dark hover:underline">{o.name}</Link>)}
-              </dd>
-            </div>
-            <div className="grid sm:grid-cols-[220px_1fr] gap-2 py-4 border-b border-gray-300">
-              <dt className="font-semibold text-navy">Areas I serve</dt>
-              <dd className="flex flex-wrap gap-x-5 gap-y-1">
-                {TOWNS.map((t) => <Link key={t.slug} href={`/locations/${t.slug}`} className="text-accent-dark hover:underline">{t.name}</Link>)}
-              </dd>
-            </div>
-            {guide && (
-              <div className="grid sm:grid-cols-[220px_1fr] gap-2 py-4 border-b border-gray-300">
-                <dt className="font-semibold text-navy">Guide</dt>
-                <dd><Link href={`/blog/${guide.slug}`} className="text-accent-dark hover:underline">{guide.title}</Link></dd>
-              </div>
-            )}
-          </dl>
+      <section className="pb-20 md:pb-28">
+        <Wrap className="grid gap-12 md:grid-cols-2">
+          <Reveal>
+            <p className="text-[15px] text-ink-3">Other services</p>
+            <ul className="mt-4 border-t border-ink/15">
+              {others.map((o) => (
+                <li key={o.slug} className="border-b border-ink/15">
+                  <Link href={`/services/${o.slug}`} className="group block py-5 text-3xl font-semibold tracking-tight">
+                    <span className="inline-block transition-transform duration-500 group-hover:translate-x-2">{o.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="text-[15px] text-ink-3">Areas I serve</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 border-t border-ink/15">
+              {TOWNS.map((t) => (
+                <li key={t.slug} className="border-b border-ink/15">
+                  <Link href={`/locations/${t.slug}`} className="block py-3 text-[17px] text-ink-2 hover:text-ink">{t.name}</Link>
+                </li>
+              ))}
+            </ul>
+            {guide && <p className="mt-6 text-ink-2">Guide: <TextLink href={`/blog/${guide.slug}`}>{guide.title}</TextLink></p>}
+          </Reveal>
         </Wrap>
       </section>
 

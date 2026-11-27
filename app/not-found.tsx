@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { PageTop, CallButtons } from "@/components/blocks";
+import { PageHead, Buttons } from "@/components/blocks";
 
 export default function NotFound() {
   return (
-    <>
-      <PageTop
-        title="This page doesn't exist"
-        intro={<>It might have moved. Try the <Link href="/" className="underline">home page</Link>, or just call and tell me what you were looking for.</>}
+    <div className="pb-24">
+      <PageHead
+        title={<>This page doesn&apos;t <span className="serif">exist.</span></>}
+        intro={<>It might have moved. Try the <Link href="/" className="underline underline-offset-4">home page</Link>, or just call and tell me what you were looking for.</>}
       >
-        <CallButtons />
-      </PageTop>
-    </>
+        <Buttons center />
+      </PageHead>
+    </div>
   );
 }

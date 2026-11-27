@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageTop, Breadcrumbs } from "@/components/blocks";
+import { PageHead, Breadcrumbs } from "@/components/blocks";
 import { NewsletterForm } from "@/components/quote-form";
 
 export const metadata: Metadata = {
@@ -11,14 +11,16 @@ export const metadata: Metadata = {
 
 export default function NewsletterPage() {
   return (
-    <>
+    <div className="pb-24">
       <Breadcrumbs items={[{ name: "Newsletter" }]} />
-      <PageTop
-        title="Short tips. Once in a while."
+      <PageHead
+        title={<>Short tips. <span className="serif">Once in a while.</span></>}
         intro="Quick, useful stuff about websites, social media and AI for people who run a business. No spam, and you can leave whenever you want."
       >
-        <NewsletterForm />
-      </PageTop>
-    </>
+        <div className="mx-auto flex max-w-lg justify-center">
+          <NewsletterForm />
+        </div>
+      </PageHead>
+    </div>
   );
 }

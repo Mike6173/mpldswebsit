@@ -40,14 +40,14 @@ export function MobileBar() {
       style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
     >
       {open && (
-        <div id="quick-contact" role="dialog" aria-labelledby="quick-contact-title" className="w-72 bg-white border-t-4 border-navy p-4 shadow-[0_20px_50px_-15px_rgba(11,31,59,0.5)] animate-[popin_.25s_ease-out]">
-          <p id="quick-contact-title" className="font-heading text-xl font-extrabold text-navy">Need a hand?</p>
-          <p className="mt-1 text-[15px] text-gray-700">Call Mike or send a quick message for a free quote.</p>
+        <div id="quick-contact" role="dialog" aria-labelledby="quick-contact-title" className="w-72 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-15px_rgba(15,17,21,0.4)] animate-[popin_.25s_ease-out]">
+          <p id="quick-contact-title" className="text-xl font-semibold tracking-tight">Need a hand?</p>
+          <p className="mt-1 text-[15px] text-ink-2">Call Mike or send a quick message for a free quote.</p>
           <div className="mt-4 grid gap-2">
-            <a href={PHONE_HREF} className="flex items-center justify-center gap-2 bg-accent text-white font-bold py-3 text-[16px]">
+            <a href={PHONE_HREF} className="flex items-center justify-center gap-2 rounded-full bg-ink py-3.5 text-[16px] font-medium text-white">
               <PhoneIcon className="w-4 h-4" /> Call {PHONE}
             </a>
-            <Link href="/contact" onClick={() => track("popup_click", "quote")} className="flex items-center justify-center border-2 border-navy text-navy font-bold py-2.5 text-[16px]">
+            <Link href="/contact" onClick={() => track("popup_click", "quote")} className="flex items-center justify-center rounded-full border border-ink/20 py-3 text-[16px] font-medium">
               Get a free quote
             </Link>
           </div>
@@ -58,7 +58,7 @@ export function MobileBar() {
         onClick={toggle}
         aria-expanded={open}
         aria-controls="quick-contact"
-        className="flex items-center gap-2 bg-accent px-5 py-3.5 text-[16px] font-bold text-white shadow-[0_12px_30px_-8px_rgba(217,72,31,0.65)]"
+        className="flex items-center gap-2 rounded-full bg-ink px-5 py-3.5 text-[16px] font-medium text-white shadow-[0_14px_34px_-10px_rgba(15,17,21,0.6)]"
       >
         {open ? (
           <>

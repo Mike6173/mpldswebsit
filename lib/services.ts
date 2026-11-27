@@ -10,6 +10,8 @@ export interface Service {
   intro: string;
   image: string;
   imageAlt: string;
+  imageHost: string;
+  imageCaption: string;
   getTitle: string;
   get: { term: string; detail: string }[];
   faq: { question: string; answer: string }[];
@@ -20,19 +22,21 @@ export const SERVICES: Service[] = [
   {
     slug: "web-design",
     name: "Website & App Development",
-    short: "New sites, redesigns, online stores and apps. Any platform. SEO included.",
+    short: "New sites, redos, online stores and apps. Any platform. Built so Google can find you.",
     seoTitle: "Web Design & App Development in Marlboro, NJ",
     seoDescription:
       "Web design and app development in Marlboro, NJ. WordPress, Shopify, Squarespace, Wix or custom. SEO set up from day one. Call (732) 533-8578.",
-    h1: "Websites and apps in Marlboro, NJ, on any platform",
+    h1: "Websites and apps for Marlboro businesses",
     intro:
-      "New site, a redo of an old one, an online store or an app. I build it, set up the SEO so Google can find you, and get it live.",
+      "New site, a redo of an old one, an online store or an app. I build it, set it up so people can find you on Google, and get it live.",
     image: "/work/aquapro.jpg",
     imageAlt: "Aqua-Pro Restoration website built by MPL Digital Services",
+    imageHost: "aquapro-restoration.com",
+    imageCaption: "A site I built for Aqua-Pro Restoration",
     getTitle: "What you get",
     get: [
       { term: "Built for phones first", detail: "Most of your visitors are on their phone. The site is laid out for that before anything else." },
-      { term: "SEO set up right", detail: "Page titles, Google Search Console, a sitemap, fast load times and your town on the page, so you show up when people nearby search." },
+      { term: "Built to show up on Google", detail: "Fast pages, clear titles and your town on the page, so you come up when people nearby search for what you do." },
       { term: "Easy ways to reach you", detail: "A call button and a quote form on every page. Form messages go straight to your email." },
       { term: "Your own domain and email", detail: "I help you set up or move your domain so the site and email live under your business name." },
       { term: "Help after launch", detail: "Need a change later? Call or email me." },
@@ -52,11 +56,13 @@ export const SERVICES: Service[] = [
     seoTitle: "Social Media Management in Marlboro, NJ",
     seoDescription:
       "Social media posting and automation for small businesses in Marlboro, NJ. Instagram, Facebook, TikTok and LinkedIn. Call (732) 533-8578.",
-    h1: "Social media for Marlboro businesses, without eating your week",
+    h1: "Social media that runs itself",
     intro:
       "I can post for you, or set it up so your posts go out on their own. Instagram, Facebook, TikTok, LinkedIn, wherever your customers are.",
     image: "/work/modernsober.jpg",
     imageAlt: "Modern Sober online shop built by MPL Digital Services",
+    imageHost: "modernsober.com",
+    imageCaption: "An online shop I built for Modern Sober",
     getTitle: "What I can take off your plate",
     get: [
       { term: "Posting for you", detail: "I make the posts and put them out on a regular schedule so your pages don't go quiet." },
@@ -78,11 +84,13 @@ export const SERVICES: Service[] = [
     seoTitle: "Tech & AI Consulting in Marlboro, NJ",
     seoDescription:
       "Technology and AI consulting for small businesses in Marlboro, NJ. I set up AI tools and automations so you stop doing the same tasks by hand.",
-    h1: "Tech and AI help for Marlboro businesses",
+    h1: "Tech and AI help, in plain English",
     intro:
       "Most businesses lose hours to work a computer could do. I help you pick the right tools, and I set up AI and automations so that work happens on its own.",
     image: "/work/onesource.jpg",
     imageAlt: "One Source Solutions website built by MPL Digital Services",
+    imageHost: "one-source-solutions.com",
+    imageCaption: "A site I built for One Source Solutions",
     getTitle: "What that looks like",
     get: [
       { term: "AI that helps your business", detail: "ChatGPT, Claude and other AI tools set up for your real work: answering common questions, writing drafts, sorting information." },
@@ -103,11 +111,11 @@ export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug
 
 // What people come to Mike for. Used on the homepage "What do you need?" list.
 export const NEEDS: { term: string; detail: string; href?: string }[] = [
-  { term: "A new website", detail: "Built on whatever platform fits you, with SEO set up from day one.", href: "/services/web-design" },
+  { term: "A new website", detail: "Built on whatever platform fits you, and set up so Google can find it.", href: "/services/web-design" },
   { term: "Fix my old website", detail: "Slow, broken or out of date. I can often fix it without starting over.", href: "/services/web-design" },
   { term: "An online store", detail: "Shopify or another store setup, with products, payments and shipping.", href: "/portfolio#ecommerce" },
   { term: "An app", detail: "iPhone and Android apps, for when a website is not enough.", href: "/services/web-design" },
-  { term: "Show up on Google", detail: "Search Console, page titles, local info and Google Business Profile help.", href: "/blog/google-business-profile-setup" },
+  { term: "Show up on Google", detail: "Get your business on Google and Google Maps so local customers find you.", href: "/blog/google-business-profile-setup" },
   { term: "Social media", detail: "Posting, graphics and automation so your pages stay active.", href: "/services/social-media" },
   { term: "AI and automation", detail: "Set up AI tools and automations that save you hours each week.", href: "/services/tech-consulting" },
   { term: "Video editing", detail: "Coming soon." },

@@ -23,7 +23,7 @@ export function Logo({ tone = "color", className }: { tone?: "color" | "white"; 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-[0.4em] font-heading leading-none",
+        "inline-flex items-center gap-[0.4em] font-logo leading-none",
         white ? "text-white" : "text-navy",
         className,
       )}

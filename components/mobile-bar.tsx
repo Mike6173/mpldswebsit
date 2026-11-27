@@ -1,13 +1,16 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MessageCircle, Phone, X } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { site, telHref } from "@/lib/site";
+import { PhoneIcon } from "@/components/blocks";
+import { track } from "@/components/tracker";
+import { PHONE, PHONE_HREF } from "@/lib/site";
 
 // Small floating button on phones. Tapping it pops up Call / Get a quote.
-// A floating button avoids the gap Safari leaves under bars pinned to the bottom.
+// A floating button avoids the gap Safari leaves under bars pinned to the very bottom.
+const HIDDEN_ON = ["/contact", "/dashboard", "/privacy-policy"];
+
 export function MobileBar() {
   const pathname = usePathname();
   const [show, setShow] = useState(false);
@@ -22,36 +25,29 @@ export function MobileBar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  if (pathname === "/contact") return null;
+  if (HIDDEN_ON.some((p) => pathname?.startsWith(p))) return null;
+
+  function toggle() {
+    setOpen((o) => {
+      if (!o) track("popup_view");
+      return !o;
+    });
+  }
 
   return (
     <div
-      className={cn(
-        "fixed right-4 z-40 flex flex-col items-end gap-3 transition-all duration-300 sm:hidden",
-        show || open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
-      )}
+      className={`fixed right-4 z-40 flex flex-col items-end gap-3 transition-all duration-300 sm:hidden ${show || open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
       style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
     >
       {open && (
-        <div
-          id="quick-contact"
-          className="w-64 rounded-2xl border border-line bg-paper p-4 shadow-[0_20px_50px_-15px_rgba(18,23,34,0.45)] animate-rise"
-        >
-          <p className="font-display text-xl font-semibold tracking-tight">Need a hand?</p>
-          <p className="mt-1 text-[14px] text-ink-2">Call or send a quick message.</p>
-          <div className="mt-4 space-y-2">
-            {site.phone && (
-              <a
-                href={telHref}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-ink/25 py-3 text-[15px] font-medium"
-              >
-                <Phone className="size-4" /> {site.phone}
-              </a>
-            )}
-            <Link
-              href="/contact"
-              className="flex w-full items-center justify-center rounded-full bg-ink py-3 text-[15px] font-medium text-paper"
-            >
+        <div id="quick-contact" role="dialog" aria-labelledby="quick-contact-title" className="w-72 bg-white border-t-4 border-navy p-4 shadow-[0_20px_50px_-15px_rgba(11,31,59,0.5)] animate-[popin_.25s_ease-out]">
+          <p id="quick-contact-title" className="font-heading text-xl font-extrabold text-navy">Need a hand?</p>
+          <p className="mt-1 text-[15px] text-gray-700">Call Mike or send a quick message for a free quote.</p>
+          <div className="mt-4 grid gap-2">
+            <a href={PHONE_HREF} className="flex items-center justify-center gap-2 bg-accent text-white font-bold py-3 text-[16px]">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE}
+            </a>
+            <Link href="/contact" onClick={() => track("popup_click", "quote")} className="flex items-center justify-center border-2 border-navy text-navy font-bold py-2.5 text-[16px]">
               Get a free quote
             </Link>
           </div>
@@ -59,14 +55,23 @@ export function MobileBar() {
       )}
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
         aria-expanded={open}
         aria-controls="quick-contact"
-        aria-label={open ? "Close contact options" : "Contact options"}
-        className="flex items-center gap-2 rounded-full bg-accent py-3.5 pl-4 pr-5 text-[15px] font-medium text-white shadow-[0_12px_30px_-8px_rgba(226,84,43,0.6)]"
+        className="flex items-center gap-2 bg-accent px-5 py-3.5 text-[16px] font-bold text-white shadow-[0_12px_30px_-8px_rgba(217,72,31,0.65)]"
       >
-        {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
-        {open ? "Close" : "Get a quote"}
+        {open ? (
+          <>
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+              <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+            Close
+          </>
+        ) : (
+          <>
+            <PhoneIcon className="w-4 h-4" /> Get a quote
+          </>
+        )}
       </button>
     </div>
   );

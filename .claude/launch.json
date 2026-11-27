@@ -22,6 +22,18 @@
         "3200"
       ],
       "port": 3200
+    },
+    {
+      "name": "vshome-ref",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/Users/michaellopez/MPLDS/Clients/VS Home Inspection/website/node_modules/next/dist/bin/next",
+        "dev",
+        "/Users/michaellopez/MPLDS/Clients/VS Home Inspection/website",
+        "-p",
+        "3300"
+      ],
+      "port": 3300
     }
   ]
 }

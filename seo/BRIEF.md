@@ -1,0 +1,42 @@
+# MPLDS SEO Brief
+
+Business context for every SEO session. The CORRECTIONS section overrides anything older.
+
+## Business facts (confirmed by Mike)
+
+| Field | Value |
+|---|---|
+| Business | MPL Digital Services (MPLDS) |
+| Owner | Mike Lopez |
+| Site | https://mpldigitalservices.com (Next.js 16, Vercel, deploys on push to `main` on GitHub `Mike6173/mpldswebsit`) |
+| Location | Marlboro, NJ 07746 (Monmouth County). Service-area business, no street address published. |
+| Phone | (732) 533-8578, primary on every page |
+| Email | mpldigitalservices@gmail.com |
+| Forms | Formspree `xeevdgbr`, sends to the email above |
+| Services | Website & app development (any platform, SEO included), social media posting and automation, tech & AI consulting. Video editing coming soon. Also Canva graphics. |
+| Platforms | WordPress, Shopify, Squarespace, Wix, Webflow, GoDaddy, custom code, iPhone/Android apps |
+| Ideal customer | Small local businesses around Marlboro: contractors, home services, shops, restaurants, professional offices, people starting something new |
+| Goal | Calls and quote requests from people searching "web design Marlboro NJ" and nearby towns. Mike only needs a few clients, not volume. |
+| Reviews / GBP | None yet (Nov 26, 2026). No Google Business Profile yet. |
+| Budget | $0. Never enable anything paid. |
+
+## Portfolio (live sites Mike built)
+
+Service: Aqua-Pro Restoration, One Source Solutions, Diverse Dynamics, Upgrade Services, Gradiant Services, Global BMU.
+E-commerce: Roma Syrups (added back Nov 26, 2026, site finished), Modern Sober.
+
+## Rules
+
+- Never invent reviews, ratings, client counts, years in business, prices or guarantees.
+- Plain English. No corporate jargon. No em dashes, en dashes or "--" anywhere.
+- Design rules in `~/.claude/CLAUDE.md`: no numbered steps, no all-caps kicker labels, no pill chips, no rounded cards, no plus-icon FAQs, no "Learn more" arrows. Square corners, hairline rules, spec-sheet lists, real screenshots.
+- Never cut or redirect a page that has Search Console impressions.
+- Keep (732) 533-8578 as the only phone number.
+
+## Competition (Nov 26, 2026)
+
+Web search for Marlboro, NJ web design returns mostly directories (DesignRush, Semrush partners) and agencies in other towns named Marlboro (MA, MD). Very few real Marlboro, NJ web designers have local pages. The "web design Marlboro NJ" result page is winnable with a real local business, a town page and a Google Business Profile.
+
+## CORRECTIONS
+
+(none yet)

@@ -23,8 +23,8 @@ export function Logo({ tone = "color", className }: { tone?: "color" | "white"; 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-[0.4em] font-logo leading-none",
-        white ? "text-white" : "text-brand-navy",
+        "inline-flex items-center gap-[0.4em] font-heading leading-none",
+        white ? "text-white" : "text-navy",
         className,
       )}
     >
@@ -36,7 +36,7 @@ export function Logo({ tone = "color", className }: { tone?: "color" | "white"; 
           aria-hidden="true"
         >
           {squares.map(([x, y, s]) => (
-            <rect key={`${x}-${y}`} x={x} y={y} width={s} height={s} fill={white ? "#8cc4f5" : "var(--brand-blue)"} />
+            <rect key={`${x}-${y}`} x={x} y={y} width={s} height={s} fill={white ? "#8cc4f5" : "var(--color-brand-blue)"} />
           ))}
         </svg>
       </span>

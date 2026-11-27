@@ -1,18 +1,15 @@
-import { Button, PageTop, QuoteButtons } from "@/components/ui";
+import Link from "next/link";
+import { PageTop, CallButtons } from "@/components/blocks";
 
 export default function NotFound() {
   return (
-    <div className="pb-24">
+    <>
       <PageTop
-        label="404"
-        title="This page doesn't exist."
-        intro="It might have moved. Try the home page, or just reach out and tell me what you were looking for."
+        title="This page doesn't exist"
+        intro={<>It might have moved. Try the <Link href="/" className="underline">home page</Link>, or just call and tell me what you were looking for.</>}
       >
-        <div className="flex flex-wrap gap-3">
-          <Button href="/" variant="ghost">Home page</Button>
-          <QuoteButtons />
-        </div>
+        <CallButtons />
       </PageTop>
-    </div>
+    </>
   );
 }

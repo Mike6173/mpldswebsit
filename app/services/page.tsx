@@ -1,82 +1,60 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Container, PageTop, QuoteButtons } from "@/components/ui";
-import { CallToAction, breadcrumbs } from "@/components/blocks";
-import { JsonLd } from "@/components/json-ld";
+import Image from "next/image";
+import { PageTop, Breadcrumbs, H2, ClosingCTA, Wrap, CallButtons } from "@/components/blocks";
+import { SERVICES } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Services: Websites, Social Media & AI | Marlboro, NJ",
+  title: "Services: Websites, Social Media & AI in Marlboro, NJ",
   description:
     "Website and app development, social media posting and automation, and tech and AI consulting for small businesses in Marlboro, NJ. Video editing coming soon.",
   alternates: { canonical: "/services" },
 };
 
-const list = [
-  {
-    title: "Website & App Development",
-    text: "New websites, redesigns, online stores and apps. Any platform you want. SEO included.",
-    href: "/services/web-design",
-  },
-  {
-    title: "Social Media",
-    text: "Posting, content and automation for Instagram, Facebook, TikTok and LinkedIn.",
-    href: "/services/social-media",
-  },
-  {
-    title: "Tech & AI Consulting",
-    text: "Figure out the right tools, set up AI and automations, and stop doing the same tasks by hand.",
-    href: "/services/tech-consulting",
-  },
-];
-
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbs([{ name: "Services", path: "/services" }])} />
+      <Breadcrumbs items={[{ name: "Services" }]} />
       <PageTop
-        label="Services"
-        title="What I can do for you."
+        title="What I can do for you"
         intro="Most people come to me with a problem, not a service in mind. That's fine. Tell me what's going on and I'll tell you what makes sense."
       >
-        <QuoteButtons />
+        <CallButtons />
       </PageTop>
 
-      <section className="pb-20 md:pb-28">
-        <Container>
-          <ul className="grid gap-4 md:grid-cols-2">
-            {list.map((s) => (
-              <li key={s.href}>
-                <Link
-                  href={s.href}
-                  className="group flex h-full flex-col justify-between rounded-3xl border border-line p-8 transition-colors hover:border-ink hover:bg-paper-2/60 md:p-10"
-                >
-                  <div>
-                    <h2 className="display text-[clamp(1.9rem,3.5vw,2.6rem)] font-bold">{s.title}</h2>
-                    <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink-2">{s.text}</p>
-                  </div>
-                  <span className="mt-10 inline-flex items-center gap-2 font-medium group-hover:text-accent">
-                    Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+      <section className="py-16 px-4 bg-white">
+        <Wrap>
+          <div className="border-t-2 border-navy">
+            {SERVICES.map((s) => (
+              <article key={s.slug} className="grid gap-6 py-8 border-b border-gray-300 md:grid-cols-[1fr_1.3fr] md:gap-10 items-center">
+                <Link href={`/services/${s.slug}`} className="relative block aspect-[16/10] border border-gray-300 overflow-hidden">
+                  <Image src={s.image} alt={s.imageAlt} fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover object-top" />
                 </Link>
-              </li>
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-navy">
+                    <Link href={`/services/${s.slug}`} className="hover:text-accent-dark">{s.name}</Link>
+                  </h2>
+                  <p className="mt-3 text-lg text-gray-700">{s.short}</p>
+                  <ul className="mt-4 grid gap-1 text-gray-700">
+                    {s.get.slice(0, 3).map((g) => <li key={g.term}><span className="font-semibold text-navy">{g.term}.</span> {g.detail}</li>)}
+                  </ul>
+                  <p className="mt-4"><Link href={`/services/${s.slug}`} className="font-semibold text-accent-dark hover:underline">{s.name} details</Link></p>
+                </div>
+              </article>
             ))}
-            <li className="flex flex-col justify-between rounded-3xl border border-dashed border-line p-8 md:p-10">
-              <div>
-                <h2 className="display text-[clamp(1.9rem,3.5vw,2.6rem)] font-bold text-ink-3">Video Editing</h2>
-                <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink-3">
-                  Short clips, reels and promo videos for your business.
-                </p>
-              </div>
-              <span className="mt-10 inline-flex w-fit rounded-full bg-paper-2 px-3 py-1 text-[13px] font-medium text-ink-2">
-                Coming soon
-              </span>
-            </li>
-          </ul>
-        </Container>
+            <article className="grid gap-2 py-8 border-b border-gray-300 md:grid-cols-[1fr_1.3fr] md:gap-10">
+              <p className="font-heading text-2xl sm:text-3xl font-extrabold text-gray-400">Video Editing</p>
+              <p className="text-lg text-gray-500">Short clips, reels and promo videos for your business. Coming soon.</p>
+            </article>
+          </div>
+          <div className="mt-12">
+            <H2>Not sure which one you need?</H2>
+            <p className="mt-3 text-lg text-gray-700 max-w-2xl">Call and tell me what&apos;s going on. If I&apos;m not the right fit, I&apos;ll say so.</p>
+            <CallButtons dark={false} className="mt-6" />
+          </div>
+        </Wrap>
       </section>
-
-      <CallToAction />
+      <ClosingCTA />
     </>
   );
 }

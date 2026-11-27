@@ -1,23 +1,29 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
-
-const routes: { path: string; priority: number }[] = [
-  { path: "", priority: 1 },
-  { path: "/services/web-design", priority: 0.9 },
-  { path: "/services/social-media", priority: 0.8 },
-  { path: "/services/tech-consulting", priority: 0.8 },
-  { path: "/services", priority: 0.7 },
-  { path: "/portfolio", priority: 0.8 },
-  { path: "/about", priority: 0.6 },
-  { path: "/contact", priority: 0.7 },
-  { path: "/newsletter", priority: 0.3 },
-];
+import { SITE_URL } from "@/lib/site";
+import { SERVICES } from "@/lib/services";
+import { TOWNS } from "@/lib/town-data";
+import { getMarkdownPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((r) => ({
-    url: `${site.url}${r.path}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: r.priority,
-  }));
+  const now = new Date();
+  const page = (path: string, priority: number, lastModified: Date = now) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority,
+  });
+  return [
+    page("", 1),
+    ...SERVICES.map((s) => page(`/services/${s.slug}`, 0.9)),
+    page("/services", 0.7),
+    page("/portfolio", 0.8),
+    page("/locations", 0.7),
+    ...TOWNS.map((t) => page(`/locations/${t.slug}`, t.slug === "marlboro-nj" ? 0.9 : 0.7)),
+    page("/blog", 0.6),
+    ...getMarkdownPosts().map((p) => page(`/blog/${p.slug}`, 0.6, new Date(`${p.updatedIso ?? p.isoDate}T12:00:00Z`))),
+    page("/about", 0.6),
+    page("/contact", 0.7),
+    page("/newsletter", 0.3),
+    page("/privacy-policy", 0.2),
+  ];
 }

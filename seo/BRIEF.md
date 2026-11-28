@@ -18,7 +18,7 @@ Business context for every SEO session. The CORRECTIONS section overrides anythi
 | Ideal customer | Small local businesses around Marlboro: contractors, home services, shops, restaurants, professional offices, people starting something new |
 | Goal | Calls and quote requests from people searching "web design Marlboro NJ" and nearby towns. Mike only needs a few clients, not volume. |
 | Reviews / GBP | None yet (Nov 26, 2026). No Google Business Profile yet. |
-| Budget | $0. Never enable anything paid. |
+| Budget | $0. Never enable anything paid. Neon database `mplds-db` is on the FREE plan (free_v3); never upgrade it. |
 
 ## Portfolio (live sites Mike built)
 

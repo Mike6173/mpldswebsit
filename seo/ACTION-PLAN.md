@@ -37,8 +37,8 @@
 | Search Console verified, sitemap, indexing requests | Done | Done, about 8 requests a day by the daily task |
 | IndexNow | Done | Done |
 | Daily SEO task with GSC routine | Done | Done (upgraded Nov 28 to the full Aqua-Pro routine) |
-| Daily robot (page checks, PageSpeed) | Done | Code live, starts once the database and CRON_SECRET are set |
-| Tracking database + /dashboard | Done | Code live, needs the free Neon database + DASHBOARD_PASSWORD |
+| Daily robot (page checks, PageSpeed) | Done | Live Nov 28, 2026 (runs 12:00 UTC daily) |
+| Tracking database + /dashboard | Done | Live Nov 28, 2026: Neon `mplds-db`, FREE plan (free_v3), DASHBOARD_PASSWORD + CRON_SECRET set in Vercel |
 | Bing Webmaster Tools | Done | To do: one-click import from Search Console (Mike signs in) |
 | Google Business Profile + reviews | 5.0 stars, 44 reviews | To do (Mike) |
 | Listings (Bing Places, Apple, Yelp, Facebook...) | Partly | To do, copy from seo/listings-kit.md |

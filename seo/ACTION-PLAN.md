@@ -2,7 +2,7 @@
 
 ## Settled
 
-- Same system as Aqua-Pro and VS Home: VS Home layout with MPLDS colors (navy logo, orange accent), town pages, markdown guides, first-party tracking, dashboard, IndexNow.
+- Same SEO system as Aqua-Pro: town pages, county hubs, industry pages, markdown guides, first-party tracking, dashboard, daily robot (Vercel Cron), IndexNow, daily Search Console routine (seo/GSC-PLAYBOOK.md), listings kit (seo/listings-kit.md). Design is its own light Ramotion-style look (see BRIEF corrections).
 - Goal is a handful of local clients, not volume. Marlboro first, then the 6 neighboring towns.
 - $0 spend. Organic SEO and Google Business Profile only.
 
@@ -28,6 +28,22 @@
 | 1 to 2 new guides per week from Search Console gaps | Claude |
 | Request indexing for new pages in Search Console (about 10 a day) | Claude via Chrome |
 | Export Search Console baseline after 2 to 3 weeks of data | Claude |
+
+## Status vs the Aqua-Pro setup (Nov 28, 2026)
+
+| Piece | Aqua-Pro | MPLDS |
+|---|---|---|
+| Town, county, service, industry pages + schema + llms.txt | Done | Done (75 URLs) |
+| Search Console verified, sitemap, indexing requests | Done | Done, about 8 requests a day by the daily task |
+| IndexNow | Done | Done |
+| Daily SEO task with GSC routine | Done | Done (upgraded Nov 28 to the full Aqua-Pro routine) |
+| Daily robot (page checks, PageSpeed) | Done | Code live, starts once the database and CRON_SECRET are set |
+| Tracking database + /dashboard | Done | Code live, needs the free Neon database + DASHBOARD_PASSWORD |
+| Bing Webmaster Tools | Done | To do: one-click import from Search Console (Mike signs in) |
+| Google Business Profile + reviews | 5.0 stars, 44 reviews | To do (Mike) |
+| Listings (Bing Places, Apple, Yelp, Facebook...) | Partly | To do, copy from seo/listings-kit.md |
+| Search Console baseline + 13-week forecast | Done | After 14 days of data (about Dec 11) |
+| Links from other sites | 14 linking sites | To do: footer credit on client sites (ask each client) |
 
 ## Open questions for Mike
 

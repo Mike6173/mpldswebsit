@@ -43,7 +43,7 @@ export const TOWNS: TownData[] = [
     },
     seoTitle: "Web Design in Marlboro, NJ | Websites, Apps & SEO",
     seoDescription:
-      "Local web design in Marlboro, NJ by Mike Lopez. Websites, online stores, apps, SEO and social media for Marlboro and Morganville businesses. Call (732) 533-8578.",
+      "Local web design in Marlboro, NJ by Mike Lopez. Websites, stores, apps, SEO and social media for Marlboro and Morganville businesses. Call (732) 533-8578.",
   },
   {
     slug: "manalapan-nj",

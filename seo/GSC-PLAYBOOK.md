@@ -1,0 +1,42 @@
+# Search Console playbook (same routine as Aqua-Pro)
+
+Property: Domain property, `resource_id=sc-domain%3Ampldigitalservices.com`. Verified by DNS TXT in Vercel on Nov 27, 2026. Sitemap submitted the same day (74 pages, now 75).
+
+Aqua-Pro went from 1,660 impressions a week (position 39) to 15,000+ a week in about 6 weeks with this exact routine. Expect MPLDS to start slower: the site is 2 days old in Google, there is no Google Business Profile yet, and "web design" is a smaller search than "water damage".
+
+## Stages
+
+| Stage | When | What it looks like | What we do |
+|---|---|---|---|
+| Getting indexed | Week 1 to 2 | 0 to a few impressions a day. Indexing report says "Processing". | Request indexing about 8 pages a day. Ping IndexNow on every deploy. |
+| Google testing pages | Week 2 to 6 | Impressions climb, positions 30 to 60, almost no clicks. | Export a baseline. Start the striking-distance routine below. |
+| Ranking | Week 6+ | Town and industry pages reach 8 to 20. | Work positions 11 to 20 every day until they hit page 1. |
+
+## The routine
+
+### Every day (scheduled task `mplds-seo-daily`)
+1. **Performance > 28 days > Queries > 500 rows.** Set rows per page to 500, read the table with javascript (`tr` > `td`: query, clicks, impressions, CTR, position). Dedupe by query (the page sometimes holds two tables). Bucket by position. "Striking distance" = position 4 to 20 with 8+ impressions.
+2. **Map each cluster to its page.** URL params: `breakdown=page&query=*marlboro` (contains) or `query=!web%20design%20marlboro%20nj` (exact). Always check by page before calling something "page 2": the query view and the page view can disagree.
+3. **Act on the top cluster** (one or two a day):
+   - Wording: if people search "website designer", "web developer", "website builder", "small business website", use those words naturally in the title, H1 area or a section.
+   - Places: if queries name a neighborhood or nearby town (Morganville, Wickatunk, Englishtown), add it to that town's `includes` in `lib/town-data.ts`.
+   - Towns with no page: if a town gets impressions only on a county page, build a real town page (true local detail, 3 FAQs). Never a town x service grid.
+   - Thin pages: a town page that exists but gets none of its town's impressions needs the full treatment (4 real paragraphs, includes, FAQs, its own title).
+   - Links: link the page from stronger pages (homepage town list, county page, related guides).
+4. **Request indexing** for anything changed (max about 8 a day; the quota is shared with manual requests).
+5. **Compare like with like:** same pages, same length of time, before and after. Never judge today or yesterday (incomplete). Check whether a Google core update is running before calling a drop.
+
+### Every week
+- Indexing > Pages: "Crawled, currently not indexed" and "Discovered, currently not indexed". Improve real pages there and request again.
+- Links: count of linking sites. Goal: up every week (client footer links, listings).
+- Core Web Vitals and HTTPS: fix anything red.
+- Lighthouse on Mondays (home, one town page, one industry page).
+
+### Every 2 weeks
+- Check CTR on pages whose titles changed. Revert any that lost position.
+
+## Report rows (every report)
+Impressions, clicks, CTR, average position (7 and 28 days, vs previous), **queries in top 10**, **queries at 11 to 20**, pages indexed vs not indexed.
+
+## What we learned (add a dated line after each study session)
+- 2026-11-28: 1 impression in 24 hours (position 9, query hidden for privacy). Indexing report still processing. Daily indexing quota was only 2 today because 6 were used Nov 27.

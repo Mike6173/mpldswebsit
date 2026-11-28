@@ -10,7 +10,7 @@ import { SERVICE_PROJECTS, ECOMMERCE_PROJECTS, PLATFORMS, COUNTY } from "@/lib/s
 export const metadata: Metadata = {
   title: { absolute: "Web Design & Digital Services in Marlboro, NJ | MPLDS" },
   description:
-    "Mike Lopez builds websites, apps and social media for small businesses in Marlboro, NJ and Monmouth County. Any platform, built to show up on Google. Call (732) 533-8578.",
+    "Mike Lopez builds websites, apps and social media for small businesses in Marlboro, NJ and Monmouth County, built to show up on Google. Call (732) 533-8578.",
   alternates: { canonical: "/" },
 };
 

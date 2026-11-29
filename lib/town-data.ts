@@ -329,6 +329,22 @@ export const countyOf = (t: TownData) => COUNTIES.find((c) => c.name === t.count
 export const townsIn = (countyName: string) => TOWNS.filter((t) => t.county === countyName);
 
 /** Fill in the parts shorter town entries leave out. */
+// Default "nearby" links: the 3 towns before and the 3 after this one in its county list
+// (the lists run roughly town by town along the map). Wrapping around means every town
+// page gets linked from other town pages, not just the first few in the list.
+function neighborsInList(t: TownData): string[] {
+  const list = townsIn(t.county);
+  const i = list.findIndex((x) => x.slug === t.slug);
+  const n = list.length;
+  const picks: string[] = [];
+  for (const d of [-3, -2, -1, 1, 2, 3]) {
+    if (n <= 1) break;
+    const slug = list[(((i + d) % n) + n) % n].slug;
+    if (slug !== t.slug && !picks.includes(slug)) picks.push(slug);
+  }
+  return picks;
+}
+
 export function townDetails(t: TownData) {
   const notes = t.notes ?? [
     { term: "Meeting in person", detail: `Yes. ${t.name} is a drive from Marlboro, where I'm based. We can also do everything by phone and email.` },
@@ -339,7 +355,7 @@ export function townDetails(t: TownData) {
     question: `Do you build websites for ${t.name} businesses?`,
     answer: `Yes. I'm Mike Lopez, based in Marlboro, and I work with businesses in ${t.name} and around ${t.county}. Websites, social media and AI help. Call (732) 533-8578.`,
   };
-  const nearby = (t.nearby ?? townsIn(t.county).filter((x) => x.slug !== t.slug).slice(0, 6).map((x) => x.slug))
+  const nearby = (t.nearby ?? neighborsInList(t))
     .map(getTown)
     .filter((x): x is TownData => x !== undefined);
   return { notes, faq, nearby };

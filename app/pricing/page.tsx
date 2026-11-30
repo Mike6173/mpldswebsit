@@ -21,7 +21,7 @@ const faq = [
   },
   {
     question: "Are there monthly costs after my website is built?",
-    answer: "Usually just your domain (around $10 to $25 a year) and hosting or the platform's monthly plan, like Squarespace, Wix or Shopify. You pay those companies directly, in your name. I'll list them before we start.",
+    answer: `Your domain (around $10 to $25 a year) and hosting. I can host your site on my server for ${money(PRICING.find((p) => p.slug === "hosting")!.price)} a month, or ${money(PRICING.find((p) => p.slug === "hosting-maintenance")!.price)} a month with up to 2 hours of updates and fixes included. If your site is on Squarespace, Wix or Shopify, you pay their monthly plan directly instead.`,
   },
   {
     question: "How do the multi-site discounts work?",
@@ -74,7 +74,7 @@ export default function PricingPage() {
           <Reveal>
             <ul className="border-t border-ink/15">
               {PRICING.map((p) => (
-                <li key={p.slug} className="grid gap-4 border-b border-ink/15 py-8 md:grid-cols-[1fr_200px_1.3fr] md:gap-10">
+                <li key={p.slug} id={p.slug} className="scroll-mt-28 grid gap-4 border-b border-ink/15 py-8 md:grid-cols-[1fr_200px_1.3fr] md:gap-10">
                   <h2 className="text-[clamp(1.5rem,2.6vw,2rem)]">
                     <Link href={p.href} className="hover:underline decoration-ink/20 underline-offset-8">{p.name}</Link>
                   </h2>

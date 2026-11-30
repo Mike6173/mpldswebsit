@@ -44,7 +44,7 @@ export const SERVICES: Service[] = [
       { term: "Built to show up on Google", detail: "Fast pages, clear titles and your town on the page, so you come up when people nearby search for what you do." },
       { term: "Easy ways to reach you", detail: "A call button and a quote form on every page. Form messages go straight to your email." },
       { term: "Your own domain and email", detail: "I help you set up or move your domain so the site and email live under your business name." },
-      { term: "Help after launch", detail: "Need a change later? Call or email me." },
+      { term: "Help after launch", detail: `Need a change later? Call or email me. Or pick hosting and maintenance for ${price("hosting-maintenance")} a month with up to 2 hours of updates included.` },
     ],
     faq: [
       { question: "How much does a website cost?", answer: `A starter site with up to 5 pages is ${STARTER} and a business site with up to 12 pages is ${BUSINESS}. Everything is listed on the pricing page, and all plans are up for negotiation, so give me a call and we can talk about price.` },
@@ -237,7 +237,7 @@ export const FOCUS_PAGES: Service[] = [
     faq: [
       { question: "What's the cheapest way to get a business website?", answer: `My starter site is ${STARTER} for up to 5 pages. Keep it small, pick a platform with a low monthly cost and use your own photos. Tell me your budget and I'll tell you what you can get for it.` },
       { question: "Is a cheap website builder good enough?", answer: "Builders like Wix and Squarespace can work fine for a small business if they're set up right. The problem is usually the setup, not the builder." },
-      { question: "Are there monthly costs after the site is built?", answer: "Usually your domain and hosting or the platform's monthly plan, paid to them directly in your name. I'll list them before we start." },
+      { question: "Are there monthly costs after the site is built?", answer: `Your domain (around $10 to $25 a year) and hosting. I host sites for ${price("hosting")} a month, or ${price("hosting-maintenance")} a month with up to 2 hours of updates included. On Squarespace, Wix or Shopify you pay their plan directly instead.` },
       { question: "Will a lower-cost site still show up on Google?", answer: "It can. Showing up on Google comes from doing the basics right: clear titles, a page for each service, your service area and fast pages. None of that needs a big budget." },
     ],
     guide: "wordpress-vs-shopify-vs-squarespace-vs-wix",

@@ -47,6 +47,8 @@ The build price isn't the whole story. Plan for:
 - **Business email:** often a few dollars a month per person
 - **Updates and help:** some designers charge a monthly fee, others charge only when you need something
 
+For sites I build, hosting on my server is $20 a month, or $100 a month for hosting plus up to 2 hours of updates and fixes.
+
 Ask for a written list of every ongoing cost before you hire anyone, and make sure those accounts are in your name.
 
 ## When a cheap website costs you more
@@ -69,6 +71,7 @@ I'm a one-person business in Marlboro, NJ, so my prices sit below most of the fr
 - **Business website:** $2,250 (up to 12 pages, with service and town pages)
 - **Online store:** from $2,400 (Shopify)
 - **Website redesign:** from $950
+- **Hosting:** $20 a month, or $100 a month with up to 2 hours of maintenance
 - **Social media management:** $350 a month
 
 Your second website with me is 20% off, and your fifth is 20% off too. Every job gets an exact price in writing before I start, and all plans are up for negotiation: give me a call and we can talk about price even further. See everything that's included on the [pricing page](/pricing).

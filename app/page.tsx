@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Wrap, H2, Buttons, WorkCard, ClosingCTA, FaqList, JsonLd, faqSchema, TextLink } from "@/components/blocks";
 import { Reveal, RiseWords, Showcase, Marquee, HoverList, ScrollWords, DrawLine } from "@/components/motion";
 import { SERVICES } from "@/lib/services";
+import { PRICING, DISCOUNTS, money } from "@/lib/site";
 import { TOWNS } from "@/lib/town-data";
 import { getMarkdownPosts } from "@/lib/blog";
 import { SERVICE_PROJECTS, ECOMMERCE_PROJECTS, PLATFORMS, COUNTY } from "@/lib/site";
@@ -23,7 +24,7 @@ const STEPS = [
 const FAQ = [
   { question: "Where are you located?", answer: `I'm based in Marlboro, NJ and work with businesses around ${COUNTY}. I also work with people anywhere online.` },
   { question: "What platforms can you build on?", answer: "WordPress, Shopify, Squarespace, Wix, Webflow, GoDaddy and fully custom sites, plus iPhone and Android apps." },
-  { question: "How much does a website cost?", answer: "It depends on what you need. Tell me about your business and I'll give you a real price up front, in writing, before any work starts." },
+  { question: "How much does a website cost?", answer: `A starter site with up to 5 pages is ${money(PRICING[0].price)} and a business site with up to 12 pages is ${money(PRICING[1].price)}. Your second website is ${DISCOUNTS.second}% off. Every job gets an exact price in writing before any work starts. See the pricing page for everything.` },
   { question: "Can we meet in person?", answer: "Yes, if you're nearby. I'm in Marlboro, so meeting in Marlboro, Manalapan, Holmdel, Colts Neck, Freehold or Matawan is easy." },
 ];
 

@@ -47,3 +47,43 @@ export const ECOMMERCE_PROJECTS: Project[] = [
 ];
 
 export const ALL_PROJECTS = [...SERVICE_PROJECTS, ...ECOMMERCE_PROJECTS];
+
+// Prices (set Nov 30, 2026 just under the going rate for freelance small business work:
+// 5-page sites usually $1,500 to $5,000, Shopify stores $2,000 to $10,000, social media $500 to $2,000 a month).
+// Change them here and every page updates. "from" = starting price; the final price is always quoted in writing.
+export type Price = { slug: string; name: string; price: number; unit?: string; from?: boolean; includes: string[]; href: string };
+export const PRICING: Price[] = [
+  {
+    slug: "starter-website", name: "Starter website", price: 1500, href: "/services/small-business-website-design",
+    includes: ["Up to 5 pages", "Built for phones first", "Call button and quote form", "Google setup (titles, sitemap, Search Console)", "Domain and business email help"],
+  },
+  {
+    slug: "business-website", name: "Business website", price: 2800, href: "/services/small-business-website-design",
+    includes: ["Up to 12 pages", "A page for each service", "Pages for the towns you serve", "Google Business Profile setup", "Everything in the starter site"],
+  },
+  {
+    slug: "online-store", name: "Online store", price: 3000, from: true, href: "/services/web-design/online-stores",
+    includes: ["Shopify store set up and designed", "Up to 25 products loaded", "Payments, shipping and taxes set up", "Built for phones first"],
+  },
+  {
+    slug: "website-redesign", name: "Website redesign", price: 1200, from: true, href: "/services/website-redesign",
+    includes: ["New design for your current site", "Old page addresses kept or redirected", "Faster on phones", "Any platform"],
+  },
+  {
+    slug: "social-media", name: "Social media management", price: 450, unit: "/month", href: "/services/social-media",
+    includes: ["Up to 3 platforms", "12 posts a month, made and scheduled", "Canva graphics", "No long contract"],
+  },
+  {
+    slug: "automation", name: "Automation or AI setup", price: 400, from: true, href: "/services/business-automation",
+    includes: ["One automation set up and tested", "For example: form leads go to a list and you get a text", "Plain English walkthrough"],
+  },
+  {
+    slug: "tech-help", name: "Tech and AI help", price: 75, unit: "/hour", href: "/services/tech-consulting",
+    includes: ["Fixes, setup and advice", "In person around Monmouth County or online"],
+  },
+];
+// Multi-site discounts (owner's offer): 20% off your second website, 20% off your fifth.
+export const DISCOUNTS = { second: 20, fifth: 20 };
+export const money = (n: number) => "$" + n.toLocaleString("en-US");
+export const priceLabel = (p: Price) => (p.from ? "from " : "") + money(p.price) + (p.unit ?? "");
+export const STARTING_PRICE = PRICING[0].price;

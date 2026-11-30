@@ -1,4 +1,8 @@
-// Service pages: /services/<slug>. Plain English, short. No prices or promises.
+// Service pages: /services/<slug>. Plain English, short. Prices come from PRICING in lib/site.ts.
+import { PRICING, money } from "./site";
+const price = (slug: string) => money(PRICING.find((p) => p.slug === slug)!.price);
+const STARTER = price("starter-website");
+const BUSINESS = price("business-website");
 
 export interface Service {
   slug: string;
@@ -26,7 +30,7 @@ export const SERVICES: Service[] = [
     short: "New sites, redos, online stores and apps. Any platform. Built so Google can find you.",
     seoTitle: "Web Design & App Development in Marlboro, NJ",
     seoDescription:
-      "Web design and app development in Marlboro, NJ. WordPress, Shopify, Squarespace, Wix or custom. SEO set up from day one. Call (732) 533-8578.",
+      `Web design in Marlboro, NJ. Small business sites from ${STARTER} on WordPress, Shopify, Squarespace, Wix or custom. Google setup included. (732) 533-8578.`,
     h1: "Websites and apps for Marlboro businesses",
     intro:
       "New site, a redo of an old one, an online store or an app. I build it, set it up so people can find you on Google, and get it live.",
@@ -43,7 +47,7 @@ export const SERVICES: Service[] = [
       { term: "Help after launch", detail: "Need a change later? Call or email me." },
     ],
     faq: [
-      { question: "How much does a website cost?", answer: "It depends on how many pages you need and what the site has to do. Tell me what you're after and I'll give you a real price up front, in writing." },
+      { question: "How much does a website cost?", answer: `A starter site with up to 5 pages is ${STARTER} and a business site with up to 12 pages is ${BUSINESS}. Online stores and bigger projects are quoted in writing before any work starts. Everything is listed on the pricing page.` },
       { question: "How long does it take?", answer: "A simple business site usually takes a couple of weeks once I have your info and photos. Stores and apps take longer. You get a timeline with the quote." },
       { question: "Can you fix my current website instead?", answer: "Yes. If your site is on WordPress, Shopify, Wix, Squarespace, GoDaddy or something similar, I can often update it instead of starting over." },
       { question: "Will I show up on Google?", answer: "I set up everything Google needs to find and understand your site. Ranking takes time, but it starts with doing the basics right, and most small business sites skip them." },
@@ -56,7 +60,7 @@ export const SERVICES: Service[] = [
     short: "Posting, graphics and automation for Instagram, Facebook, TikTok and LinkedIn.",
     seoTitle: "Social Media Management for Small Businesses, NJ",
     seoDescription:
-      "Social media management and automation for small businesses in NJ. Posts made and scheduled for Instagram, Facebook, TikTok and LinkedIn. Call (732) 533-8578.",
+      `Social media management for small businesses from ${price("social-media")} a month. Posts made and scheduled for Instagram, Facebook, TikTok and LinkedIn. (732) 533-8578.`,
     h1: "Social media that runs itself",
     intro:
       "I can post for you, or set it up so your posts go out on their own. Instagram, Facebook, TikTok, LinkedIn, wherever your customers are.",
@@ -117,9 +121,9 @@ export const FOCUS_PAGES: Service[] = [
     parent: "web-design",
     name: "Small Business Website Design",
     short: "A real website for a small business: clear, fast on phones, and set up to bring in calls.",
-    seoTitle: "Small Business Website Design, Built for Calls",
+    seoTitle: `Small Business Website Design from ${STARTER}`,
     seoDescription:
-      "Website design for small businesses. Clear pages, fast on phones, a call button everywhere and set up for Google from day one. Mike Lopez, (732) 533-8578.",
+      `Small business websites from ${STARTER}. Clear pages, fast on phones, a call button on every page and Google setup included. Mike Lopez, (732) 533-8578.`,
     h1: "Websites for small businesses",
     intro:
       "Your website has one job: get people to call you or ask for a quote. I build small business sites that explain what you do in plain words, load fast on phones and make it easy to reach you.",
@@ -140,7 +144,7 @@ export const FOCUS_PAGES: Service[] = [
       { question: "What platform should a small business website be on?", answer: "It depends on how much you want to edit it yourself and what it has to do. Squarespace and Wix are easy to edit, WordPress is flexible, Shopify is best for selling online. I build on all of them and will tell you which one fits." },
       { question: "How many pages does a small business site need?", answer: "Usually a home page, a page for each main service, an about page and a contact page. More pages help later, like guides or the towns you serve, but you can start small and add them." },
       { question: "Do I have to write everything myself?", answer: "No. Tell me about your business on a call and I'll write it in plain English. You check it before anything goes live." },
-      { question: "How much does a small business website cost?", answer: "It depends on how many pages you need and what the site has to do. Tell me what you're after and I'll give you a real price in writing before any work starts." },
+      { question: "How much does a small business website cost?", answer: `A starter site with up to 5 pages is ${STARTER} and a business site with up to 12 pages is ${BUSINESS}. Online stores and bigger projects are quoted in writing before any work starts. Everything is listed on the pricing page.` },
     ],
     guide: "how-to-choose-a-web-designer",
   },
@@ -151,7 +155,7 @@ export const FOCUS_PAGES: Service[] = [
     short: "Just starting out? Domain, website, business email and Google, set up in the right order.",
     seoTitle: "Website for a New Business: Domain, Site & Google",
     seoDescription:
-      "Starting a business? I set up your domain, website, business email and Google profile in the right order so customers can find you. Call (732) 533-8578.",
+      `Starting a business? Domain, website, business email and Google profile set up in the right order. Websites from ${STARTER}. Call (732) 533-8578.`,
     h1: "Starting a business? Get online the right way",
     intro:
       "When you're new, nobody knows you exist yet. I get you set up in the right order: your name online, a simple website that explains what you do, an email that looks professional, and a spot on Google.",
@@ -181,9 +185,9 @@ export const FOCUS_PAGES: Service[] = [
     parent: "web-design",
     name: "Website Redesign",
     short: "Old, slow or hard to use? I redo it without losing what Google already knows about you.",
-    seoTitle: "Website Redesign for Small Businesses",
+    seoTitle: `Website Redesign for Small Businesses from ${price("website-redesign")}`,
     seoDescription:
-      "Website redesign for small businesses. A clean, fast site that works on phones, without losing your Google rankings. Any platform. Call (732) 533-8578.",
+      `Website redesign from ${price("website-redesign")}. A clean, fast site that works on phones, without losing your Google rankings. Any platform. (732) 533-8578.`,
     h1: "Redo your website without starting from zero",
     intro:
       "If your site looks dated, loads slowly or nobody calls from it, a redesign can fix that. I rebuild it so it's clear and fast, and I keep the pages and links Google already knows so you don't drop off the map.",
@@ -212,9 +216,9 @@ export const FOCUS_PAGES: Service[] = [
     parent: "web-design",
     name: "Affordable Website Design",
     short: "A good website without paying for things you don't need. Clear price up front.",
-    seoTitle: "Affordable Website Design for Small Businesses",
+    seoTitle: `Affordable Website Design from ${STARTER}`,
     seoDescription:
-      "Affordable website design for small businesses. You deal with me directly, pay only for what you need and get a written price up front. Call (732) 533-8578.",
+      `Affordable small business websites from ${STARTER}, 20% off your second site. You deal with me directly and get a written price up front. (732) 533-8578.`,
     h1: "A good website that fits your budget",
     intro:
       "Cheap shouldn't mean a site that never gets you a call. I keep the cost down by building only what your business needs, on a platform that fits your budget, and you get the price in writing before I start.",
@@ -231,7 +235,7 @@ export const FOCUS_PAGES: Service[] = [
       { term: "No cutting corners on the basics", detail: "Even a small site gets a call button, a quote form, phone-friendly pages and Google setup." },
     ],
     faq: [
-      { question: "What's the cheapest way to get a business website?", answer: "Fewer pages, a platform with a low monthly cost and your own photos. Tell me your budget and I'll tell you what you can get for it." },
+      { question: "What's the cheapest way to get a business website?", answer: `My starter site is ${STARTER} for up to 5 pages. Keep it small, pick a platform with a low monthly cost and use your own photos. Tell me your budget and I'll tell you what you can get for it.` },
       { question: "Is a cheap website builder good enough?", answer: "Builders like Wix and Squarespace can work fine for a small business if they're set up right. The problem is usually the setup, not the builder." },
       { question: "Are there monthly costs after the site is built?", answer: "Usually your domain and hosting or the platform's monthly plan, paid to them directly in your name. I'll list them before we start." },
       { question: "Will a lower-cost site still show up on Google?", answer: "It can. Showing up on Google comes from doing the basics right: clear titles, a page for each service, your service area and fast pages. None of that needs a big budget." },
@@ -245,7 +249,7 @@ export const FOCUS_PAGES: Service[] = [
     short: "Stop copying and pasting. Leads, follow-ups, reminders and posts that happen on their own.",
     seoTitle: "Small Business Automation: Leads, Follow-Ups & More",
     seoDescription:
-      "Automation for small businesses: leads into a list, follow-up emails, booking reminders and social posts that run on their own. Plain English. (732) 533-8578.",
+      `Small business automation from ${price("automation")}: leads into a list, follow-up emails, booking reminders and posts that run on their own. (732) 533-8578.`,
     h1: "Automate the busywork in your business",
     intro:
       "If you do the same task the same way every week, a computer can probably do it for you. I connect the apps you already use so leads, follow-ups, reminders and posts happen on their own.",

@@ -41,6 +41,7 @@ function buildNav(): NavItem[] {
       ],
     },
     { id: "locations", label: "Locations", href: "/locations" },
+    { label: "Pricing", href: "/pricing" },
     { label: "Guides", href: "/blog" },
     {
       id: "about",

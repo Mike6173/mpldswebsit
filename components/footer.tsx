@@ -39,6 +39,7 @@ export function Footer() {
           <Col title="More" links={[
             { label: "Work", href: "/portfolio" },
             { label: "Work by industry", href: "/industries" },
+            { label: "Pricing", href: "/pricing" },
             { label: "Guides", href: "/blog" },
             { label: "About Mike", href: "/about" },
             { label: "Newsletter", href: "/newsletter" },

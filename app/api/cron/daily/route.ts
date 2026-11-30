@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 function keyUrls() {
   return [
-    "/", "/contact", "/services", "/portfolio", "/industries", "/locations", "/blog", "/about",
+    "/", "/contact", "/services", "/portfolio", "/industries", "/locations", "/blog", "/about", "/pricing",
     "/sitemap.xml", "/robots.txt", "/llms.txt",
     ...ALL_SERVICE_PAGES.map((s) => `/services/${s.slug}`),
     ...INDUSTRIES.map((i) => `/services/web-design/${i.slug}`),

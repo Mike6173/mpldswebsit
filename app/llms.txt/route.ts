@@ -1,5 +1,6 @@
 import { SITE_URL, BRAND, SHORT, OWNER, PHONE, EMAIL, TOWN, STATE, ZIP, COUNTY, PLATFORMS, ALL_PROJECTS } from "@/lib/site";
 import { ALL_SERVICE_PAGES } from "@/lib/services";
+import { PRICING, DISCOUNTS, priceLabel } from "@/lib/site";
 import { TOWNS, COUNTIES, townsIn } from "@/lib/town-data";
 import { INDUSTRIES, SOCIAL_INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
@@ -20,6 +21,10 @@ export function GET() {
     `- Email: ${EMAIL}`,
     `- Builds on: ${PLATFORMS.map((p) => p.name).join(", ")}`,
     `- Get a free quote: ${SITE_URL}/contact`,
+    "",
+    "## Prices",
+    ...PRICING.map((p) => `- ${p.name}: ${priceLabel(p)} (${p.includes.join(", ")})`),
+    `- Multi-site discounts: ${DISCOUNTS.second}% off the second website, ${DISCOUNTS.fifth}% off the fifth. Full list: ${SITE_URL}/pricing`,
     "",
     "## Services",
     ...ALL_SERVICE_PAGES.map((s) => `- [${s.name}](${SITE_URL}/services/${s.slug}): ${s.short}`),

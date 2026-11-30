@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...COUNTIES.map((c) => page(`/locations/${c.slug}`, 0.7)),
     ...TOWNS.map((t) => page(`/locations/${t.slug}`, t.slug === "marlboro-nj" ? 0.9 : 0.7)),
     page("/blog", 0.6),
+    page("/pricing", 0.9),
     ...getMarkdownPosts().map((p) => page(`/blog/${p.slug}`, 0.6, new Date(`${p.updatedIso ?? p.isoDate}T12:00:00Z`))),
     page("/about", 0.6),
     page("/contact", 0.7),

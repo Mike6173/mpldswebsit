@@ -39,5 +39,6 @@ Aqua-Pro went from 1,660 impressions a week (position 39) to 15,000+ a week in a
 Impressions, clicks, CTR, average position (7 and 28 days, vs previous), **queries in top 10**, **queries at 11 to 20**, pages indexed vs not indexed.
 
 ## What we learned (add a dated line after each study session)
+- 2026-11-30: First queries landed on the Monmouth County hub, not a town page ("web design / web development monmouth county nj", position about 51). County hubs matter early. Request indexing sometimes returns "Something went wrong" for a single URL while others still work; that is not the quota, just retry next day. A browser_batch step can run JS that throws when the page says "URL is on Google", which stops the batch before wasting a request.
 - 2026-11-29: Performance data lags about 2 days (chart ends Nov 27). Holmdel was already indexed without a request. Full quota of 8 requests worked today. In URL Inspection, the "Request indexing" link sits at about (1274, 356) and the search box at (730, 31) in a 1485x812 window; `find` refs for the search box change between loads, so click by position.
 - 2026-11-28: 1 impression in 24 hours (position 9, query hidden for privacy). Indexing report still processing. Daily indexing quota was only 2 today because 6 were used Nov 27.

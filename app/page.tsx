@@ -24,7 +24,7 @@ const STEPS = [
 const FAQ = [
   { question: "Where are you located?", answer: `I'm based in Marlboro, NJ and work with businesses around ${COUNTY}. I also work with people anywhere online.` },
   { question: "What platforms can you build on?", answer: "WordPress, Shopify, Squarespace, Wix, Webflow, GoDaddy and fully custom sites, plus iPhone and Android apps." },
-  { question: "How much does a website cost?", answer: `A starter site with up to 5 pages is ${money(PRICING[0].price)} and a business site with up to 12 pages is ${money(PRICING[1].price)}. Your second website is ${DISCOUNTS.second}% off. Every job gets an exact price in writing before any work starts. See the pricing page for everything.` },
+  { question: "How much does a website cost?", answer: `A starter site with up to 5 pages is ${money(PRICING[0].price)} and a business site with up to 12 pages is ${money(PRICING[1].price)}. Your second website is ${DISCOUNTS.second}% off. All plans are up for negotiation, so give me a call and we can talk about price. See the pricing page for everything.` },
   { question: "Can we meet in person?", answer: "Yes, if you're nearby. I'm in Marlboro, so meeting in Marlboro, Manalapan, Holmdel, Colts Neck, Freehold or Matawan is easy." },
 ];
 

@@ -14,7 +14,7 @@ faq:
     a: "It can be, if the basics are done right: a page for each service, a call button, fast loading on phones and Google setup. A cheap site that skips those usually costs more in lost calls than it saved."
 ---
 
-**In 2026, most small business websites cost between $1,500 and $5,000 when a freelancer builds them, and $5,000 to $25,000 from an agency.** Doing it yourself on a builder like Wix or Squarespace costs about $16 to $49 a month, plus your time. My own prices start at $1,500 for a starter site, and they're all listed on my [pricing page](/pricing).
+**In 2026, most small business websites cost between $1,500 and $5,000 when a freelancer builds them, and $5,000 to $25,000 from an agency.** Doing it yourself on a builder like Wix or Squarespace costs about $16 to $49 a month, plus your time. My own prices start at $1,200 for a starter site, and they're all listed on my [pricing page](/pricing).
 
 Here's what drives the price, so you can tell whether a quote is fair.
 
@@ -63,15 +63,15 @@ Those cost you calls every month, which is far more than the money saved.
 
 ## What I charge
 
-I'm a one-person business in Marlboro, NJ, so my prices sit at the low end of the freelance range:
+I'm a one-person business in Marlboro, NJ, so my prices sit below most of the freelance range:
 
-- **Starter website:** $1,500 (up to 5 pages)
-- **Business website:** $2,800 (up to 12 pages, with service and town pages)
-- **Online store:** from $3,000 (Shopify)
-- **Website redesign:** from $1,200
-- **Social media management:** $450 a month
+- **Starter website:** $1,200 (up to 5 pages)
+- **Business website:** $2,250 (up to 12 pages, with service and town pages)
+- **Online store:** from $2,400 (Shopify)
+- **Website redesign:** from $950
+- **Social media management:** $350 a month
 
-Your second website with me is 20% off, and your fifth is 20% off too. Every job gets an exact price in writing before I start. See everything that's included on the [pricing page](/pricing).
+Your second website with me is 20% off, and your fifth is 20% off too. Every job gets an exact price in writing before I start, and all plans are up for negotiation: give me a call and we can talk about price even further. See everything that's included on the [pricing page](/pricing).
 
 ## How to get a fair quote
 

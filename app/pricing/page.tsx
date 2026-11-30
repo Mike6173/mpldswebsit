@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Wrap, H2, PageHead, Breadcrumbs, Buttons, ClosingCTA, FaqList, JsonLd, faqSchema, TextLink } from "@/components/blocks";
 import { Reveal } from "@/components/motion";
-import { PRICING, DISCOUNTS, priceLabel, money, STARTING_PRICE, SITE_URL, BRAND, PHONE } from "@/lib/site";
+import { PRICING, DISCOUNTS, priceLabel, money, STARTING_PRICE, NEGOTIABLE, SITE_URL, BRAND, PHONE, PHONE_HREF } from "@/lib/site";
 
 const title = `Website Prices: Small Business Sites from ${money(STARTING_PRICE)}`;
-const description = `Small business websites from ${money(STARTING_PRICE)}, online stores, redesigns and social media. Clear prices, ${DISCOUNTS.second}% off your second website. Call ${PHONE}.`;
+const description = `Small business websites from ${money(STARTING_PRICE)}, online stores, redesigns and social media. All plans negotiable, ${DISCOUNTS.second}% off your second website. Call ${PHONE}.`;
 
 export const metadata: Metadata = {
   title,
@@ -64,7 +64,7 @@ export default function PricingPage() {
       <Breadcrumbs items={[{ name: "Pricing" }]} />
       <PageHead
         title={<>Simple, clear <span className="serif">prices.</span></>}
-        intro="No surprise bills. Here's what things cost, and you always get the exact price in writing before I start."
+        intro={`Here's what things cost. ${NEGOTIABLE}`}
       >
         <Buttons center />
       </PageHead>
@@ -87,6 +87,12 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
+          </Reveal>
+          <Reveal>
+            <div className="mt-10 flex flex-col items-start gap-5 border-l-2 border-ink pl-6 md:flex-row md:items-center md:justify-between">
+              <p className="max-w-2xl text-[clamp(1.25rem,2.2vw,1.6rem)] font-medium leading-snug">{NEGOTIABLE}</p>
+              <a href={PHONE_HREF} className="shrink-0 rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-white transition-transform duration-300 hover:-translate-y-0.5">Call {PHONE}</a>
+            </div>
           </Reveal>
         </Wrap>
       </section>
@@ -119,7 +125,7 @@ export default function PricingPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-lg leading-relaxed text-ink-2">
-              A small business website from a freelancer usually costs somewhere between $1,500 and $5,000, and agencies often charge $5,000 to $25,000 for the same size site. My prices sit at the low end because you deal with me directly: no sales team, no account managers, and I only build what your business needs.
+              A small business website from a freelancer usually costs somewhere between $1,500 and $5,000, and agencies often charge $5,000 to $25,000 for the same size site. My prices sit below most of that range because you deal with me directly: no sales team, no account managers, and I only build what your business needs.
             </p>
             <p className="mt-5"><TextLink href="/blog/how-much-does-a-small-business-website-cost">Read the full guide: how much a small business website costs</TextLink></p>
           </Reveal>

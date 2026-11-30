@@ -47,7 +47,7 @@ export const SERVICES: Service[] = [
       { term: "Help after launch", detail: "Need a change later? Call or email me." },
     ],
     faq: [
-      { question: "How much does a website cost?", answer: `A starter site with up to 5 pages is ${STARTER} and a business site with up to 12 pages is ${BUSINESS}. Online stores and bigger projects are quoted in writing before any work starts. Everything is listed on the pricing page.` },
+      { question: "How much does a website cost?", answer: `A starter site with up to 5 pages is ${STARTER} and a business site with up to 12 pages is ${BUSINESS}. Everything is listed on the pricing page, and all plans are up for negotiation, so give me a call and we can talk about price.` },
       { question: "How long does it take?", answer: "A simple business site usually takes a couple of weeks once I have your info and photos. Stores and apps take longer. You get a timeline with the quote." },
       { question: "Can you fix my current website instead?", answer: "Yes. If your site is on WordPress, Shopify, Wix, Squarespace, GoDaddy or something similar, I can often update it instead of starting over." },
       { question: "Will I show up on Google?", answer: "I set up everything Google needs to find and understand your site. Ranking takes time, but it starts with doing the basics right, and most small business sites skip them." },
@@ -144,7 +144,7 @@ export const FOCUS_PAGES: Service[] = [
       { question: "What platform should a small business website be on?", answer: "It depends on how much you want to edit it yourself and what it has to do. Squarespace and Wix are easy to edit, WordPress is flexible, Shopify is best for selling online. I build on all of them and will tell you which one fits." },
       { question: "How many pages does a small business site need?", answer: "Usually a home page, a page for each main service, an about page and a contact page. More pages help later, like guides or the towns you serve, but you can start small and add them." },
       { question: "Do I have to write everything myself?", answer: "No. Tell me about your business on a call and I'll write it in plain English. You check it before anything goes live." },
-      { question: "How much does a small business website cost?", answer: `A starter site with up to 5 pages is ${STARTER} and a business site with up to 12 pages is ${BUSINESS}. Online stores and bigger projects are quoted in writing before any work starts. Everything is listed on the pricing page.` },
+      { question: "How much does a small business website cost?", answer: `A starter site with up to 5 pages is ${STARTER} and a business site with up to 12 pages is ${BUSINESS}. Everything is listed on the pricing page, and all plans are up for negotiation, so give me a call and we can talk about price.` },
     ],
     guide: "how-to-choose-a-web-designer",
   },

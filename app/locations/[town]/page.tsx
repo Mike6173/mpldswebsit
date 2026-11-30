@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ town: str
   const { town } = await params;
   const c = getCounty(town);
   if (c) {
-    const title = `Web Design in ${c.name}, NJ`;
-    const description = `Web design, social media and AI help for small businesses across ${c.name}, NJ, by Mike Lopez in Marlboro. Pick your town or call ${PHONE}.`;
+    const title = c.seoTitle ?? `Web Design in ${c.name}, NJ`;
+    const description = `Website design and web development for small businesses across ${c.name}, NJ, by Mike Lopez in Marlboro. Call ${PHONE} for a free quote.`;
     return { title, description, alternates: { canonical: `/locations/${town}` }, openGraph: { title, description, url: `${SITE_URL}/locations/${town}` } };
   }
   const t = getTown(town);
@@ -158,18 +158,28 @@ export default async function LocationPage({ params }: { params: Promise<{ town:
 function CountyPage({ slug }: { slug: string }) {
   const c = getCounty(slug)!;
   const towns = townsIn(c.name);
+  const idx = COUNTIES.findIndex((x) => x.slug === slug);
+  const work = [ALL_PROJECTS[idx % ALL_PROJECTS.length], ALL_PROJECTS[(idx + 4) % ALL_PROJECTS.length]];
+  const faqs = [
+    { question: `Do you do web development in ${c.name}, or just design?`, answer: `Both. I design the site and build it, on WordPress, Shopify, Squarespace, Wix, Webflow or custom code. I also set up the basics for Google so people in ${c.name} can find you.` },
+    { question: `Can we meet in person in ${c.name}?`, answer: `Yes. I'm based in Marlboro, so ${c.name} is a drive away. We can also do everything by phone and email.` },
+    { question: "How do I get a quote for a website?", answer: `Call ${PHONE} or fill out the quote form with what you need. I'll get back to you with a straight price, usually within a day.` },
+  ];
   return (
     <>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: `Web Design in ${c.name}, NJ`,
-          serviceType: "Web design",
-          url: `${SITE_URL}/locations/${slug}`,
-          provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#business`, name: BRAND, telephone: "+17325338578" },
-          areaServed: [{ "@type": "AdministrativeArea", name: `${c.name}, NJ` }, ...towns.map((t) => ({ "@type": "City", name: `${t.name}, NJ` }))],
-        }}
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: `Web Design in ${c.name}, NJ`,
+            serviceType: "Web design",
+            url: `${SITE_URL}/locations/${slug}`,
+            provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#business`, name: BRAND, telephone: "+17325338578" },
+            areaServed: [{ "@type": "AdministrativeArea", name: `${c.name}, NJ` }, ...towns.map((t) => ({ "@type": "City", name: `${t.name}, NJ` }))],
+          },
+          faqSchema(faqs),
+        ]}
       />
       <Breadcrumbs items={[{ name: "Locations", href: "/locations" }, { name: c.name }]} />
       <PageHead small={`${towns.length} towns`} title={<>Web design in <span className="serif">{c.name.replace(" County", "")}</span> County</>} intro={c.intro}>
@@ -194,6 +204,41 @@ function CountyPage({ slug }: { slug: string }) {
           </p>
         </Wrap>
       </section>
+
+      {c.body?.length ? (
+        <section className="py-12 md:py-20">
+          <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <H2>Website design and development in <span className="serif">{c.name}.</span></H2>
+            </Reveal>
+            <div className="space-y-5 text-lg leading-relaxed text-ink-2">
+              {c.body.map((p) => <p key={p.slice(0, 30)}>{p}</p>)}
+            </div>
+          </Wrap>
+        </section>
+      ) : null}
+
+      <section className="py-16 md:py-24">
+        <Wrap>
+          <Reveal className="mb-10"><H2>What I can do in {c.name}</H2></Reveal>
+          <HoverList rows={SERVICES.map((s) => ({ title: s.name, text: s.short, href: `/services/${s.slug}`, image: s.image }))} />
+        </Wrap>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <Wrap>
+          <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <H2>A couple of sites I&apos;ve <span className="serif">built.</span></H2>
+            <TextLink href="/portfolio">See all the work</TextLink>
+          </Reveal>
+          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+            {work.map((p, i) => <Reveal key={p.url} delay={i * 0.12}><WorkCard project={p} /></Reveal>)}
+          </div>
+        </Wrap>
+      </section>
+
+      <FaqList title={`${c.name} questions`} items={faqs} />
+
       <ClosingCTA title={`Need a website in ${c.name}?`} />
     </>
   );

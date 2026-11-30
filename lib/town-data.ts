@@ -316,12 +316,44 @@ export interface County {
   slug: string;
   name: string;
   intro: string;
+  /** Page title without " | MPLDS" (keep it 52 characters or less) */
+  seoTitle?: string;
+  /** Plain paragraphs shown under the town list */
+  body?: string[];
 }
 
 export const COUNTIES: County[] = [
-  { slug: "monmouth-county-nj", name: MON, intro: "I live in Marlboro, so Monmouth County is home. I meet with businesses in person all over the county, from the shore towns to the western farms." },
-  { slug: "middlesex-county-nj", name: MID, intro: "Middlesex County is right over the line from Marlboro. Old Bridge, Sayreville, East Brunswick and the rest are an easy drive to meet in person." },
-  { slug: "ocean-county-nj", name: OCE, intro: "Ocean County is a drive south from Marlboro. I work with shore businesses and contractors from Jackson and Lakewood down to Toms River and Brick." },
+  {
+    slug: "monmouth-county-nj",
+    name: MON,
+    seoTitle: "Web Design & Development in Monmouth County, NJ",
+    intro: "I live in Marlboro, so Monmouth County is home. I meet with businesses in person all over the county, from the shore towns to the western farms.",
+    body: [
+      "MPL Digital Services is me, Mike Lopez. I do website design and web development for small businesses across Monmouth County: contractors, home service companies, shops, restaurants and professional offices. You talk to the person who builds your site, not a sales rep.",
+      "I build on whatever fits the business: WordPress, Shopify, Squarespace, Wix, Webflow or custom code. Every site is set up so it loads fast on a phone, puts your phone number where people can tap it, and names the Monmouth County towns you actually work in, so the people searching nearby can find you.",
+      "Because I'm in Marlboro, most of the county is a short drive up or down Route 9, Route 34 or the Parkway. If you'd rather meet in person, I'm happy to come to you. If you'd rather do it all by phone and email, that works too.",
+    ],
+  },
+  {
+    slug: "middlesex-county-nj",
+    name: MID,
+    seoTitle: "Web Design & Development in Middlesex County, NJ",
+    intro: "Middlesex County is right over the line from Marlboro. Old Bridge, Sayreville, East Brunswick and the rest are an easy drive to meet in person.",
+    body: [
+      "MPL Digital Services is me, Mike Lopez. I do website design and web development for small businesses in Middlesex County, from local shops and restaurants to contractors and service companies. You deal with one person from the first call to launch day.",
+      "I build on WordPress, Shopify, Squarespace, Wix, Webflow or custom code, whichever fits. Every site is built to work well on a phone, make calling you easy, and name the towns you serve so nearby customers find you on Google.",
+    ],
+  },
+  {
+    slug: "ocean-county-nj",
+    name: OCE,
+    seoTitle: "Web Design & Development in Ocean County, NJ",
+    intro: "Ocean County is a drive south from Marlboro. I work with shore businesses and contractors from Jackson and Lakewood down to Toms River and Brick.",
+    body: [
+      "MPL Digital Services is me, Mike Lopez. I do website design and web development for small businesses in Ocean County: contractors, home service companies, shops and seasonal shore businesses. You talk to the person who builds your site.",
+      "I build on WordPress, Shopify, Squarespace, Wix, Webflow or custom code. Every site is set up to load fast on a phone, make calling you one tap, and name the Ocean County towns you work in so local customers can find you.",
+    ],
+  },
 ];
 
 export const getCounty = (slug: string) => COUNTIES.find((c) => c.slug === slug);

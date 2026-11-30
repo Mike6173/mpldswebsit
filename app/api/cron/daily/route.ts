@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { sql, ensureSchema } from "@/lib/db";
 import { SITE_URL } from "@/lib/site";
 import { TOWNS, COUNTIES } from "@/lib/town-data";
-import { SERVICES } from "@/lib/services";
+import { ALL_SERVICE_PAGES } from "@/lib/services";
 import { INDUSTRIES, SOCIAL_INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
 
@@ -16,7 +16,7 @@ function keyUrls() {
   return [
     "/", "/contact", "/services", "/portfolio", "/industries", "/locations", "/blog", "/about",
     "/sitemap.xml", "/robots.txt", "/llms.txt",
-    ...SERVICES.map((s) => `/services/${s.slug}`),
+    ...ALL_SERVICE_PAGES.map((s) => `/services/${s.slug}`),
     ...INDUSTRIES.map((i) => `/services/web-design/${i.slug}`),
     ...SOCIAL_INDUSTRIES.map((i) => `/services/social-media/${i.slug}`),
     ...COUNTIES.map((c) => `/locations/${c.slug}`),

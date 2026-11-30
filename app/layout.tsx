@@ -8,7 +8,7 @@ import { MobileBar } from "@/components/mobile-bar";
 import { Tracker } from "@/components/tracker";
 import { JsonLd } from "@/components/blocks";
 import { MotionRoot } from "@/components/motion";
-import { SERVICES } from "@/lib/services";
+import { ALL_SERVICE_PAGES } from "@/lib/services";
 import { TOWNS, COUNTIES, townsIn } from "@/lib/town-data";
 import { BRAND, SHORT, SITE_URL, OWNER, EMAIL, TOWN, STATE, ZIP, COUNTY } from "@/lib/site";
 
@@ -56,7 +56,7 @@ const business = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Services",
-    itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${SITE_URL}/services/${s.slug}` } })),
+    itemListElement: ALL_SERVICE_PAGES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${SITE_URL}/services/${s.slug}` } })),
   },
 };
 

@@ -16,6 +16,7 @@ export interface Service {
   get: { term: string; detail: string }[];
   faq: { question: string; answer: string }[];
   guide?: string; // related blog slug
+  parent?: string; // focus pages: slug of the main service they belong to
 }
 
 export const SERVICES: Service[] = [
@@ -53,9 +54,9 @@ export const SERVICES: Service[] = [
     slug: "social-media",
     name: "Social Media",
     short: "Posting, graphics and automation for Instagram, Facebook, TikTok and LinkedIn.",
-    seoTitle: "Social Media Management in Marlboro, NJ",
+    seoTitle: "Social Media Management for Small Businesses, NJ",
     seoDescription:
-      "Social media posting and automation for small businesses in Marlboro, NJ. Instagram, Facebook, TikTok and LinkedIn. Call (732) 533-8578.",
+      "Social media management and automation for small businesses in NJ. Posts made and scheduled for Instagram, Facebook, TikTok and LinkedIn. Call (732) 533-8578.",
     h1: "Social media that runs itself",
     intro:
       "I can post for you, or set it up so your posts go out on their own. Instagram, Facebook, TikTok, LinkedIn, wherever your customers are.",
@@ -81,9 +82,9 @@ export const SERVICES: Service[] = [
     slug: "tech-consulting",
     name: "Tech & AI Consulting",
     short: "Pick the right tools, set up AI and automations, and stop doing the same tasks by hand.",
-    seoTitle: "Tech & AI Consulting in Marlboro, NJ",
+    seoTitle: "AI Automation & Tech Help for Small Businesses",
     seoDescription:
-      "Technology and AI consulting for small businesses in Marlboro, NJ. I set up AI tools and automations so you stop doing the same tasks by hand.",
+      "AI automation for small businesses in NJ. I set up AI tools and automations so you stop doing the same tasks by hand. Plain English. Call (732) 533-8578.",
     h1: "Tech and AI help, in plain English",
     intro:
       "Most businesses lose hours to work a computer could do. I help you pick the right tools, and I set up AI and automations so that work happens on its own.",
@@ -107,7 +108,173 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
+// Focus pages: aimed at what people actually type into Google when the town doesn't matter
+// ("small business website design", "website for a new business", "website redesign").
+// Same template as the main services. Facts only: no prices, no promises.
+export const FOCUS_PAGES: Service[] = [
+  {
+    slug: "small-business-website-design",
+    parent: "web-design",
+    name: "Small Business Website Design",
+    short: "A real website for a small business: clear, fast on phones, and set up to bring in calls.",
+    seoTitle: "Small Business Website Design, Built for Calls",
+    seoDescription:
+      "Website design for small businesses. Clear pages, fast on phones, a call button everywhere and set up for Google from day one. Mike Lopez, (732) 533-8578.",
+    h1: "Websites for small businesses",
+    intro:
+      "Your website has one job: get people to call you or ask for a quote. I build small business sites that explain what you do in plain words, load fast on phones and make it easy to reach you.",
+    image: "/work/upgrade.jpg",
+    imageAlt: "Upgrade Services window cleaning website built by MPL Digital Services",
+    imageHost: "upgradeserve.com",
+    imageCaption: "A small business site I built for Upgrade Services",
+    getTitle: "What a small business site needs",
+    get: [
+      { term: "Say what you do, fast", detail: "Someone should know what you do and where you work within a few seconds of landing on the page. No slogans they have to figure out." },
+      { term: "A page for each service", detail: "One page per thing you sell. It helps people find the right answer and it gives Google more ways to show you." },
+      { term: "Call and quote buttons", detail: "A call button on every page and a short quote form that goes straight to your email." },
+      { term: "Built for phones", detail: "Most people will see your site on a phone. Big text, quick loading and nothing that gets in the way." },
+      { term: "Set up for Google", detail: "Titles, descriptions, your service area and the behind-the-scenes info Google reads, done right from the start." },
+      { term: "Something you own", detail: "Your domain and accounts in your name. If you ever want to move on, you can." },
+    ],
+    faq: [
+      { question: "What platform should a small business website be on?", answer: "It depends on how much you want to edit it yourself and what it has to do. Squarespace and Wix are easy to edit, WordPress is flexible, Shopify is best for selling online. I build on all of them and will tell you which one fits." },
+      { question: "How many pages does a small business site need?", answer: "Usually a home page, a page for each main service, an about page and a contact page. More pages help later, like guides or the towns you serve, but you can start small and add them." },
+      { question: "Do I have to write everything myself?", answer: "No. Tell me about your business on a call and I'll write it in plain English. You check it before anything goes live." },
+      { question: "How much does a small business website cost?", answer: "It depends on how many pages you need and what the site has to do. Tell me what you're after and I'll give you a real price in writing before any work starts." },
+    ],
+    guide: "how-to-choose-a-web-designer",
+  },
+  {
+    slug: "new-business-website",
+    parent: "web-design",
+    name: "Websites for New Businesses",
+    short: "Just starting out? Domain, website, business email and Google, set up in the right order.",
+    seoTitle: "Website for a New Business: Domain, Site & Google",
+    seoDescription:
+      "Starting a business? I set up your domain, website, business email and Google profile in the right order so customers can find you. Call (732) 533-8578.",
+    h1: "Starting a business? Get online the right way",
+    intro:
+      "When you're new, nobody knows you exist yet. I get you set up in the right order: your name online, a simple website that explains what you do, an email that looks professional, and a spot on Google.",
+    image: "/work/gradiant.jpg",
+    imageAlt: "Gradiant Services painting website built by MPL Digital Services",
+    imageHost: "gradiantserve.com",
+    imageCaption: "A site I built for Gradiant Services",
+    getTitle: "What I set up",
+    get: [
+      { term: "Your domain", detail: "A web address that matches your business name, registered in your name, not mine." },
+      { term: "Business email", detail: "you@yourbusiness.com instead of a personal Gmail. It looks more trustworthy on quotes and invoices." },
+      { term: "A starter website", detail: "Home, services, about and contact. Enough to look real and get calls, built so you can add more later." },
+      { term: "Google Business Profile", detail: "The listing that shows up on Google Maps. I'll help you set it up and get it verified." },
+      { term: "Social media accounts", detail: "Instagram and Facebook pages that match your website and point back to it." },
+      { term: "Someone to call", detail: "When you're not sure about something tech related, you can just call me." },
+    ],
+    faq: [
+      { question: "Do I need a website if I just started?", answer: "Yes, even a small one. People look you up before they call, and a simple site with your services, area and phone number makes you look like a real business." },
+      { question: "What should I set up first?", answer: "Your domain and business email first, then the website, then your Google Business Profile, then social media. That way everything uses the same name, phone number and link." },
+      { question: "Can we start small and grow the site later?", answer: "Yes. That's usually the smart way. Start with the pages you need now and add services, photos and guides as the business grows." },
+      { question: "Can you help me pick a business name for the domain?", answer: "I can check which domain names are open and help you pick one that's short and easy to say over the phone." },
+    ],
+    guide: "google-business-profile-setup",
+  },
+  {
+    slug: "website-redesign",
+    parent: "web-design",
+    name: "Website Redesign",
+    short: "Old, slow or hard to use? I redo it without losing what Google already knows about you.",
+    seoTitle: "Website Redesign for Small Businesses",
+    seoDescription:
+      "Website redesign for small businesses. A clean, fast site that works on phones, without losing your Google rankings. Any platform. Call (732) 533-8578.",
+    h1: "Redo your website without starting from zero",
+    intro:
+      "If your site looks dated, loads slowly or nobody calls from it, a redesign can fix that. I rebuild it so it's clear and fast, and I keep the pages and links Google already knows so you don't drop off the map.",
+    image: "/work/aquapro.jpg",
+    imageAlt: "Aqua-Pro Restoration website rebuilt by MPL Digital Services",
+    imageHost: "aquapro-restoration.com",
+    imageCaption: "Aqua-Pro Restoration, a site I rebuilt",
+    getTitle: "How I handle a redesign",
+    get: [
+      { term: "Look at what works now", detail: "Before changing anything, I check which pages people actually visit and what Google shows you for, so the good stuff stays." },
+      { term: "Keep your Google spot", detail: "Old page addresses get pointed to the new ones, so links and rankings carry over instead of breaking." },
+      { term: "Clearer pages", detail: "Plain words about what you do, where you work and how to reach you. Less clutter." },
+      { term: "Fast on phones", detail: "Slow sites lose people. The new site is built to load quickly on a phone." },
+      { term: "Same platform or a new one", detail: "I can redo it on WordPress, Wix, Squarespace, Shopify or GoDaddy, or move you to something that fits better." },
+    ],
+    faq: [
+      { question: "Will a redesign hurt my Google rankings?", answer: "It can if it's done carelessly, because old page addresses break. I keep or redirect every old address so Google follows you to the new site." },
+      { question: "Can you redesign my site on the platform I already use?", answer: "Usually, yes. If your current platform is holding you back, I'll explain why and what moving would involve before doing anything." },
+      { question: "Do I need a redesign or just some fixes?", answer: "Sometimes a few fixes are enough: a clearer home page, a call button, faster loading. I'll tell you honestly which one you need." },
+      { question: "What do you need from me?", answer: "Access to your current site and domain, and a short call about what's working and what isn't. Photos of your work help a lot." },
+    ],
+    guide: "how-to-choose-a-web-designer",
+  },
+  {
+    slug: "affordable-website-design",
+    parent: "web-design",
+    name: "Affordable Website Design",
+    short: "A good website without paying for things you don't need. Clear price up front.",
+    seoTitle: "Affordable Website Design for Small Businesses",
+    seoDescription:
+      "Affordable website design for small businesses. You deal with me directly, pay only for what you need and get a written price up front. Call (732) 533-8578.",
+    h1: "A good website that fits your budget",
+    intro:
+      "Cheap shouldn't mean a site that never gets you a call. I keep the cost down by building only what your business needs, on a platform that fits your budget, and you get the price in writing before I start.",
+    image: "/work/diversedynamics.jpg",
+    imageAlt: "Diverse Dynamics cleaning website built by MPL Digital Services",
+    imageHost: "diversedynamicsinc.com",
+    imageCaption: "A site I built for Diverse Dynamics",
+    getTitle: "How the cost stays down",
+    get: [
+      { term: "You deal with me", detail: "No sales team or account managers between us. You talk to the person building your site." },
+      { term: "Only what you need", detail: "Start with the pages that bring in work. Add more later when it makes sense." },
+      { term: "The right platform", detail: "Some platforms cost less per month and are easy to edit yourself. I'll point you to the one that fits your budget." },
+      { term: "Price in writing", detail: "You know the price before any work starts. No surprise bills." },
+      { term: "No cutting corners on the basics", detail: "Even a small site gets a call button, a quote form, phone-friendly pages and Google setup." },
+    ],
+    faq: [
+      { question: "What's the cheapest way to get a business website?", answer: "Fewer pages, a platform with a low monthly cost and your own photos. Tell me your budget and I'll tell you what you can get for it." },
+      { question: "Is a cheap website builder good enough?", answer: "Builders like Wix and Squarespace can work fine for a small business if they're set up right. The problem is usually the setup, not the builder." },
+      { question: "Are there monthly costs after the site is built?", answer: "Usually your domain and hosting or the platform's monthly plan, paid to them directly in your name. I'll list them before we start." },
+      { question: "Will a lower-cost site still show up on Google?", answer: "It can. Showing up on Google comes from doing the basics right: clear titles, a page for each service, your service area and fast pages. None of that needs a big budget." },
+    ],
+    guide: "wordpress-vs-shopify-vs-squarespace-vs-wix",
+  },
+  {
+    slug: "business-automation",
+    parent: "tech-consulting",
+    name: "Small Business Automation",
+    short: "Stop copying and pasting. Leads, follow-ups, reminders and posts that happen on their own.",
+    seoTitle: "Small Business Automation: Leads, Follow-Ups & More",
+    seoDescription:
+      "Automation for small businesses: leads into a list, follow-up emails, booking reminders and social posts that run on their own. Plain English. (732) 533-8578.",
+    h1: "Automate the busywork in your business",
+    intro:
+      "If you do the same task the same way every week, a computer can probably do it for you. I connect the apps you already use so leads, follow-ups, reminders and posts happen on their own.",
+    image: "/work/onesource.jpg",
+    imageAlt: "One Source Solutions website built by MPL Digital Services",
+    imageHost: "one-source-solutions.com",
+    imageCaption: "A site I built for One Source Solutions",
+    getTitle: "Things worth automating",
+    get: [
+      { term: "New leads", detail: "Someone fills out your form and they land in your list or spreadsheet, and you get a text right away." },
+      { term: "Follow-ups", detail: "A thank-you email after a quote, and a reminder a few days later if they haven't answered." },
+      { term: "Booking reminders", detail: "Customers get a reminder before an appointment, so fewer people forget." },
+      { term: "Social media posts", detail: "Posts scheduled weeks ahead and shared to every account at once." },
+      { term: "Invoices and paperwork", detail: "Invoices and documents filled in from information you already have, instead of typing it again." },
+      { term: "AI where it helps", detail: "AI tools that draft replies, sort messages or summarize information, set up for your real work." },
+    ],
+    faq: [
+      { question: "What can a small business automate?", answer: "Anything you do the same way every time: moving leads from a form into a list, follow-up emails, appointment reminders, invoices and social posts are the most common." },
+      { question: "Do I need new software?", answer: "Often not. Most of the time I connect the apps you already use, like your email, calendar, Google Sheets and forms." },
+      { question: "I'm not a tech person. Can I still use this?", answer: "Yes. I set it up and explain it in plain English. Once it's running you mostly don't have to touch it." },
+      { question: "Is AI automation safe for customer information?", answer: "It can be when it's set up right. I'll show you what gets shared and choose tools and settings that keep your information private." },
+    ],
+    guide: "ai-for-small-business",
+  },
+];
+
+export const ALL_SERVICE_PAGES: Service[] = [...SERVICES, ...FOCUS_PAGES];
+export const getService = (slug: string) => ALL_SERVICE_PAGES.find((s) => s.slug === slug);
+export const focusFor = (parent: string) => FOCUS_PAGES.filter((f) => f.parent === parent);
 
 // What people come to Mike for. Used on the homepage "What do you need?" list.
 export const NEEDS: { term: string; detail: string; href?: string }[] = [

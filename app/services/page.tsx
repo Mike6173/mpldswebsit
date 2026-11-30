@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Wrap, PageHead, Breadcrumbs, Buttons, ClosingCTA } from "@/components/blocks";
 import { Reveal, Frame } from "@/components/motion";
-import { SERVICES } from "@/lib/services";
+import { SERVICES, FOCUS_PAGES } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Services: Websites, Social Media & AI, Marlboro NJ",
@@ -49,6 +49,21 @@ export default function ServicesPage() {
               </Reveal>
             </article>
           ))}
+          <Reveal>
+            <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+              <h2 className="text-[clamp(2rem,4vw,3.25rem)]">What people <span className="serif">ask for.</span></h2>
+              <ul className="border-t border-ink/15">
+                {FOCUS_PAGES.map((f) => (
+                  <li key={f.slug} className="border-b border-ink/15">
+                    <Link href={`/services/${f.slug}`} className="group grid gap-1 py-6 md:grid-cols-[260px_1fr] md:gap-6">
+                      <span className="text-xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-1.5">{f.name}</span>
+                      <span className="text-[17px] leading-relaxed text-ink-2">{f.short}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
           <Reveal>
             <div className="rounded-[28px] border border-dashed border-ink/20 px-6 py-12 text-center">
               <h2 className="text-[clamp(1.8rem,3.5vw,2.6rem)] text-ink-3">Video Editing</h2>

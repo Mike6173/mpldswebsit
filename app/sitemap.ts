@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { SERVICES } from "@/lib/services";
+import { ALL_SERVICE_PAGES } from "@/lib/services";
 import { TOWNS, COUNTIES } from "@/lib/town-data";
 import { INDUSTRIES, SOCIAL_INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page("", 1),
-    ...SERVICES.map((s) => page(`/services/${s.slug}`, 0.9)),
+    ...ALL_SERVICE_PAGES.map((s) => page(`/services/${s.slug}`, 0.9)),
     ...INDUSTRIES.map((i) => page(`/services/web-design/${i.slug}`, 0.8)),
     ...SOCIAL_INDUSTRIES.map((i) => page(`/services/social-media/${i.slug}`, 0.6)),
     page("/services", 0.7),

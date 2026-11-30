@@ -51,6 +51,19 @@
 - Is meeting in person around Monmouth County something you want to promise on every town page? (Currently yes.)
 - Daily automated SEO check-in is set up (scheduled task `mplds-seo-daily`, about 9:30 AM, since Nov 27, 2026). Runs only while the Claude app is open; missed runs start on next launch.
 
+## Strategy shift (Nov 30, 2026): services first, places second
+
+Mike's call, backed by the first Search Console data: people hiring a web designer mostly don't care which town the designer is in. Town-level searches ("web design manalapan nj") are rare; county searches ("web design monmouth county nj") are real and were the first queries we got; service and question searches ("social media automation for small business", position 11) work with no place at all.
+
+- **Stop adding town pages** unless Search Console shows real impressions for a town. Keep all existing ones (never delete pages with impressions).
+- **Grow service and topic pages**: one page per thing people actually type in. Focus pages live at /services/<slug> (lib/services.ts FOCUS_PAGES), linked from the menu, footer, /services and their main service page.
+- **Grow guides** that answer owner questions (new business, cost, platforms, AI, social media). 1 to 2 a week.
+- County hubs and the Google Business Profile carry the local side.
+
+Focus pages live Nov 30, 2026: small-business-website-design, new-business-website, website-redesign, affordable-website-design, business-automation. Retargeted: social-media (title now "for Small Businesses"), tech-consulting (title now "AI Automation & Tech Help for Small Businesses").
+
+Next candidates (only when the data or Mike confirms the service): WordPress / Shopify / Squarespace / Wix designer pages, website maintenance, landing pages, Google Business Profile setup service, AI chatbot for a website, a "how much does a website cost" guide (needs Mike's real price ranges).
+
 ## Page strategy (added Nov 27, 2026)
 
 Three page families, each aimed at a different kind of search. All linked from the menu, footer, sitemap and llms.txt.

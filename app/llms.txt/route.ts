@@ -1,5 +1,5 @@
 import { SITE_URL, BRAND, SHORT, OWNER, PHONE, EMAIL, TOWN, STATE, ZIP, COUNTY, PLATFORMS, ALL_PROJECTS } from "@/lib/site";
-import { SERVICES } from "@/lib/services";
+import { ALL_SERVICE_PAGES } from "@/lib/services";
 import { TOWNS, COUNTIES, townsIn } from "@/lib/town-data";
 import { INDUSTRIES, SOCIAL_INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
@@ -22,7 +22,7 @@ export function GET() {
     `- Get a free quote: ${SITE_URL}/contact`,
     "",
     "## Services",
-    ...SERVICES.map((s) => `- [${s.name}](${SITE_URL}/services/${s.slug}): ${s.short}`),
+    ...ALL_SERVICE_PAGES.map((s) => `- [${s.name}](${SITE_URL}/services/${s.slug}): ${s.short}`),
     "- Video editing: coming soon",
     "",
     "## Web design by industry",

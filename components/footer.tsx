@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { SERVICES } from "@/lib/services";
+import { ALL_SERVICE_PAGES } from "@/lib/services";
 import { TOWNS, COUNTIES } from "@/lib/town-data";
 import { INDUSTRIES } from "@/lib/industries";
 import { BRAND, EMAIL, PHONE, PHONE_HREF, STATE, TOWN, ZIP } from "@/lib/site";
@@ -33,7 +33,7 @@ export function Footer() {
             <a href={PHONE_HREF} className="mt-6 block text-3xl font-semibold tracking-tight hover:text-accent">{PHONE}</a>
             <a href={`mailto:${EMAIL}`} className="mt-1 block text-[15px] text-ink-2 hover:text-ink">{EMAIL}</a>
           </div>
-          <Col title="Services" links={[...SERVICES.map((s) => ({ label: s.name, href: `/services/${s.slug}` })), { label: "All services", href: "/services" }]} />
+          <Col title="Services" links={[...ALL_SERVICE_PAGES.map((s) => ({ label: s.name, href: `/services/${s.slug}` })), { label: "All services", href: "/services" }]} />
           <Col title="Web design by industry" links={INDUSTRIES.map((i) => ({ label: i.trade, href: `/services/web-design/${i.slug}` }))} />
           <Col title="Locations" links={[...TOWNS.slice(0, 7).map((t) => ({ label: `${t.name}, NJ`, href: `/locations/${t.slug}` })), ...COUNTIES.map((c) => ({ label: c.name, href: `/locations/${c.slug}` })), { label: "All locations", href: "/locations" }]} />
           <Col title="More" links={[

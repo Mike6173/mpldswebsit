@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Wrap, H2, PageHead, Breadcrumbs, Buttons, SpecList, WorkCard, ClosingCTA, FaqList, JsonLd, faqSchema, TextLink } from "@/components/blocks";
 import { Reveal, Frame, Marquee } from "@/components/motion";
-import { SERVICES, getService } from "@/lib/services";
+import { SERVICES, ALL_SERVICE_PAGES, getService, focusFor } from "@/lib/services";
 import { TOWNS } from "@/lib/town-data";
 import { getMarkdownPosts } from "@/lib/blog";
 import { SITE_URL, BRAND, PLATFORMS, SERVICE_PROJECTS, ECOMMERCE_PROJECTS, TOWN, STATE, COUNTY } from "@/lib/site";
@@ -11,7 +11,7 @@ import { SITE_URL, BRAND, PLATFORMS, SERVICE_PROJECTS, ECOMMERCE_PROJECTS, TOWN,
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+  return ALL_SERVICE_PAGES.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -31,7 +31,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const s = getService(slug);
   if (!s) notFound();
   const guide = s.guide ? getMarkdownPosts().find((p) => p.slug === s.guide) : undefined;
+  const parent = s.parent ? getService(s.parent) : undefined;
   const others = SERVICES.filter((x) => x.slug !== slug);
+  // Main service pages list their focus pages; focus pages list their siblings
+  const related = focusFor(s.parent ?? slug).filter((x) => x.slug !== slug);
+  const isWeb = slug === "web-design" || s.parent === "web-design";
 
   return (
     <>
@@ -49,8 +53,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           faqSchema(s.faq),
         ]}
       />
-      <Breadcrumbs items={[{ name: "Services", href: "/services" }, { name: s.name }]} />
-      <PageHead small={`${s.name} · ${TOWN}, ${STATE}`} title={s.h1} intro={s.intro}>
+      <Breadcrumbs items={[{ name: "Services", href: "/services" }, ...(parent ? [{ name: parent.name, href: `/services/${parent.slug}` }] : []), { name: s.name }]} />
+      <PageHead small={parent ? s.name : `${s.name} · ${TOWN}, ${STATE}`} title={s.h1} intro={s.intro}>
         <Buttons center />
       </PageHead>
 
@@ -74,6 +78,28 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Wrap>
       </section>
 
+      {related.length > 0 && (
+        <section className="py-16 md:py-24">
+          <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <H2>{parent ? "Related help." : "More specific help."}</H2>
+            </Reveal>
+            <Reveal>
+              <ul className="border-t border-ink/15">
+                {related.map((r) => (
+                  <li key={r.slug} className="border-b border-ink/15">
+                    <Link href={`/services/${r.slug}`} className="group grid gap-1 py-6 md:grid-cols-[240px_1fr] md:gap-6">
+                      <span className="text-xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-1.5">{r.name}</span>
+                      <span className="text-[17px] leading-relaxed text-ink-2">{r.short}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </Wrap>
+        </section>
+      )}
+
       {slug === "web-design" && (
         <>
           <section className="py-10 md:py-14">
@@ -90,6 +116,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <SpecList rows={PLATFORMS.map((p) => ({ term: p.name, detail: p.note }))} cols="md:grid-cols-[240px_1fr]" />
             </Wrap>
           </section>
+        </>
+      )}
+      {isWeb && (
           <section className="py-16 md:py-24">
             <Wrap>
               <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
@@ -102,7 +131,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </div>
             </Wrap>
           </section>
-        </>
       )}
 
       <FaqList title={`${s.name} questions`} items={s.faq} />

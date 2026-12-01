@@ -70,11 +70,11 @@ export const PRICING: Price[] = [
     includes: ["New design for your current site", "Old page addresses kept or redirected", "Faster on phones", "Any platform"],
   },
   {
-    slug: "hosting", name: "Website hosting", price: 20, unit: "/month", href: "/pricing#hosting",
+    slug: "hosting", name: "Website hosting", price: 20, unit: "/month", href: "/services/website-hosting",
     includes: ["Your site hosted on my server", "Security certificate (https)", "I keep it online and running"],
   },
   {
-    slug: "hosting-maintenance", name: "Hosting and maintenance", price: 100, unit: "/month", href: "/pricing#hosting",
+    slug: "hosting-maintenance", name: "Hosting and maintenance", price: 100, unit: "/month", href: "/services/website-hosting",
     includes: ["Everything in hosting", "Up to 2 hours of updates and fixes a month", "Text, photo and price changes", "Plugin and platform updates"],
   },
   {

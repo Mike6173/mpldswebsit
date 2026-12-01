@@ -243,6 +243,38 @@ export const FOCUS_PAGES: Service[] = [
     guide: "wordpress-vs-shopify-vs-squarespace-vs-wix",
   },
   {
+    slug: "website-hosting",
+    parent: "web-design",
+    name: "Website Hosting & Maintenance",
+    short: "Your site kept online, secure and up to date, with someone local to call when it needs a change.",
+    seoTitle: `Website Hosting & Maintenance from ${price("hosting")}/month`,
+    seoDescription:
+      `Small business website hosting for ${price("hosting")} a month, or ${price("hosting-maintenance")} a month with up to 2 hours of updates. Marlboro, NJ. Call (732) 533-8578.`,
+    h1: "Website hosting and upkeep for small businesses",
+    intro:
+      `A website has to live somewhere. I host small business sites on my server for ${price("hosting")} a month, or ${price("hosting-maintenance")} a month with up to 2 hours of updates and fixes included. You get one person to call when something needs changing, based in Marlboro and working around Monmouth County.`,
+    image: "/work/globalbmu.jpg",
+    imageAlt: "Global BMU website built by MPL Digital Services",
+    imageHost: "globalbmu.com",
+    imageCaption: "A site I built for Global BMU",
+    getTitle: "What you get",
+    get: [
+      { term: `Hosting, ${price("hosting")} a month`, detail: "Your site on my server, with a security certificate so it loads over https. I keep it online and running." },
+      { term: `Hosting and maintenance, ${price("hosting-maintenance")} a month`, detail: "Everything in hosting, plus up to 2 hours a month of updates and fixes." },
+      { term: "Changes when you need them", detail: "New prices, new photos, a new service, updated hours. Send it over and it gets done." },
+      { term: "Updates kept current", detail: "Plugin and platform updates handled on the maintenance plan, so the site doesn't fall behind." },
+      { term: "One person to call", detail: "No support tickets or call centers. You call (732) 533-8578 and talk to me." },
+      { term: "Up for negotiation", detail: "All plans are up for negotiation. If you have more than one site or need something different, call and we can work it out." },
+    ],
+    faq: [
+      { question: "How much does website hosting cost for a small business?", answer: `My hosting is ${price("hosting")} a month. Hosting with maintenance is ${price("hosting-maintenance")} a month and includes up to 2 hours of updates and fixes. Your domain name is separate, usually around $10 to $25 a year.` },
+      { question: "What's the difference between hosting and maintenance?", answer: "Hosting keeps your site online. Maintenance means someone also keeps it updated and makes your changes, like new photos, prices or services, so you don't have to." },
+      { question: "My site is on Squarespace, Wix or Shopify. Do I need your hosting?", answer: "No. Those platforms host the site for you as part of their monthly plan. I can still help with updates and changes. Call and we can work out a price that fits." },
+      { question: "Can you host a site someone else built?", answer: "Often, yes, depending on how it was built. Call (732) 533-8578 and tell me what you have, and I'll tell you honestly whether moving it makes sense." },
+    ],
+    guide: "how-much-does-a-small-business-website-cost",
+  },
+  {
     slug: "business-automation",
     parent: "tech-consulting",
     name: "Small Business Automation",

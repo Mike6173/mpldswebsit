@@ -17,7 +17,7 @@ Business context for every SEO session. The CORRECTIONS section overrides anythi
 | Platforms | WordPress, Shopify, Squarespace, Wix, Webflow, GoDaddy, custom code, iPhone/Android apps |
 | Ideal customer | Small local businesses around Marlboro: contractors, home services, shops, restaurants, professional offices, people starting something new |
 | Goal | Calls and quote requests from people searching "web design Marlboro NJ" and nearby towns. Mike only needs a few clients, not volume. |
-| Reviews / GBP | None yet (Nov 26, 2026). No Google Business Profile yet. |
+| Reviews / GBP | Profile created Dec 1, 2026, verification pending. No reviews yet. |
 | Budget | $0. Never enable anything paid. Neon database `mplds-db` is on the FREE plan (free_v3); never upgrade it. |
 
 ## Portfolio (live sites Mike built)
@@ -38,6 +38,7 @@ E-commerce: Roma Syrups (added back Nov 26, 2026, site finished), Modern Sober.
 Web search for Marlboro, NJ web design returns mostly directories (DesignRush, Semrush partners) and agencies in other towns named Marlboro (MA, MD). Very few real Marlboro, NJ web designers have local pages. The "web design Marlboro NJ" result page is winnable with a real local business, a town page and a Google Business Profile.
 
 ## CORRECTIONS
+- Dec 1, 2026: Google Business Profile CREATED in Mike's Chrome (Business Profile Manager): name "MPL Digital Services", category Website designer, service-area business (no storefront), areas Marlboro, Manalapan, Freehold, Holmdel, Colts Neck, Matawan, Old Bridge, Middletown, Red Bank, Howell + Monmouth, Middlesex and Ocean County, phone (732) 533-8578, website https://mpldigitalservices.com/?utm_source=gbp. Waiting on Mike: mailing address (hidden from public) and verification. After verification: description, services, hours, photos, logo (copy from seo/listings-kit.md), then link the profile from the site schema (sameAs) and start weekly GBP posts.
 - Nov 30, 2026: Prices are now public on /pricing (all from PRICING in lib/site.ts). Mike chose not to share his own prices; Claude set them just under the 2026 freelance going rate at his request: Lowered about 20% the same day at Mike's request: starter site $1,200 (5 pages), business site $2,250 (12 pages), online store from $2,400, redesign from $950, social media $350/month, automation from $325, tech help $60/hour. Hosting on Mike's server $20/month, or hosting + maintenance $100/month (up to 2 hours of updates). Every price shows "All plans are up for negotiation" (NEGOTIABLE in lib/site.ts). Discounts: 20% off the second website, 20% off the fifth (owner's offer; no first-site discount). Never change prices or discounts without Mike. Never invent other prices.
 
 - Nov 27, 2026: Mike does not want "Marlboro, NJ" in the homepage headline. Headline is "Digital services for small businesses." Town targeting lives in titles, town pages and the local section.

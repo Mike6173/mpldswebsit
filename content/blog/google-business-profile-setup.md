@@ -1,8 +1,9 @@
 ---
-title: "How to Set Up a Google Business Profile (So You Show Up on Maps)"
-excerpt: "Step by step: how to create and verify a Google Business Profile so your business shows up on Google Maps and local search. Free, about an hour of work."
+title: "How to Create a Business Listing on Google (Free)"
+excerpt: "How to get your business listed on Google for free: create and verify a Google Business Profile so you show up on Maps and local search."
 category: Getting Found on Google
 date: 2026-11-26
+updated: 2026-12-02
 keyword: how to set up google business profile
 service: /services/web-design
 faq:
@@ -14,9 +15,15 @@ faq:
     a: "Your profile can appear soon after it's verified, but ranking well in your area takes time. Complete info, real photos and steady reviews all help."
 ---
 
-**A Google Business Profile is the free listing that shows your business on Google Maps and in the map box at the top of local searches.** To set one up, go to business.google.com, sign in with a Google account, add your business details, and verify that you own the business. The whole thing takes about an hour, plus however long Google takes to verify you.
+**To create a business listing on Google, you set up a free Google Business Profile.** That is the listing that shows your business on Google Maps and in the map box at the top of local searches. To set one up, go to business.google.com, sign in with a Google account, add your business details, and verify that you own the business. The whole thing takes about an hour, plus however long Google takes to verify you.
 
 If your business doesn't have one yet, this is the single biggest free step you can take to get local calls.
+
+## Google listing, Google My Business, Google local page: same thing
+
+People call it a lot of names: a Google business listing, a Google local page, Google My Business, Google Maps listing. They all mean the same free Google Business Profile. Google renamed "Google My Business" to "Google Business Profile" a few years ago, but the setup is the same.
+
+Getting "listed on Google" can also mean showing up in the regular search results below the map. That part comes from having your own website that Google can read. The profile gets you on the map; a website gets you into the results and gives people a place to call you from.
 
 ## Before you start
 
@@ -29,30 +36,30 @@ Have these ready:
 - Your hours
 - A few real photos: your work, your shop, your truck, your team
 
-## Step 1: Create the profile
+## Create the profile
 
 Go to **business.google.com** and sign in with the Google account you want to own the listing. Use an account you'll keep, ideally one tied to your business email, not a personal account you might lose.
 
 Search for your business name. If it already exists, Google will let you claim it. If not, choose to add your business.
 
-## Step 2: Pick your category
+## Pick your category
 
 Choose the **primary category** that best matches what you do, like "Plumber" or "Bakery". You can add more categories later. This choice matters a lot for which searches you show up in, so pick the most specific one that fits.
 
-## Step 3: Address or service area
+## Address or service area
 
 - **If customers come to you** (a shop, office or restaurant), add your address.
 - **If you go to customers** (contractors, cleaners, landscapers), add a service area with the towns you cover and hide your address.
 
-## Step 4: Phone and website
+## Phone and website
 
 Add your main phone number and your website. Tip: add `?utm_source=gbp` to the end of your website link. That way, your website analytics can tell which visitors came from your Google listing.
 
-## Step 5: Verify
+## Verify that you own the business
 
 Google needs to confirm you're a real business. The options depend on your business and can include a short video of your location or work, a phone call or text, email, or a postcard. Follow the steps Google shows you. Your profile won't show publicly until this is done.
 
-## Step 6: Fill out everything
+## Fill out everything
 
 Once verified, finish the profile. Incomplete profiles tend to do worse.
 
@@ -62,13 +69,13 @@ Once verified, finish the profile. Incomplete profiles tend to do worse.
 - **Photos**: real ones, with new photos every so often
 - **Questions and answers**: add the common questions people ask you
 
-## Step 7: Get reviews the right way
+## Get reviews the right way
 
 Reviews help a lot. Ask happy customers right after the job, and send them your review link. Google lets you copy a short review link from your profile.
 
 Don't offer discounts or gifts for reviews, don't review your own business, and don't buy reviews. All of that is against Google's rules and can get your profile suspended.
 
-## Step 8: Keep your info the same everywhere
+## Keep your info the same everywhere
 
 Your business name, address and phone number should match exactly on your website, Google, Yelp, Facebook and any directories. Mismatches confuse Google and customers.
 
@@ -81,4 +88,4 @@ Your business name, address and phone number should match exactly on your websit
 
 ## Want help?
 
-I help Marlboro and Monmouth County businesses set up their Google Business Profile and connect it to a website that gets calls. Call **(732) 533-8578** or [fill out the quote form](/contact).
+I help Marlboro and Monmouth County businesses create their Google business listing and connect it to a website that gets calls. Call **(732) 533-8578** or [fill out the quote form](/contact).

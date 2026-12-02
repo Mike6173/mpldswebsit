@@ -7,7 +7,9 @@ import { TOWNS, COUNTIES, getTown, getCounty, countyOf, townsIn, townDetails } f
 import { SERVICES } from "@/lib/services";
 import { INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
-import { SITE_URL, BRAND, PHONE, STATE, ALL_PROJECTS } from "@/lib/site";
+import { SITE_URL, BRAND, PHONE, STATE, ALL_PROJECTS, PRICING, priceLabel } from "@/lib/site";
+
+const price = (slug: string) => priceLabel(PRICING.find((p) => p.slug === slug)!);
 
 export const dynamicParams = false;
 
@@ -51,6 +53,7 @@ export default async function LocationPage({ params }: { params: Promise<{ town:
   const faqs = [
     faq,
     { question: `Can we meet in person in ${t.name}?`, answer: `Yes. I'm based in Marlboro, so ${t.name} is a drive away. We can also do everything by phone and email.` },
+    { question: `How much does a website cost in ${t.name}?`, answer: `The same as anywhere else I work: a starter website is ${price("starter-website")}, a business website is ${price("business-website")}, an online store is ${price("online-store")} and a redesign is ${price("website-redesign")}. Every price is on the pricing page, and all plans are up for negotiation.` },
     { question: `How do I get a quote for a website in ${t.name}?`, answer: `Call ${PHONE} or fill out the quote form with what you need. I'll get back to you with a straight price, usually within a day.` },
   ];
 

@@ -5,7 +5,13 @@
   "scripts": {
     "dev": "node node_modules/next/dist/bin/next dev",
     "build": "node node_modules/next/dist/bin/next build",
-    "start": "node node_modules/next/dist/bin/next start"
+    "start": "node node_modules/next/dist/bin/next start",
+    "lint": "eslint app/login app/portal app/admin app/auth app/actions components/app lib/app proxy.ts tests scripts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:seed-sql": "tsx scripts/write-seed-sql.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "db:demo-users": "tsx --env-file=.env.local scripts/create-demo-users.mts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -20,29 +26,39 @@
     "@react-three/fiber": "^9.6.0",
     "@splinetool/react-spline": "^4.1.0",
     "@splinetool/runtime": "^1.12.88",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
     "framer-motion": "^12.38.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.11.0",
     "marked": "^18.3.0",
     "motion": "^12.38.0",
-    "next": "^16.2.4",
+    "next": "^16.5.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.75.0",
+    "recharts": "^3.11.3",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.5.0",
     "three": "^0.184.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.184.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }

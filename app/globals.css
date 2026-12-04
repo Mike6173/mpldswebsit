@@ -14,6 +14,22 @@
   /* Logo colors */
   --color-navy: #0e3260;
   --color-brand-blue: #2d8ad6;
+  --color-brand-sky: #8cc4f5;
+
+  /* Client portal and admin only: status colors (AA on white and paper) and internal notes */
+  --color-good: #1d7a46;
+  --color-good-soft: #e6f2ea;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fbf1dc;
+  --color-bad: #b42318;
+  --color-bad-soft: #fbe9e7;
+  --color-note: #fff6cc;
+  --color-note-line: #ecd97a;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-card: 24px;
+  --radius-panel: 16px;
+  --shadow-pop: 0 24px 60px -20px rgba(15, 17, 21, 0.3);
+  --shadow-hairline: 0 1px 0 rgba(15, 17, 21, 0.08);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
@@ -72,3 +88,8 @@ h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.02; font-weight: 600; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Admin console "work mode": tighter rhythm and tabular numbers */
+.work-mode { font-size: 14px; line-height: 1.45; }
+.work-mode h1, .work-mode h2, .work-mode h3 { letter-spacing: -0.02em; line-height: 1.15; }
+.tnum { font-variant-numeric: tabular-nums; }

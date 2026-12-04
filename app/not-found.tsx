@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { PageHead, Buttons } from "@/components/blocks";
+import { SiteChrome } from "@/components/site-chrome";
 
 export default function NotFound() {
+  // Unknown URLs render here, outside app/(site), so add the site header and footer
   return (
+    <SiteChrome>
     <div className="pb-24">
       <PageHead
         title={<>This page doesn&apos;t <span className="serif">exist.</span></>}
@@ -11,5 +14,6 @@ export default function NotFound() {
         <Buttons center />
       </PageHead>
     </div>
+    </SiteChrome>
   );
 }

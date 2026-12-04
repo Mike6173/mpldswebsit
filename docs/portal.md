@@ -1,0 +1,78 @@
+# Client portal and admin console
+
+This repo is both the public website and the private MPLDS SEO app.
+
+| URL | What | Who |
+|---|---|---|
+| everything in `app/(site)` | the marketing site | public |
+| `/dashboard` | old visitor and call-click dashboard (Neon) | HTTP Basic Auth, `DASHBOARD_PASSWORD` |
+| `/login` | sign-in | public, not indexed |
+| `/portal/*` | client portal: Overview, Leads, Reviews, Work, Requests | role `client` |
+| `/admin/*` | admin console (Cmd/Ctrl+K, `g` then a letter) | role `admin` + authenticator code |
+
+## Two databases
+
+- **Neon** (`DATABASE_URL`, `POSTGRES_*`): the website's visitor tracking, used by `/dashboard` and `/api/track`.
+- **Supabase** (`mplds-portal-db`, free plan): the portal and admin. It is connected in Vercel with the prefix `SB`, so its variables are `NEXT_PUBLIC_SB_SUPABASE_URL`, `NEXT_PUBLIC_SB_SUPABASE_ANON_KEY`, `SB_SUPABASE_SERVICE_ROLE_KEY`, `SB_POSTGRES_URL_NON_POOLING` and so on. The prefix keeps them from overwriting Neon's `POSTGRES_*` names.
+
+Free Supabase projects pause after a week without use. Opening the portal counts as use; once real clients log in it stays awake.
+
+## Local setup
+
+```bash
+npm install
+vercel env pull .env.vercel.local   # then copy the SB_ and NEXT_PUBLIC_SB_ lines into .env.local
+npm run dev
+```
+
+Do not let `vercel env pull` overwrite `.env.local` if it holds values that only live on this machine.
+
+Without the `NEXT_PUBLIC_SB_*` values the portal runs in **demo mode**: fake seed data in memory and a "Demo accounts" list on `/login`. Demo mode is never on in production unless `DEMO_MODE=1` is set.
+
+## Database changes
+
+Migrations live in `supabase/migrations`, applied in filename order. They are already applied to `mplds-portal-db`, with the sample data. To apply a new one:
+
+```bash
+psql "$SB_POSTGRES_URL_NON_POOLING" -v ON_ERROR_STOP=1 -1 -f supabase/migrations/<new file>.sql
+```
+
+and add its version to `supabase_migrations.schema_migrations`.
+
+- `npm run db:seed-sql` rebuilds `supabase/seed.sql` (fake data, 555 numbers, example.com).
+- `npm run db:demo-users` creates sign-ins for the 3 fake clients (password saved as `DEMO_USER_PASSWORD` in `.env.local`).
+
+Make Mike an admin: create the user in Supabase Auth, then `update profiles set role = 'admin' where email = '...';`. The first admin sign-in asks him to scan a QR code into an authenticator app.
+
+Supabase Auth settings to set before clients sign in: Site URL `https://mpldigitalservices.com`, redirect URL `https://mpldigitalservices.com/auth/callback` (plus `http://localhost:3000/auth/callback` for local), TOTP MFA on.
+
+## Checks
+
+```bash
+npm run check   # typecheck, lint (portal/admin code only), RLS + seed tests, build
+```
+
+`npm test` runs the real migrations in PGlite (Postgres in WebAssembly), so it needs no Docker and no network. It proves a client can't read another client's rows, internal notes, revenue, billing or stored secrets.
+
+## What's live vs mocked
+
+| Area | Status |
+|---|---|
+| Design tokens | Shared with the site (`app/globals.css`), see `design/tokens.md` |
+| Auth, roles, MFA | Live on Supabase |
+| Schema, RLS, sample data | Live on `mplds-portal-db`, tested locally and against the live API |
+| Portal tabs, admin sections | Shells (Phase 1). Filled in Phases 2 to 9 |
+| Integrations (GSC, CallRail, ...) | Not started (Phase 5+). Each gets a mock first |
+
+## Code layout
+
+```
+app/(site)/            marketing pages, layout = components/site-chrome.tsx
+app/login, portal, admin, auth, actions
+components/app/        portal and admin components (ui, portal, admin, auth)
+lib/app/               env, auth, data access, seed generator, Supabase clients
+supabase/migrations/   schema, RLS, hardening
+tests/                 RLS and seed tests (PGlite)
+scripts/               seed SQL writer, fake client logins
+proxy.ts               /dashboard password + portal/admin role checks
+```

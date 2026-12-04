@@ -1,9 +1,10 @@
 ---
-title: "How to Choose a Web Designer for Your Small Business"
-excerpt: "What to look for and what to ask before you hire a web designer: real work you can click, who owns the site, how you get calls, and what happens after launch."
+title: "How to Choose a Website Designer for Your Small Business"
+excerpt: "How to choose a website designer: check real sites they built, who owns your site, how it gets you calls, the price in writing and what happens after launch."
 category: Websites
 date: 2026-11-28
-keyword: how to choose a web designer
+updated: 2026-12-04
+keyword: how to choose a website designer
 service: /services/web-design
 faq:
   - q: "Should I hire a local web designer or someone online?"
@@ -14,9 +15,9 @@ faq:
     a: "It depends on how many pages you need and how fast you can send photos and details. Ask the designer for a rough timeline up front and what they need from you to keep it on track."
 ---
 
-**To choose a web designer, look at real sites they have built, make sure you will own your domain and website, ask how the site will get you calls, and find out what happens after launch.** A good designer answers those questions in plain English without pushing you toward things you don't need.
+**To choose a website designer, look at real sites they have built, make sure you will own your domain and website, ask how the site will get you calls, and find out what happens after launch.** A good designer answers those questions in plain English without pushing you toward things you don't need.
 
-A website is a big decision for a small business. Here is what to check before you hire anyone.
+A website is a big decision for a small business. "Web designer" and "website designer" mean the same job: the person who plans, builds and sets up your site. Here is what to check before you hire anyone.
 
 ## Look at real sites they built
 
@@ -89,6 +90,16 @@ Websites need small updates over time: new photos, a new service, changed hours,
 - If I need help later, how do I reach you and how is it billed?
 
 A designer who walks you through your own site and stays reachable is worth a lot.
+
+## Questions to ask before you choose
+
+Bring these to your first call with any website designer:
+
+- Can I see three live sites you built, and can I call one of those owners?
+- Will the domain, hosting and site login be in my name?
+- What is the total price, and what monthly costs come after launch?
+- How long will it take, and what do you need from me?
+- Who do I call when something breaks, and how fast do you answer?
 
 ## Red flags to watch for
 

@@ -13,10 +13,13 @@ export interface Email {
 const FROM = "MPL Digital Services <portal@mpldigitalservices.com>";
 /** Replies from clients land in Mike's Gmail; the domain has no inbox. */
 export const REPLY_TO = "mpldigitalservices@gmail.com";
+/** Where Mike's own alerts (new requests, client replies) go */
+export const MIKE_EMAIL = process.env.ADMIN_NOTIFY_EMAIL || REPLY_TO;
 
 export async function sendEmail(email: Email): Promise<{ ok: boolean; id?: string }> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) {
+  // Sample accounts use example.com addresses. Never send real mail to those.
+  if (!key || /[@.]example\.(com|org|net)$|\.test$/i.test(email.to)) {
     console.info(`[email:mock] to=${email.to} subject="${email.subject}"\n${email.text}`);
     return { ok: true, id: "mock" };
   }

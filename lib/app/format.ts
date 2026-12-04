@@ -6,3 +6,8 @@ export function pctChange(current: number, previous: number): number | null {
 export const fmtInt = (n: number) => new Intl.NumberFormat("en-US").format(Math.round(n));
 export const fmtMoney = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+
+/** "Dec 4, 2:15 PM" in Mike's time zone */
+export const fmtWhen = (iso: string) =>
+  new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+export const fmtDay = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });

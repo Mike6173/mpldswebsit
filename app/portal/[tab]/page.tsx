@@ -7,7 +7,6 @@ const COPY: Record<string, string> = {
   leads: "Every call and form from your website and Google listing, and where each one came from.",
   reviews: "Your Google rating, new reviews and my replies.",
   work: "Everything I've done for you, month by month, plus your monthly reports.",
-  requests: "Send me anything you need changed or added, and follow along until it's done.",
 };
 
 export default async function PortalTab({ params }: { params: Promise<{ tab: string }> }) {

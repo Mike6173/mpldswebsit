@@ -62,7 +62,8 @@ npm run check   # typecheck, lint (portal/admin code only), RLS + seed tests, bu
 | Auth, roles, MFA | Live on Supabase |
 | Email | Live on Resend (free plan, Vercel Marketplace resource `mplds-email`). Sends as portal@mpldigitalservices.com, replies go to Mike's Gmail. Sign-in links are made with `generateLink` and sent by `lib/app/email`, not Supabase's mailer. Without `RESEND_API_KEY` emails print to the server log. Logo image: `public/email/logo.png` (rebuild with `scripts/make-email-logo.mts`) |
 | Schema, RLS, sample data | Live on `mplds-portal-db`, tested locally and against the live API |
-| Portal tabs, admin sections | Shells (Phase 1). Filled in Phases 2 to 9 |
+| Requests / Tickets (Phase 3) | Live. Portal `/portal/requests`, admin `/admin/tickets`. Data in `lib/app/data/tickets.ts`, actions in `app/actions/tickets.ts`. Emails: client confirmation, Mike alert on new request and client reply, client email on Mike's reply and on done. Internal notes never email. Sample `example.com` addresses never get real mail |
+| Other portal tabs, admin sections | Shells. Filled in Phases 2 to 9 |
 | Integrations (GSC, CallRail, ...) | Not started (Phase 5+). Each gets a mock first |
 
 ## Code layout

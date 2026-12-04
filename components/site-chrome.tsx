@@ -6,7 +6,7 @@ import { Tracker } from "@/components/tracker";
 import { JsonLd } from "@/components/blocks";
 import { MotionRoot } from "@/components/motion";
 import { ALL_SERVICE_PAGES } from "@/lib/services";
-import { TOWNS, COUNTIES, townsIn } from "@/lib/town-data";
+import { TOWNS, COUNTIES } from "@/lib/town-data";
 import { BRAND, SHORT, SITE_URL, OWNER, EMAIL, TOWN, STATE, ZIP, COUNTY } from "@/lib/site";
 
 // Service-area business run from Mike's home: town and ZIP only, no street address.
@@ -44,9 +44,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <>
       <JsonLd data={business} />
       <MotionRoot>
-        <Header
-          areas={COUNTIES.map((c) => ({ name: c.name, slug: c.slug, towns: townsIn(c.name).map((t) => ({ name: t.name, slug: t.slug })) }))}
-        />
+        <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
       </MotionRoot>

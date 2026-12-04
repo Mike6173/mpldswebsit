@@ -9,9 +9,8 @@ import { PhoneIcon } from "@/components/blocks";
 import { BRAND, PHONE, PHONE_HREF } from "@/lib/site";
 
 type NavLink = { label: string; href: string; note?: string };
-type MenuId = "services" | "work" | "locations" | "about";
+type MenuId = "services" | "work" | "about";
 type NavItem = NavLink & { id?: MenuId; children?: NavLink[] };
-export type NavArea = { name: string; slug: string; towns: { name: string; slug: string }[] };
 
 function buildNav(): NavItem[] {
   return [
@@ -40,15 +39,15 @@ function buildNav(): NavItem[] {
         { label: "Work by industry", href: "/industries", note: "Restoration, cleaning, painting and more" },
       ],
     },
-    { id: "locations", label: "Locations", href: "/locations" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "Guides", href: "/blog" },
     {
       id: "about",
       label: "About",
       href: "/about",
       children: [
         { label: "About Mike", href: "/about" },
+        { label: "Pricing", href: "/pricing", note: "What a website costs" },
+        { label: "Guides", href: "/blog", note: "Plain-English guides for business owners" },
+        { label: "Locations", href: "/locations", note: "Towns I serve in New Jersey" },
         { label: "Newsletter", href: "/newsletter" },
         { label: "Contact", href: "/contact" },
       ],
@@ -93,7 +92,7 @@ function useMenus(pathname: string | null) {
   };
 }
 
-export function Header({ areas }: { areas: NavArea[] }) {
+export function Header() {
   const NAV = buildNav();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -124,47 +123,7 @@ export function Header({ areas }: { areas: NavArea[] }) {
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {NAV.map((item) =>
-            item.id === "locations" ? (
-              <div key={item.label} onMouseEnter={() => menus.show("locations")} onMouseLeave={menus.hide}>
-                <button
-                  type="button"
-                  onClick={() => menus.toggle("locations")}
-                  aria-expanded={menus.open === "locations"}
-                  aria-controls="menu-locations"
-                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] transition-colors hover:bg-black/5 ${menus.open === "locations" || pathname?.startsWith("/locations") ? "text-ink" : "text-ink-2"}`}
-                >
-                  Locations <Chevron open={menus.open === "locations"} />
-                </button>
-                <AnimatePresence>
-                  {menus.open === "locations" && (
-                    <motion.div
-                      id="menu-locations"
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute inset-x-0 top-full z-50 px-5 pt-2 md:px-8"
-                    >
-                      <div className="mx-auto grid max-h-[calc(100vh-110px)] max-w-6xl grid-cols-[1.6fr_1fr_0.8fr] gap-10 overflow-y-auto rounded-3xl border border-black/5 bg-white p-8 shadow-[0_24px_60px_-20px_rgba(15,17,21,0.3)]">
-                        {areas.map((a) => (
-                          <div key={a.slug}>
-                            <Link href={`/locations/${a.slug}`} className="block border-b border-ink/15 pb-2 text-[15px] font-semibold text-ink hover:text-accent">{a.name}</Link>
-                            <ul className={`mt-3 gap-x-6 text-[14px] leading-7 ${a.towns.length > 12 ? "columns-3" : a.towns.length > 6 ? "columns-2" : ""}`}>
-                              {a.towns.map((t) => (
-                                <li key={t.slug}><Link href={`/locations/${t.slug}`} className="text-ink-2 hover:text-ink">{t.name}</Link></li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                        <p className="col-span-3 border-t border-ink/10 pt-4 text-[14px]">
-                          <Link href="/locations" className="font-medium text-ink hover:text-accent">See every area I serve</Link>
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ) : item.children && item.id ? (
+            item.children && item.id ? (
               <div key={item.label} className="relative" onMouseEnter={() => menus.show(item.id!)} onMouseLeave={menus.hide}>
                 <button
                   type="button"
@@ -212,6 +171,9 @@ export function Header({ areas }: { areas: NavArea[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link href="/login" className="hidden whitespace-nowrap rounded-full border border-ink/15 px-4 py-2 text-[15px] text-ink-2 transition-colors hover:border-ink hover:text-ink lg:inline-flex">
+            Client login
+          </Link>
           <a href={PHONE_HREF} className="hidden items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[15px] text-ink-2 transition-colors hover:text-ink xl:flex">
             <PhoneIcon /> {PHONE}
           </a>
@@ -250,13 +212,6 @@ export function Header({ areas }: { areas: NavArea[] }) {
                 {[{ label: "Home", href: "/" } as NavItem, ...NAV].map((item, i) => (
                   <motion.li key={item.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i }} className="border-b border-ink/10 py-4">
                     <Link href={item.href} className="text-3xl font-semibold tracking-tight">{item.label}</Link>
-                    {item.id === "locations" && (
-                      <ul className="mt-2 grid gap-1">
-                        {areas.map((a) => (
-                          <li key={a.slug}><Link href={`/locations/${a.slug}`} className="block py-1 text-[17px] text-ink-2">{a.name}</Link></li>
-                        ))}
-                      </ul>
-                    )}
                     {item.children && (
                       <ul className="mt-2 grid gap-1">
                         {item.children.map((c) => (
@@ -270,6 +225,7 @@ export function Header({ areas }: { areas: NavArea[] }) {
               <div className="mt-8 grid gap-3">
                 <Link href="/contact" className="rounded-full bg-ink py-4 text-center text-[17px] font-medium text-white">Get a free quote</Link>
                 <a href={PHONE_HREF} className="flex items-center justify-center gap-2 rounded-full border border-ink/20 py-4 text-[17px] font-medium"><PhoneIcon /> Call {PHONE}</a>
+                <Link href="/login" className="py-3 text-center text-[17px] text-ink-2 underline underline-offset-4">Client login</Link>
               </div>
             </nav>
           </motion.div>

@@ -18,7 +18,7 @@ export function isDemoMode(): boolean {
   return process.env.NODE_ENV !== "production" || process.env.DEMO_MODE === "1";
 }
 
-/** Admins must use an authenticator app (Supabase MFA, aal2). Set REQUIRE_ADMIN_MFA=0 only for local testing. */
+/** Admins must enter a 6-digit code emailed to them after their password. Set REQUIRE_ADMIN_MFA=0 only for local testing. */
 export const REQUIRE_ADMIN_MFA = process.env.REQUIRE_ADMIN_MFA !== "0";
 
 export const DEMO_COOKIE = "mplds_demo";

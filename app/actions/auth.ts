@@ -1,83 +1,116 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { DEMO_COOKIE, isDemoMode } from "@/lib/app/env";
+import { DEMO_COOKIE, REQUIRE_ADMIN_MFA, isDemoMode } from "@/lib/app/env";
+import { getViewer } from "@/lib/app/auth";
+import { sendAdminCode, verifyAdminCode } from "@/lib/app/admin-code";
 import { demoViewer } from "@/lib/app/demo";
+import { PORTAL_CLIENT_COOKIE } from "@/lib/app/data";
+import { makePasswordLink } from "@/lib/app/password-link";
 import { supabaseServer } from "@/lib/app/supabase/server";
 import { supabaseAdmin } from "@/lib/app/supabase/admin";
 import { sendEmail } from "@/lib/app/email/send";
-import { signInEmail } from "@/lib/app/email/templates";
+import { resetPasswordEmail } from "@/lib/app/email/templates";
 
 export type FormState = { ok?: boolean; error?: string; message?: string };
 
-const emailSchema = z.object({ email: z.email("Enter a valid email address.") });
-const adminSchema = z.object({ email: z.email("Enter a valid email address."), password: z.string().min(8, "Password is too short.") });
+const emailSchema = z.email("Enter a valid email address.");
+const signInSchema = z.object({ email: emailSchema, password: z.string().min(1, "Enter your password.") });
+const passwordSchema = z
+  .object({
+    password: z.string().min(10, "Use at least 10 characters."),
+    confirm: z.string(),
+  })
+  .refine((v) => v.password === v.confirm, { message: "The two passwords don't match.", path: ["confirm"] });
 
-async function origin() {
-  const h = await headers();
-  return h.get("origin") ?? `https://${h.get("host")}`;
-}
-
-/** Clients sign in with a one-time link sent to their email. */
-export async function sendMagicLink(_: FormState, form: FormData): Promise<FormState> {
-  const parsed = emailSchema.safeParse({ email: form.get("email") });
-  if (!parsed.success) return { error: parsed.error.issues[0].message };
-  if (isDemoMode()) return { error: "Email sign-in needs Supabase. Use a demo account below." };
-
-  const email = parsed.data.email.toLowerCase();
-  const sent = "Check your email. If you have an account, a sign-in link is on its way.";
-
-  // Preferred path: make the link ourselves and send it through Resend with Mike's branding.
-  if (process.env.SB_SUPABASE_SERVICE_ROLE_KEY) {
-    const admin = supabaseAdmin();
-    // Only people Mike already added can sign in. Same reply either way so the form
-    // does not reveal who is a client.
-    const { data: profile } = await admin.from("profiles").select("user_id").ilike("email", email).maybeSingle();
-    if (!profile) return { ok: true, message: sent };
-    const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email });
-    if (error || !data.properties?.hashed_token) return { error: "Something went wrong. Try again in a minute." };
-    const link = `${await origin()}/auth/confirm?token_hash=${encodeURIComponent(data.properties.hashed_token)}`;
-    const res = await sendEmail({ to: email, ...signInEmail(link) });
-    if (!res.ok) return { error: "Something went wrong. Try again in a minute." };
-    return { ok: true, message: sent };
-  }
-
-  // Fallback: Supabase's own mailer (rate limited, team addresses only).
+async function homeFor(userId: string) {
   const sb = await supabaseServer();
-  const { error } = await sb.auth.signInWithOtp({
-    email,
-    options: { shouldCreateUser: false, emailRedirectTo: `${await origin()}/auth/callback` },
-  });
-  if (error && error.status !== 400 && error.status !== 422) return { error: "Something went wrong. Try again in a minute." };
-  return { ok: true, message: sent };
+  const { data: profile } = await sb.from("profiles").select("role").eq("user_id", userId).single();
+  if (profile?.role !== "admin") return "/portal";
+  if (!REQUIRE_ADMIN_MFA) return "/admin";
+  // Admins then enter the 6-digit code we email them
+  await sendAdminCode();
+  return "/admin/verify";
 }
 
-/**
- * Second half of the emailed link. The link opens a page with a button, and only the
- * button press uses up the token, so email scanners that preview links can't burn it.
- */
-export async function confirmSignIn(form: FormData) {
-  const tokenHash = String(form.get("token_hash") ?? "");
-  if (!tokenHash) redirect("/login?error=link");
-  const sb = await supabaseServer();
-  const { data, error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
-  if (error || !data.user) redirect("/login?error=link");
-  const { data: profile } = await sb.from("profiles").select("role").eq("user_id", data.user.id).single();
-  redirect(profile?.role === "admin" ? "/admin" : "/portal");
+/** Admin second step: check the emailed code */
+export async function submitAdminCode(_: FormState, form: FormData): Promise<FormState> {
+  const viewer = await getViewer();
+  if (!viewer || viewer.role !== "admin") redirect("/login");
+  const code = String(form.get("code") ?? "").replace(/\D/g, "");
+  if (code.length !== 6) return { error: "Enter the 6 digits from the email." };
+  const res = await verifyAdminCode(code);
+  if (!res.ok) return { error: res.error };
+  redirect("/admin");
 }
 
-/** Mike signs in with email and password, then the authenticator app (see /admin/mfa). */
-export async function signInAdmin(_: FormState, form: FormData): Promise<FormState> {
-  const parsed = adminSchema.safeParse({ email: form.get("email"), password: form.get("password") });
+/** Admin second step: email a new code */
+export async function resendAdminCode(): Promise<FormState> {
+  const viewer = await getViewer();
+  if (!viewer || viewer.role !== "admin") redirect("/login");
+  const r = await sendAdminCode();
+  if (r === "wait") return { error: "Give it 30 seconds before asking for another code." };
+  if (r === "error") return { error: "Couldn't send a code. Sign in again." };
+  return { message: "New code sent. Check your email." };
+}
+
+/** Everyone signs in with email and password. Mike creates client logins in the admin. */
+export async function signIn(_: FormState, form: FormData): Promise<FormState> {
+  const parsed = signInSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   if (isDemoMode()) return { error: "Password sign-in needs Supabase. Use a demo account below." };
 
   const sb = await supabaseServer();
-  const { error } = await sb.auth.signInWithPassword(parsed.data);
-  if (error) return { error: "That email and password don't match." };
-  redirect("/admin");
+  const { data, error } = await sb.auth.signInWithPassword({ email: parsed.data.email.toLowerCase(), password: parsed.data.password });
+  if (error || !data.user) return { error: "That email and password don't match." };
+  redirect(await homeFor(data.user.id));
+}
+
+/** "Forgot your password?" Same reply whether or not the email has a login. */
+export async function requestPasswordReset(_: FormState, form: FormData): Promise<FormState> {
+  const parsed = emailSchema.safeParse(form.get("email"));
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const email = parsed.data.toLowerCase();
+  const sent = "If that email has a login, a reset link is on its way. Check your inbox.";
+  if (isDemoMode()) return { ok: true, message: sent };
+
+  const { data: profile } = await supabaseAdmin().from("profiles").select("user_id").ilike("email", email).maybeSingle();
+  if (!profile) return { ok: true, message: sent };
+  const link = await makePasswordLink(email, "reset");
+  if (!link) return { error: "Something went wrong. Try again in a minute." };
+  const res = await sendEmail({ to: email, ...resetPasswordEmail({ link }) });
+  if (!res.ok) return { error: "Something went wrong. Try again in a minute." };
+  return { ok: true, message: sent };
+}
+
+/**
+ * Second half of a welcome or reset email. The emailed link only opens the form;
+ * the token is used when they submit it, so email scanners that preview links can't burn it.
+ */
+export async function setPassword(_: FormState, form: FormData): Promise<FormState> {
+  const tokenHash = String(form.get("token_hash") ?? "");
+  const parsed = passwordSchema.safeParse({ password: form.get("password"), confirm: form.get("confirm") });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  if (isDemoMode()) return { error: "Setting a password needs Supabase." };
+
+  const sb = await supabaseServer();
+  const { data, error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+  if (error || !data.user) {
+    return { error: 'This link expired or was already used. Use "Forgot your password?" on the sign-in page to get a new one.' };
+  }
+  const { error: upd } = await sb.auth.updateUser({ password: parsed.data.password });
+  if (upd) return { error: "Couldn't save that password. Try a longer one." };
+  redirect(await homeFor(data.user.id));
+}
+
+/** Portal: switch which of their client profiles a client is looking at */
+export async function choosePortalClient(form: FormData) {
+  const id = String(form.get("client_id") ?? "");
+  (await cookies()).set(PORTAL_CLIENT_COOKIE, id, { httpOnly: true, sameSite: "lax", path: "/", secure: process.env.NODE_ENV === "production" });
+  // getPortalClient ignores ids the viewer can't access, so no check needed here
+  redirect("/portal");
 }
 
 export async function demoSignIn(form: FormData) {
@@ -90,8 +123,10 @@ export async function demoSignIn(form: FormData) {
 }
 
 export async function signOut() {
+  const jar = await cookies();
+  jar.delete(PORTAL_CLIENT_COOKIE);
   if (isDemoMode()) {
-    (await cookies()).delete(DEMO_COOKIE);
+    jar.delete(DEMO_COOKIE);
   } else {
     await (await supabaseServer()).auth.signOut();
   }

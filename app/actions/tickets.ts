@@ -42,7 +42,7 @@ export async function createRequest(_: TicketFormState, form: FormData): Promise
 
   let id: string;
   try {
-    const t = await createTicket(viewer, { title: parsed.data.title, body: parsed.data.body, priority: parsed.data.urgent ? "urgent" : "normal" });
+    const t = await createTicket(viewer, client.id, { title: parsed.data.title, body: parsed.data.body, priority: parsed.data.urgent ? "urgent" : "normal" });
     id = t.id;
     const base = await origin();
     await sendAll([

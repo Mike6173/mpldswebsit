@@ -8,7 +8,7 @@ This repo is both the public website and the private MPLDS SEO app.
 | `/dashboard` | old visitor and call-click dashboard (Neon) | HTTP Basic Auth, `DASHBOARD_PASSWORD` |
 | `/login` | sign-in | public, not indexed |
 | `/portal/*` | client portal: Overview, Leads, Reviews, Work, Requests | role `client` |
-| `/admin/*` | admin console (Cmd/Ctrl+K, `g` then a letter) | role `admin` + authenticator code |
+| `/admin/*` | admin console (Cmd/Ctrl+K, `g` then a letter) | role `admin` + 6-digit code emailed after the password (`lib/app/admin-code.ts`) |
 
 ## Two databases
 
@@ -42,7 +42,9 @@ and add its version to `supabase_migrations.schema_migrations`.
 - `npm run db:seed-sql` rebuilds `supabase/seed.sql` (fake data, 555 numbers, example.com).
 - `npm run db:demo-users` creates sign-ins for the 3 fake clients (password saved as `DEMO_USER_PASSWORD` in `.env.local`).
 
-Make Mike an admin: create the user in Supabase Auth, then `update profiles set role = 'admin' where email = '...';`. The first admin sign-in asks him to scan a QR code into an authenticator app.
+Make Mike an admin: create the user in Supabase Auth, then `update profiles set role = 'admin' where email = '...';`. After his password, every admin sign-in emails him a 6-digit code (10 minutes, 5 tries, one per login session).
+
+Clients: Mike creates a profile per website in Admin, Clients, New client profile, then adds client emails under Client logins. New emails get a welcome email to set a password. One email can be on several profiles and the portal shows a switcher.
 
 Supabase Auth settings to set before clients sign in: Site URL `https://mpldigitalservices.com`, redirect URL `https://mpldigitalservices.com/auth/callback` (plus `http://localhost:3000/auth/callback` for local), TOTP MFA on.
 

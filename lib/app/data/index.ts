@@ -1,4 +1,5 @@
 import "server-only";
+import { cookies } from "next/headers";
 import { isDemoMode } from "@/lib/app/env";
 import { demoData } from "@/lib/app/demo";
 import { supabaseServer } from "@/lib/app/supabase/server";
@@ -25,7 +26,12 @@ export async function getClientBySlug(viewer: Viewer, slug: string): Promise<Cli
   return (await listClients(viewer)).find((c) => c.slug === slug) ?? null;
 }
 
-/** The client a portal user is looking at (first linked client for now). */
+/** Cookie remembering which of their profiles a client is looking at */
+export const PORTAL_CLIENT_COOKIE = "mplds_client";
+
+/** The profile a portal user is looking at: the one they picked, else their first. */
 export async function getPortalClient(viewer: Viewer): Promise<Client | null> {
-  return (await listClients(viewer))[0] ?? null;
+  const mine = await listClients(viewer);
+  const picked = (await cookies()).get(PORTAL_CLIENT_COOKIE)?.value;
+  return mine.find((c) => c.id === picked) ?? mine[0] ?? null;
 }

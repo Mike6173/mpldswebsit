@@ -152,6 +152,28 @@ describe("admin", () => {
     });
   });
 
+  it("admin email codes are never readable, and the check only passes for a verified session", async () => {
+    const S1 = "40000000-0000-4000-8000-000000000001";
+    const S2 = "40000000-0000-4000-8000-000000000002";
+    await db.exec(`insert into public.admin_login_codes (session_id, user_id, code_hash, expires_at, verified_at)
+      values ('${S1}', '${ADMIN}', 'x', now() + interval '10 minutes', now()),
+             ('${S2}', '${ADMIN}', 'y', now() + interval '10 minutes', null)`);
+    await asUser(db, ADMIN, async () => {
+      await expect(db.query("select * from public.admin_login_codes")).rejects.toThrow();
+      const ok = await db.query<{ ok: boolean }>("select public.admin_code_ok() as ok");
+      expect(ok.rows[0].ok).toBe(true);
+    }, S1);
+    await asUser(db, ADMIN, async () => {
+      const ok = await db.query<{ ok: boolean }>("select public.admin_code_ok() as ok");
+      expect(ok.rows[0].ok).toBe(false);
+    }, S2);
+    // Someone else's session id doesn't count
+    await asUser(db, ALICE, async () => {
+      const ok = await db.query<{ ok: boolean }>("select public.admin_code_ok() as ok");
+      expect(ok.rows[0].ok).toBe(false);
+    }, S1);
+  });
+
   it("even an admin cannot read stored API secrets through the API", async () => {
     await asUser(db, ADMIN, async () => {
       await expect(db.query("select * from public.integration_secrets")).rejects.toThrow();

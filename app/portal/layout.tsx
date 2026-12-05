@@ -4,20 +4,26 @@ import { Logo } from "@/components/logo";
 import { PortalBottomBar, PortalTabs } from "@/components/app/portal/nav";
 import { signOut } from "@/app/actions/auth";
 import { requireClient } from "@/lib/app/auth";
-import { getPortalClient } from "@/lib/app/data";
+import { getPortalClient, listClients } from "@/lib/app/data";
+import { ProfileSwitcher } from "@/components/app/portal/profile-switcher";
 
 export const metadata = { title: { default: "Client portal", template: "%s | MPLDS" }, robots: { index: false, follow: false } };
 
 // Static shell, prerendered. The client name streams in. Pages call requireClient themselves.
 async function PreparedFor() {
-  const client = await getPortalClient(await requireClient());
+  const viewer = await requireClient();
+  const [client, all] = await Promise.all([getPortalClient(viewer), listClients(viewer)]);
   if (!client) return null;
   return (
     <>
-      <p className="hidden text-right text-[13px] leading-tight text-ink-3 lg:block">
-        Prepared for
-        <span className="block font-medium text-ink-2">{client.name}</span>
-      </p>
+      {all.length > 1 ? (
+        <ProfileSwitcher current={client.id} options={all.map((c) => ({ id: c.id, name: c.name }))} />
+      ) : (
+        <p className="hidden text-right text-[13px] leading-tight text-ink-3 lg:block">
+          Prepared for
+          <span className="block font-medium text-ink-2">{client.name}</span>
+        </p>
+      )}
       {client.logo_url && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={client.logo_url} alt={`${client.name} logo`} className="h-8 w-auto" />

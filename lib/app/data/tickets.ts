@@ -66,10 +66,10 @@ export async function getTicket(viewer: Viewer, id: string): Promise<{ ticket: T
 
 export async function createTicket(
   viewer: Viewer,
+  clientId: string,
   input: { title: string; body: string; priority: "normal" | "urgent" },
 ): Promise<Ticket> {
-  const clientId = viewer.clientIds[0];
-  if (!clientId) throw new Error("This account is not linked to a business");
+  if (!viewer.clientIds.includes(clientId)) throw new Error("This account can't open requests for that business");
   if (isDemoMode()) {
     const now = new Date().toISOString();
     const t: Ticket = { id: randomUUID(), client_id: clientId, created_by: viewer.userId, status: "open", category: null, created_at: now, updated_at: now, ...input };

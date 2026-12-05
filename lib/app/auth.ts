@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { DEMO_COOKIE, REQUIRE_ADMIN_MFA, isDemoMode } from "@/lib/app/env";
 import { demoViewer } from "@/lib/app/demo";
 import { supabaseServer } from "@/lib/app/supabase/server";
+import { adminCodeOk } from "@/lib/app/admin-code";
 import type { Viewer } from "@/lib/app/data/types";
 
 /** The signed-in person for this request, or null. Cached per request. */
@@ -38,10 +39,7 @@ export async function requireAdmin(): Promise<Viewer> {
   const v = await getViewer();
   if (!v) redirect("/login");
   if (v.role !== "admin") redirect("/portal");
-  if (!v.demo && REQUIRE_ADMIN_MFA) {
-    const { data } = await (await supabaseServer()).auth.mfa.getAuthenticatorAssuranceLevel();
-    if (data?.currentLevel !== "aal2") redirect("/admin/mfa");
-  }
+  if (!v.demo && REQUIRE_ADMIN_MFA && !(await adminCodeOk())) redirect("/admin/verify");
   return v;
 }
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { NewRequestForm } from "@/components/app/tickets/forms";
 import { StatusText } from "@/components/app/tickets/thread";
 import { requireClient } from "@/lib/app/auth";
+import { getPortalClient } from "@/lib/app/data";
 import { listTickets, STATUS_LABEL } from "@/lib/app/data/tickets";
 import { fmtDay } from "@/lib/app/format";
 
@@ -9,7 +10,9 @@ export const metadata = { title: "Requests" };
 
 export default async function RequestsPage() {
   const viewer = await requireClient();
-  const tickets = await listTickets(viewer);
+  const [client, all] = await Promise.all([getPortalClient(viewer), listTickets(viewer)]);
+  // Only the profile they're looking at
+  const tickets = all.filter((t) => t.client_id === client?.id);
   const open = tickets.filter((t) => t.status !== "done");
   const done = tickets.filter((t) => t.status === "done");
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AdminTopbar } from "@/components/app/admin/topbar";
 import { requireAdmin } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
+import { buttonStyles } from "@/components/app/ui/button";
 
 export const metadata = { title: "Clients" };
 
@@ -10,7 +11,11 @@ export default async function ClientsPage() {
   const clients = await listClients(viewer);
   return (
     <div>
-      <AdminTopbar title="Clients" />
+      <AdminTopbar title="Clients">
+        <Link href="/admin/clients/new" className={buttonStyles({ size: "sm" })}>
+          New client profile
+        </Link>
+      </AdminTopbar>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-[13px]">
           <thead className="text-ink-3">

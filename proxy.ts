@@ -69,9 +69,10 @@ async function appAuth(request: NextRequest) {
   if (wantsAdmin && !isAdmin) return go("/portal");
   if (!wantsAdmin && isAdmin) return go("/admin");
 
-  if (wantsAdmin && REQUIRE_ADMIN_MFA && !path.startsWith("/admin/mfa")) {
-    const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (aal?.currentLevel !== "aal2") return go("/admin/mfa");
+  // Second step: the 6-digit code emailed to Mike (lib/app/admin-code.ts)
+  if (wantsAdmin && REQUIRE_ADMIN_MFA && !path.startsWith("/admin/verify")) {
+    const { data: ok } = await sb.rpc("admin_code_ok");
+    if (ok !== true) return go("/admin/verify");
   }
 
   return response;

@@ -32,16 +32,45 @@ function button(href: string, label: string) {
 </td></tr></table>`;
 }
 
-export function signInEmail(link: string) {
-  const subject = "Your sign-in link for MPL Digital Services";
+/** To a new client login: set a password to get in */
+export function welcomeEmail(o: { firstName: string; clientName: string; link: string; loginUrl: string }) {
+  const subject = `Your ${o.clientName} client portal is ready`;
   const html = layout({
-    preview: "Tap the button to see your results. The link works once and expires in an hour.",
-    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Here's your sign-in link</p>
-<p style="margin:0;color:${C.ink2};">Tap the button to open your results page. It works once and expires in an hour.</p>
-${button(link, "Sign in")}
-<p style="margin:0;font-size:14px;color:${C.ink3};">Didn't ask for this? You can ignore it. Nobody can sign in without this email.</p>`,
+    preview: "Set your password to see your calls, reviews and what I'm working on.",
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Hi ${esc(o.firstName)}, your portal is ready</p>
+<p style="margin:0 0 12px;color:${C.ink2};">I set up a client portal for <strong style="color:${C.ink};">${esc(o.clientName)}</strong>. It's where you'll see your calls, reviews and what I've been working on, and where you can send me requests.</p>
+<p style="margin:0;color:${C.ink2};">Pick a password to get started:</p>
+${button(o.link, "Set my password")}
+<p style="margin:0;font-size:14px;color:${C.ink3};">This button works for 1 hour. After that, go to <a href="${esc(o.loginUrl)}" style="color:${C.ink3};">${esc(o.loginUrl.replace(/^https?:\/\//, ""))}</a> and use "Forgot your password?" to get a fresh one.</p>`,
   });
-  const text = `Here's your sign-in link for MPL Digital Services.\n\n${link}\n\nIt works once and expires in an hour. Didn't ask for this? You can ignore it.\n\nMike Lopez, MPL Digital Services, (732) 533-8578`;
+  const text = `Hi ${o.firstName}, I set up a client portal for ${o.clientName}.\n\nSet your password here (works for 1 hour): ${o.link}\n\nAfter that, go to ${o.loginUrl} and use "Forgot your password?".\n\nMike Lopez, MPL Digital Services, (732) 533-8578`;
+  return { subject, html, text };
+}
+
+/** To an existing login that was added to another profile */
+export function accessAddedEmail(o: { firstName: string; clientName: string; loginUrl: string }) {
+  const subject = `You can now see ${o.clientName} in your portal`;
+  const html = layout({
+    preview: `${o.clientName} was added to your client portal.`,
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Hi ${esc(o.firstName)}</p>
+<p style="margin:0;color:${C.ink2};">I added <strong style="color:${C.ink};">${esc(o.clientName)}</strong> to your client portal. Sign in with your usual email and password, then switch to it at the top of the page.</p>
+${button(o.loginUrl, "Sign in")}`,
+  });
+  const text = `Hi ${o.firstName}, I added ${o.clientName} to your client portal. Sign in with your usual email and password: ${o.loginUrl}\n\nMike`;
+  return { subject, html, text };
+}
+
+/** "Forgot your password?" */
+export function resetPasswordEmail(o: { link: string }) {
+  const subject = "Reset your MPL Digital Services password";
+  const html = layout({
+    preview: "Pick a new password. The link works for 1 hour.",
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Pick a new password</p>
+<p style="margin:0;color:${C.ink2};">Someone (hopefully you) asked to reset the password for your client portal. This button works for 1 hour.</p>
+${button(o.link, "Choose a new password")}
+<p style="margin:0;font-size:14px;color:${C.ink3};">Didn't ask for this? Ignore it and your password stays the same.</p>`,
+  });
+  const text = `Pick a new password for your MPL Digital Services client portal (works for 1 hour):\n\n${o.link}\n\nDidn't ask for this? Ignore it and your password stays the same.`;
   return { subject, html, text };
 }
 
@@ -116,5 +145,19 @@ ${quote(message)}
 ${button(o.link, "Open in admin")}`,
   });
   const text = `${subject}\nFrom ${o.who}\n\n${message}\n\n${o.link}`;
+  return { subject, html, text };
+}
+
+/** Admin sign-in code */
+export function adminCodeEmail(o: { code: string }) {
+  const subject = `${o.code} is your MPLDS admin code`;
+  const html = layout({
+    preview: "Your sign-in code. It works for 10 minutes.",
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Your sign-in code</p>
+<p style="margin:16px 0;font-size:34px;font-weight:700;letter-spacing:8px;color:${C.ink};font-family:Menlo,Consolas,monospace;">${esc(o.code)}</p>
+<p style="margin:0;color:${C.ink2};">Enter it on the admin sign-in page. It works for 10 minutes.</p>
+<p style="margin:12px 0 0;font-size:14px;color:${C.ink3};">Didn't just sign in? Someone has your password. Change it right away.</p>`,
+  });
+  const text = `Your MPLDS admin sign-in code: ${o.code}\n\nIt works for 10 minutes. Didn't just sign in? Someone has your password. Change it right away.`;
   return { subject, html, text };
 }

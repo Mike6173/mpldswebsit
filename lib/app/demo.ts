@@ -24,7 +24,8 @@ export async function demoViewer(cookie: string | undefined): Promise<Viewer | n
       demo: true,
     };
   }
-  const u = (await demoData()).clientUsers.find((x) => x.user_id === cookie);
+  const links = (await demoData()).clientUsers.filter((x) => x.user_id === cookie);
+  const u = links[0];
   if (!u) return null;
   return {
     userId: u.user_id,
@@ -32,7 +33,7 @@ export async function demoViewer(cookie: string | undefined): Promise<Viewer | n
     name: u.full_name,
     firstName: u.first_name,
     email: u.email,
-    clientIds: [u.client_id],
+    clientIds: links.map((l) => l.client_id),
     demo: true,
   };
 }

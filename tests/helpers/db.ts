@@ -13,6 +13,10 @@ create function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
 grant execute on function auth.uid() to authenticated, anon;
+create function auth.jwt() returns jsonb language sql stable as $$
+  select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb
+$$;
+grant execute on function auth.jwt() to authenticated, anon;
 `;
 
 export async function freshDb() {
@@ -28,11 +32,14 @@ export async function freshDb() {
 }
 
 /** Run queries as a logged-in Supabase user (role authenticated + JWT sub). */
-export async function asUser<T>(db: PGlite, userId: string, fn: () => Promise<T>): Promise<T> {
-  await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub', '${userId}', false);`);
+export async function asUser<T>(db: PGlite, userId: string, fn: () => Promise<T>, sessionId = ""): Promise<T> {
+  const claims = JSON.stringify({ sub: userId, session_id: sessionId });
+  await db.exec(
+    `set role authenticated; select set_config('request.jwt.claim.sub', '${userId}', false); select set_config('request.jwt.claims', '${claims}', false);`,
+  );
   try {
     return await fn();
   } finally {
-    await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false);`);
+    await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false); select set_config('request.jwt.claims', '', false);`);
   }
 }

@@ -10,17 +10,9 @@ export const PORTAL_NAV = [
 
 export type AdminSection = { slug: string; label: string; key: string };
 
-// `key` is the "g then key" shortcut
+// `key` is the "g then key" shortcut. Clients are listed under these in the sidebar.
 export const ADMIN_NAV: AdminSection[] = [
   { slug: "", label: "Home", key: "h" },
-  { slug: "clients", label: "Clients", key: "c" },
-  { slug: "tasks", label: "Tasks", key: "t" },
   { slug: "tickets", label: "Requests", key: "i" },
-  { slug: "leads", label: "Leads", key: "l" },
-  { slug: "seo", label: "SEO Tools", key: "s" },
-  { slug: "local", label: "Local", key: "o" },
-  { slug: "ai-visibility", label: "AI Visibility", key: "a" },
-  { slug: "reports", label: "Reports", key: "r" },
-  { slug: "revenue", label: "Revenue", key: "v" },
   { slug: "settings", label: "Settings", key: "," },
 ];

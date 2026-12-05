@@ -1,31 +1,16 @@
-import { AdminTopbar } from "@/components/app/admin/topbar";
-import { ClientFilter, DeleteForm, Label, NoClients, SectionTitle, SubmitButton, field, pickClient, td, th } from "@/components/app/admin/kit";
+import { DeleteForm, Label, SectionTitle, SubmitButton, field, td, th } from "@/components/app/admin/kit";
 import { addCitation, addReview, deleteCitation, deleteGbp, deleteReview, replyReview, saveGbp, toggleCitation } from "@/app/actions/admin";
-import { requireAdmin } from "@/lib/app/auth";
-import { listClients } from "@/lib/app/data";
 import { list } from "@/lib/app/data/store";
 import type { GbpMetric, Review } from "@/lib/app/data/types";
 import { fmtDay, fmtInt } from "@/lib/app/format";
-
-export const metadata = { title: "Local" };
+import { fieldFilter, type TabProps } from "./shared";
 
 type Citation = { id: string; directory: string; url: string | null; nap_match: boolean | null; issues: string | null; checked_at: string | null };
 
 const DIRECTORIES = ["Google Business Profile", "Bing Places", "Apple Business Connect", "Yelp", "Facebook", "Nextdoor", "BBB", "Angi", "HomeAdvisor", "Thumbtack", "Yellow Pages", "Manta"];
 
-export default async function LocalPage({ searchParams }: { searchParams: Promise<{ client?: string }> }) {
-  const viewer = await requireAdmin();
-  const { client: slug } = await searchParams;
-  const clients = await listClients(viewer);
-  const client = pickClient(clients, slug);
-  if (!client)
-    return (
-      <div>
-        <AdminTopbar title="Local" />
-        <NoClients />
-      </div>
-    );
-  const f = [["client_id", "eq", client.id]] as [string, "eq", string][];
+export async function LocalTab({ viewer, client }: TabProps) {
+  const f = fieldFilter(client.id);
   const [reviews, gbp, citations] = await Promise.all([
     list<Review>(viewer, "reviews", { filters: f, order: ["created_at", "desc"] }),
     list<GbpMetric>(viewer, "gbp_metrics", { filters: f, order: ["date", "desc"], limit: 60 }),
@@ -37,10 +22,6 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <AdminTopbar title="Local">
-        <ClientFilter clients={clients} current={client.slug} path="/admin/local" />
-      </AdminTopbar>
-
       <SectionTitle note={avg ? `${avg.toFixed(1)} stars from ${reviews.length} · ${unanswered} without a reply` : undefined}>Reviews</SectionTitle>
       <details className="border-b border-line py-3">
         <summary className="cursor-pointer text-[13px] font-medium">Add a review</summary>

@@ -27,8 +27,8 @@ export default async function ReportEditor({ params }: { params: Promise<{ id: s
     <div>
       <AdminTopbar title={`${client?.name ?? ""}: ${monthLabel(r.month)}`} />
       <p className="mt-3 text-[13px] text-ink-3">
-        <Link href={`/admin/reports?client=${client?.slug ?? ""}`} className="hover:text-ink">
-          All reports
+        <Link href={client ? `/admin/clients/${client.slug}?tab=reports` : "/admin"} className="hover:text-ink">
+          {client?.name ?? "Back"}, all reports
         </Link>
         {" · "}
         {r.published ? <span className="text-good">Published{r.sent_at ? `, emailed ${fmtDay(r.sent_at)}` : ""}</span> : <span className="text-warn">Draft, the client can&apos;t see it yet</span>}
@@ -61,7 +61,7 @@ export default async function ReportEditor({ params }: { params: Promise<{ id: s
             <ReportNumbers n={numbers} compact />
           </div>
           <div className="mt-8">
-            <DeleteForm action={deleteReport} fields={{ id: r.id }} what="this report" />
+            <DeleteForm action={deleteReport} fields={{ id: r.id, back: client ? `/admin/clients/${client.slug}?tab=reports` : "/admin" }} what="this report" />
           </div>
         </aside>
       </div>

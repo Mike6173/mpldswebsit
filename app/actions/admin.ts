@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
 import { insert, list, remove, update, upsert } from "@/lib/app/data/store";
@@ -306,4 +307,7 @@ export async function deleteReport(f: FormData) {
   const viewer = await requireAdmin();
   await remove(viewer, "reports", { id: req(f, "id") });
   done();
+  // The editor page is gone once the report is, so go back to the client's reports
+  const back = s(f, "back");
+  if (back?.startsWith("/admin")) redirect(back);
 }

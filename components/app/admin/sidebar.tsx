@@ -7,10 +7,16 @@ import { Logo } from "@/components/logo";
 import { ADMIN_NAV } from "@/lib/app/nav";
 import { cn } from "@/lib/utils";
 
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
+type ClientLink = { slug: string; name: string };
+
+const item = (on: boolean) =>
+  cn("flex items-center justify-between rounded-lg px-3 py-[7px] text-[14px] transition-colors", on ? "bg-ink text-white" : "text-ink-2 hover:bg-black/5 hover:text-ink");
+
+function NavList({ clients, onNavigate }: { clients: ClientLink[]; onNavigate?: () => void }) {
   const path = usePathname();
   const active = (slug: string) => (slug === "" ? path === "/admin" : path.startsWith(`/admin/${slug}`));
   return (
+    <>
     <ul className="grid gap-0.5">
       {ADMIN_NAV.map((n) => (
         <li key={n.slug}>
@@ -18,10 +24,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
             href={`/admin/${n.slug}`}
             onClick={onNavigate}
             aria-current={active(n.slug) ? "page" : undefined}
-            className={cn(
-              "flex items-center justify-between rounded-lg px-3 py-[7px] text-[14px] transition-colors",
-              active(n.slug) ? "bg-ink text-white" : "text-ink-2 hover:bg-black/5 hover:text-ink",
-            )}
+            className={item(active(n.slug))}
           >
             {n.label}
             <kbd className={cn("font-mono text-[11px]", active(n.slug) ? "text-white/60" : "text-ink-3/70")}>g {n.key}</kbd>
@@ -29,10 +32,29 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
         </li>
       ))}
     </ul>
+    <p className="mt-6 px-3 pb-1 text-[12px] text-ink-3">Clients</p>
+    <ul className="grid gap-0.5">
+      {clients.map((c) => {
+        const on = path === `/admin/clients/${c.slug}`;
+        return (
+          <li key={c.slug}>
+            <Link href={`/admin/clients/${c.slug}`} onClick={onNavigate} aria-current={on ? "page" : undefined} className={cn(item(on), "block truncate")}>
+              {c.name}
+            </Link>
+          </li>
+        );
+      })}
+      <li>
+        <Link href="/admin/clients/new" onClick={onNavigate} className={cn(item(path === "/admin/clients/new"), "text-ink-3")}>
+          Add a client
+        </Link>
+      </li>
+    </ul>
+    </>
   );
 }
 
-export function AdminSidebar({ footer }: { footer: React.ReactNode }) {
+export function AdminSidebar({ clients, footer }: { clients: ClientLink[]; footer: React.ReactNode }) {
   // The drawer remembers which page it was opened on, so it closes itself on navigation
   const path = usePathname();
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -47,7 +69,7 @@ export function AdminSidebar({ footer }: { footer: React.ReactNode }) {
           <Logo className="text-[13px]" />
         </Link>
         <nav aria-label="Admin" className="mt-8 flex-1 overflow-y-auto">
-          <NavList />
+          <NavList clients={clients} />
         </nav>
         <div className="border-t border-line px-3 pt-4">{footer}</div>
       </aside>
@@ -70,7 +92,7 @@ export function AdminSidebar({ footer }: { footer: React.ReactNode }) {
       {open && (
         <div id="admin-drawer" className="fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto bg-paper px-3 py-4 lg:hidden">
           <nav aria-label="Admin">
-            <NavList onNavigate={() => setOpen(false)} />
+            <NavList clients={clients} onNavigate={() => setOpen(false)} />
           </nav>
           <div className="mt-6 border-t border-line px-3 pt-4">{footer}</div>
         </div>

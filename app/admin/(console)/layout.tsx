@@ -25,6 +25,20 @@ async function SignedInAs() {
   );
 }
 
+async function Sidebar() {
+  const clients = await listClients(await requireAdmin());
+  return (
+    <AdminSidebar
+      clients={clients.map((c) => ({ slug: c.slug, name: c.name }))}
+      footer={
+        <Suspense fallback={<div className="h-5" />}>
+          <SignedInAs />
+        </Suspense>
+      }
+    />
+  );
+}
+
 async function Palette() {
   const clients = await listClients(await requireAdmin());
   return <CommandPalette clients={clients.map((c) => ({ slug: c.slug, name: c.name }))} />;
@@ -35,13 +49,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div className="work-mode flex min-h-dvh flex-col lg:flex-row">
       {/* usePathname needs the request URL, so the sidebar streams in too */}
       <Suspense fallback={<div className="hidden w-[232px] shrink-0 border-r border-line lg:block" />}>
-        <AdminSidebar
-          footer={
-            <Suspense fallback={<div className="h-5" />}>
-              <SignedInAs />
-            </Suspense>
-          }
-        />
+        <Sidebar />
       </Suspense>
       <main id="main" className="min-w-0 flex-1 px-4 py-5 md:px-8 md:py-6">
         {children}

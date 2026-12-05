@@ -10,8 +10,8 @@ export default async function NewClientPage() {
   return (
     <div>
       <AdminTopbar title="New client profile">
-        <Link href="/admin/clients" className="text-[13px] text-ink-3 hover:text-ink">
-          All clients
+        <Link href="/admin" className="text-[13px] text-ink-3 hover:text-ink">
+          Home
         </Link>
       </AdminTopbar>
       <p className="mt-4 max-w-xl text-ink-2">

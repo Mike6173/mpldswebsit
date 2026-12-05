@@ -1,0 +1,99 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { randomUUID } from "node:crypto";
+import { supabaseAdmin } from "@/lib/app/supabase/admin";
+import { isDemoMode } from "@/lib/app/env";
+import { demoData } from "@/lib/app/demo";
+import { MIKE_EMAIL, sendEmail } from "@/lib/app/email/send";
+import { emailLayoutText } from "@/lib/app/email/lead";
+
+// Public endpoint for client websites: their contact form posts here (HTML form or
+// fetch with JSON) and it becomes a lead. Each site has its own secret lead_key
+// (Admin, client page, Website lead form). Spam guard: a hidden "website" field
+// that people leave empty.
+
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+
+export function OPTIONS() {
+  return new Response(null, { status: 204, headers: CORS });
+}
+
+function sourceFrom(utm: string | null, referrer: string | null, gclid: string | null): string {
+  if (gclid) return "paid";
+  const s = `${utm ?? ""} ${referrer ?? ""}`.toLowerCase();
+  if (/chatgpt|openai/.test(s)) return "chatgpt";
+  if (/perplexity/.test(s)) return "perplexity";
+  if (/gemini|bard/.test(s)) return "gemini";
+  if (/gbp|google.?business|maps\.google|business\.google/.test(s)) return "gbp";
+  if (/google/.test(s)) return "google_organic";
+  if (/bing/.test(s)) return "bing";
+  if (/facebook|fb\.|instagram/.test(s)) return "facebook";
+  if (!s.trim()) return "direct";
+  return "referral";
+}
+
+const clip = (v: unknown, max = 2000) => {
+  const t = typeof v === "string" ? v.trim() : "";
+  return t ? t.slice(0, max) : null;
+};
+
+export async function POST(request: NextRequest, { params }: { params: Promise<{ key: string }> }) {
+  const { key } = await params;
+  const isJson = request.headers.get("content-type")?.includes("application/json");
+  let body: Record<string, unknown> = {};
+  try {
+    body = isJson ? await request.json() : Object.fromEntries((await request.formData()).entries());
+  } catch {
+    return NextResponse.json({ ok: false, error: "Bad request" }, { status: 400, headers: CORS });
+  }
+  const back = () =>
+    !isJson && clip(body.redirect)?.startsWith("http")
+      ? NextResponse.redirect(clip(body.redirect)!, { status: 303, headers: CORS })
+      : NextResponse.json({ ok: true }, { headers: CORS });
+
+  if (clip(body.website)) return back(); // honeypot filled: quietly drop
+
+  const demo = isDemoMode() ? await demoData() : null;
+  const db = demo ? null : supabaseAdmin();
+  const site = demo
+    ? (demo.sites.find((x) => x.lead_key === key) ?? null)
+    : (await db!.from("sites").select("client_id, domain").eq("lead_key", key).maybeSingle()).data;
+  if (!site) return NextResponse.json({ ok: false, error: "Unknown form key" }, { status: 404, headers: CORS });
+
+  const name = clip(body.name, 200);
+  const phone = clip(body.phone, 50);
+  const email = clip(body.email, 200);
+  const message = clip(body.message);
+  if (!name && !phone && !email && !message) return NextResponse.json({ ok: false, error: "Empty form" }, { status: 400, headers: CORS });
+
+  const referrer = clip(body.referrer, 500) ?? request.headers.get("referer");
+  const lead = {
+    client_id: site.client_id,
+    type: "form",
+    occurred_at: new Date().toISOString(),
+    caller_name: name,
+    caller_number: phone,
+    email,
+    message,
+    caller_city: clip(body.city, 100),
+    landing_page: clip(body.page, 500) ?? referrer,
+    utm_source: clip(body.utm_source, 200),
+    utm_medium: clip(body.utm_medium, 200),
+    utm_campaign: clip(body.utm_campaign, 200),
+    utm_term: clip(body.utm_term, 200),
+    utm_content: clip(body.utm_content, 200),
+    gclid: clip(body.gclid, 300),
+    source: sourceFrom(clip(body.utm_source), clip(body.first_referrer, 500) ?? null, clip(body.gclid)),
+    status: "new",
+  };
+  let client: { name: string } | null;
+  if (demo) {
+    demo.leads.unshift({ id: randomUUID(), ...lead } as never);
+    client = demo.clients.find((c) => c.id === site.client_id) ?? null;
+  } else {
+    const { error } = await db!.from("leads").insert(lead);
+    if (error) return NextResponse.json({ ok: false, error: "Could not save" }, { status: 500, headers: CORS });
+    client = (await db!.from("clients").select("name").eq("id", site.client_id).single()).data;
+  }
+  await sendEmail({ to: MIKE_EMAIL, ...emailLayoutText(client?.name ?? site.domain, { name, phone, email, message, source: lead.source }) }).catch(() => {});
+  return back();
+}

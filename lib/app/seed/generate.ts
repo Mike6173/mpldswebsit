@@ -458,7 +458,7 @@ export function generateSeed(anchorDate: Date = new Date()): SeedData {
       full_name: `${s.contact.first} ${s.contact.last}`,
       email: `${s.contact.first.toLowerCase()}@${s.domain}`,
     });
-    data.sites.push({ id: uid("5"), client_id: s.id, domain: s.domain, stack: "nextjs", repo_url: null, hosting: "vercel" });
+    data.sites.push({ id: uid("5"), client_id: s.id, domain: s.domain, lead_key: `demo${s.id.slice(-4)}`, stack: "nextjs", repo_url: null, hosting: "vercel" });
 
     // Search Console: one row per day per page/query, trending up with seasonality
     for (const d of days) {
@@ -631,6 +631,7 @@ export function generateSeed(anchorDate: Date = new Date()): SeedData {
       const won = data.leads.filter((l) => l.client_id === s.id && l.status === "won" && l.occurred_at.startsWith(monthKey));
       const commission = won.reduce((sum, l) => sum + (l.job_value ?? 0), 0) * s.billing.commission_rate;
       data.revenue.push({
+        id: uid("9e"),
         client_id: s.id,
         month: ymd(monthStart),
         retainer: s.billing.retainer_amount,

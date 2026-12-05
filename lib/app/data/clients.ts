@@ -62,6 +62,7 @@ export async function createClientProfile(
       created_at: new Date().toISOString(),
     };
     d.clients.push(c);
+    d.sites.push({ id: randomUUID(), client_id: c.id, domain: site.domain, stack: "other", repo_url: null, hosting: null, lead_key: randomUUID().replace(/-/g, "") });
     return c;
   }
 

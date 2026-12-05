@@ -37,6 +37,7 @@ export interface Site {
   stack: "nextjs" | "shopify" | "wordpress" | "other";
   repo_url: string | null;
   hosting: string | null;
+  lead_key?: string;
 }
 
 export interface GscDaily {
@@ -70,6 +71,8 @@ export interface Lead {
   keyword: string | null;
   status: LeadStatus;
   job_value: number | null;
+  email?: string | null;
+  message?: string | null;
 }
 
 export interface GbpMetric {
@@ -143,6 +146,7 @@ export interface Task {
 }
 
 export interface InvoiceRevenue {
+  id: string;
   client_id: string;
   month: string;
   retainer: number;

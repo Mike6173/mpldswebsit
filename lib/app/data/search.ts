@@ -139,3 +139,29 @@ function empty(): SearchSummary {
   const z = { clicks: 0, impressions: 0, ctr: 0, position: 0 };
   return { hasData: false, from: "", to: "", current: z, previous: z, daily: [], topQueries: [], topPages: [] };
 }
+
+/** Top searches or pages over the last `days` days of data, for the SEO explorer */
+export async function getSearchTop(viewer: Viewer, clientId: string, days: number, kind: "query" | "page", lim = 100): Promise<{ from: string; to: string; rows: SearchTop[] }> {
+  if (viewer.role !== "admin" && !viewer.clientIds.includes(clientId)) throw new Error("No access");
+  if (isDemoMode()) {
+    const rows = (await demoData()).gsc.filter((r) => r.client_id === clientId);
+    const to = rows.reduce((m, r) => (r.date > m ? r.date : m), "");
+    if (!to) return { from: "", to: "", rows: [] };
+    const from = shift(to, -(days - 1));
+    const cur = rows.filter((r) => r.date >= from && r.date <= to);
+    return { from, to, rows: roll(cur.map((r) => ({ ...r, key: kind === "query" ? r.query : r.page })), lim) };
+  }
+  const sb = await supabaseServer();
+  const { data: latest } = await sb.from("gsc_daily").select("date").eq("client_id", clientId).eq("page", "").eq("query", "").order("date", { ascending: false }).limit(1).maybeSingle();
+  if (!latest) return { from: "", to: "", rows: [] };
+  const to = latest.date as string;
+  const from = shift(to, -(days - 1));
+  const { data } = await sb.rpc("gsc_top", { cid: clientId, d_from: from, d_to: to, kind, lim });
+  const rows = ((data as { key: string; clicks: number; impressions: number; avg_position: number }[]) ?? []).map((r) => ({
+    key: r.key,
+    clicks: Number(r.clicks),
+    impressions: Number(r.impressions),
+    position: Number(r.avg_position ?? 0),
+  }));
+  return { from, to, rows };
+}

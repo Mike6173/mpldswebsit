@@ -6,7 +6,7 @@ import { listTickets, STATUS_LABEL_ADMIN } from "@/lib/app/data/tickets";
 import { fmtWhen } from "@/lib/app/format";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Tickets" };
+export const metadata = { title: "Requests" };
 
 const VIEWS = [
   { key: "open", label: "Open" },
@@ -26,7 +26,7 @@ export default async function TicketsPage({ searchParams }: { searchParams: Prom
 
   return (
     <div>
-      <AdminTopbar title="Tickets" />
+      <AdminTopbar title="Requests" />
       <nav aria-label="Filter" className="mt-4 flex gap-4 text-[13px]">
         {VIEWS.map((v) => (
           <Link

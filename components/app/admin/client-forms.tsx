@@ -29,15 +29,15 @@ export function NewProfileForm() {
     <form action={action} className="grid max-w-md gap-4">
       <label className="text-[13px] font-medium">
         Business name
-        <input name="name" required maxLength={120} className={input} placeholder="Bayshore Dry-Out Restoration" />
+        <input name="name" required maxLength={120} className={input} placeholder="Business name" />
       </label>
       <label className="text-[13px] font-medium">
         Website
-        <input name="website" required className={input} placeholder="bayshoredryout.com" inputMode="url" autoCapitalize="none" />
+        <input name="website" required className={input} placeholder="theirbusiness.com" inputMode="url" autoCapitalize="none" />
       </label>
       <label className="text-[13px] font-medium">
         Industry <span className="font-normal text-ink-3">(optional)</span>
-        <input name="industry" maxLength={80} className={input} placeholder="Water damage restoration" />
+        <input name="industry" maxLength={80} className={input} placeholder="Their trade" />
       </label>
       <Button type="submit" size="sm" disabled={pending} className="justify-self-start">
         {pending ? "Saving..." : "Create profile"}
@@ -61,11 +61,11 @@ export function AddLoginForm({ clientId }: { clientId: string }) {
       <div className="grid gap-3 sm:grid-cols-[160px_1fr_auto] sm:items-end">
         <label className="text-[13px] font-medium">
           First name
-          <input name="first_name" required maxLength={60} className={input} placeholder="Dana" />
+          <input name="first_name" required maxLength={60} className={input} placeholder="First name" />
         </label>
         <label className="text-[13px] font-medium">
           Email
-          <input name="email" type="email" required className={input} placeholder="dana@theirbusiness.com" autoCapitalize="none" />
+          <input name="email" type="email" required className={input} placeholder="name@theirbusiness.com" autoCapitalize="none" />
         </label>
         <Button type="submit" size="sm" disabled={pending}>
           {pending ? "Adding..." : "Add and email them"}

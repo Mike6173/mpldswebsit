@@ -61,11 +61,13 @@ npm run check   # typecheck, lint (portal/admin code only), RLS + seed tests, bu
 | Area | Status |
 |---|---|
 | Design tokens | Shared with the site (`app/globals.css`), see `design/tokens.md` |
-| Auth, roles, MFA | Live on Supabase |
+| Auth, roles | Live on Supabase. Email and password for everyone; admins also enter a 6-digit code emailed to them |
 | Email | Live on Resend (free plan, Vercel Marketplace resource `mplds-email`). Sends as portal@mpldigitalservices.com, replies go to Mike's Gmail. Sign-in links are made with `generateLink` and sent by `lib/app/email`, not Supabase's mailer. Without `RESEND_API_KEY` emails print to the server log. Logo image: `public/email/logo.png` (rebuild with `scripts/make-email-logo.mts`) |
 | Schema, RLS, sample data | Live on `mplds-portal-db`, tested locally and against the live API |
-| Requests / Tickets (Phase 3) | Live. Portal `/portal/requests`, admin `/admin/tickets`. Data in `lib/app/data/tickets.ts`, actions in `app/actions/tickets.ts`. Emails: client confirmation, Mike alert on new request and client reply, client email on Mike's reply and on done. Internal notes never email. Sample `example.com` addresses never get real mail |
-| Other portal tabs, admin sections | Shells. Filled in Phases 2 to 9 |
+| Requests | Live. Portal `/portal/requests`, admin `/admin/tickets`. Data in `lib/app/data/tickets.ts`, actions in `app/actions/tickets.ts`. Emails: client confirmation, Mike alert on new request and client reply, client email on Mike's reply and on done. Internal notes never email. Sample `example.com` addresses never get real mail |
+| Portal | Overview (last month's numbers, recent work, Google search), Leads, Reviews, Work (by month, plus published reports at `/portal/reports/[id]`), Requests |
+| Admin screens | Home (stats, needs-attention list, client health), Clients (profile, work log, lead form address, logins), Tasks, Requests, Leads (filters, edits, CSV), SEO Tools (Search Console explorer, almost-on-page-one list, tracked keywords, free page check, competitors), Local (reviews and replies, Google Business numbers by month, directory listings), AI Visibility (log assistant checks, mention rate per assistant), Reports (draft from the month's data, edit, publish emails the client), Revenue (billing settings, monthly ledger, paid, 12-month totals), Settings. Small writes go through `app/actions/admin.ts` and `lib/app/data/store.ts` |
+| Website lead forms | Live. `POST /api/leads/{lead_key}` (form post or JSON, CORS open). Each site row has its own key, shown on the client page. Honeypot field `website`; optional `redirect`. Source worked out from utm_source, gclid or first_referrer. Mike gets an email per lead |
 | Google Search Console | Built. Admin, Settings connects Mike's Google account (read-only, refresh token encrypted in integration_secrets), lists every property, imports them as client profiles or links them. `lib/app/jobs/gsc-sync.ts` runs daily at 11:00 UTC (`/api/cron/gsc`) and on Sync now. Needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET |
 | Other integrations (CallRail, GBP, ...) | Not started |
 

@@ -3,12 +3,13 @@ import { io } from "next/cache";
 import { generateSeed, DEMO_ADMIN_ID, type SeedData } from "@/lib/app/seed/generate";
 import type { Viewer } from "@/lib/app/data/types";
 
-// One in-memory copy of the seed per server process
-let cache: SeedData | null = null;
+// One in-memory copy of the seed per server process. Kept on globalThis because
+// route handlers and pages can load separate copies of this module.
+const store = globalThis as unknown as { __mpldsDemo?: SeedData };
 export async function demoData(): Promise<SeedData> {
   await io(); // reads the clock, so it must run per request
-  if (!cache || cache.anchor !== new Date().toISOString().slice(0, 10)) cache = generateSeed();
-  return cache;
+  if (!store.__mpldsDemo || store.__mpldsDemo.anchor !== new Date().toISOString().slice(0, 10)) store.__mpldsDemo = generateSeed();
+  return store.__mpldsDemo;
 }
 
 export async function demoViewer(cookie: string | undefined): Promise<Viewer | null> {

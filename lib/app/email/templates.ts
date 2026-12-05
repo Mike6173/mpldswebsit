@@ -161,3 +161,17 @@ export function adminCodeEmail(o: { code: string }) {
   const text = `Your MPLDS admin sign-in code: ${o.code}\n\nIt works for 10 minutes. Didn't just sign in? Someone has your password. Change it right away.`;
   return { subject, html, text };
 }
+
+/** To the client when Mike publishes a monthly report */
+export function reportPublishedEmail(o: { firstName: string; clientName: string; monthName: string; link: string }) {
+  const subject = `Your ${o.monthName} report for ${o.clientName}`;
+  const html = layout({
+    preview: `How ${o.clientName} did in ${o.monthName}.`,
+    body: `${heading(`Hi ${o.firstName}, your ${o.monthName} report is ready`)}
+${para(`Here's how ${esc(o.clientName)} did last month: your Google numbers, leads, reviews and what I worked on.`)}
+${button(o.link, "Read the report")}
+${para("Questions about anything in it? Just reply to this email.", C.ink3)}`,
+  });
+  const text = `Hi ${o.firstName}, your ${o.monthName} report for ${o.clientName} is ready: ${o.link}\n\nQuestions? Just reply.\n\nMike`;
+  return { subject, html, text };
+}

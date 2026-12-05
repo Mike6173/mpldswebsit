@@ -3,28 +3,11 @@ import { AdminTopbar } from "@/components/app/admin/topbar";
 import { requireAdmin } from "@/lib/app/auth";
 import { getClientBySlug } from "@/lib/app/data";
 import { listClientLogins } from "@/lib/app/data/clients";
+import { getSearchSummary } from "@/lib/app/data/search";
+import { SearchSummaryBlock } from "@/components/app/search/summary";
+import { EditClientForm } from "@/components/app/admin/client-forms";
 import { removeClientLogin, resendWelcome } from "@/app/actions/clients";
 import { AddLoginForm, ConfirmButton } from "@/components/app/admin/client-forms";
-
-const TABS = [
-  "Overview",
-  "Search Console",
-  "Keywords",
-  "Rankings",
-  "Audit",
-  "Content",
-  "Competitors",
-  "Backlinks",
-  "Local/GBP",
-  "Citations",
-  "AI Visibility",
-  "Leads",
-  "Work Log",
-  "Tickets",
-  "Reports",
-  "Billing",
-  "Settings",
-];
 
 export default async function ClientWorkspace({
   params,
@@ -37,19 +20,10 @@ export default async function ClientWorkspace({
   const [{ slug }, { new: isNew }] = await Promise.all([params, searchParams]);
   const client = await getClientBySlug(viewer, slug);
   if (!client) notFound();
-  const logins = await listClientLogins(viewer, client.id);
+  const [logins, search] = await Promise.all([listClientLogins(viewer, client.id), getSearchSummary(viewer, client.id)]);
   return (
     <div>
       <AdminTopbar title={client.name} />
-      <nav aria-label="Client workspace" className="mt-3 overflow-x-auto">
-        <ul className="flex gap-1 whitespace-nowrap text-[13px]">
-          {TABS.map((t, i) => (
-            <li key={t} className={i === 0 ? "rounded-lg bg-black/5 px-2.5 py-1 font-medium" : "px-2.5 py-1 text-ink-3"}>
-              {t}
-            </li>
-          ))}
-        </ul>
-      </nav>
       <dl className="mt-6 max-w-2xl border-t border-line">
         {[
           ["Industry", client.industry],
@@ -64,6 +38,19 @@ export default async function ClientWorkspace({
           </div>
         ))}
       </dl>
+
+      <section aria-labelledby="search-h" className="mt-10">
+        <h2 id="search-h" className="text-[15px] font-semibold">
+          Google search, last 28 days
+        </h2>
+        <div className="mt-2">
+          {client.gsc_property ? (
+            <SearchSummaryBlock s={search} compact />
+          ) : (
+            <p className="text-ink-3">No Search Console site linked. Link one in Settings.</p>
+          )}
+        </div>
+      </section>
 
       <section aria-labelledby="logins-h" className="mt-10 max-w-3xl">
         <h2 id="logins-h" className="text-[15px] font-semibold">
@@ -108,6 +95,15 @@ export default async function ClientWorkspace({
         )}
         <div className="mt-4">
           <AddLoginForm clientId={client.id} />
+        </div>
+      </section>
+
+      <section aria-labelledby="edit-h" className="mt-10 max-w-xl">
+        <h2 id="edit-h" className="text-[15px] font-semibold">
+          Profile details
+        </h2>
+        <div className="mt-3">
+          <EditClientForm client={{ id: client.id, name: client.name, website: client.website_url ?? "", industry: client.industry ?? "", status: client.status, area: client.service_area.join(", ") }} />
         </div>
       </section>
     </div>

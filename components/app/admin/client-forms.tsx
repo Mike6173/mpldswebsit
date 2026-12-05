@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { addClientLogin, createProfile, type AdminFormState } from "@/app/actions/clients";
+import { addClientLogin, createProfile, editProfile, type AdminFormState } from "@/app/actions/clients";
 import { Button } from "@/components/app/ui/button";
 
 const input =
@@ -88,5 +88,48 @@ export function ConfirmButton({ label, question, className }: { label: string; q
     >
       {label}
     </button>
+  );
+}
+
+export function EditClientForm({
+  client,
+}: {
+  client: { id: string; name: string; website: string; industry: string; status: string; area: string };
+}) {
+  const [state, action, pending] = useActionState(editProfile, {});
+  return (
+    <form action={action} className="grid gap-3">
+      <input type="hidden" name="id" value={client.id} />
+      <label className="text-[13px] font-medium">
+        Business name
+        <input name="name" defaultValue={client.name} required maxLength={120} className={input} />
+      </label>
+      <label className="text-[13px] font-medium">
+        Website
+        <input name="website" defaultValue={client.website} className={input} autoCapitalize="none" />
+      </label>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="text-[13px] font-medium">
+          Industry
+          <input name="industry" defaultValue={client.industry} maxLength={80} className={input} />
+        </label>
+        <label className="text-[13px] font-medium">
+          Status
+          <select name="status" defaultValue={client.status} className={input}>
+            <option value="active">Active</option>
+            <option value="paused">Paused (no syncing)</option>
+            <option value="prospect">Prospect</option>
+          </select>
+        </label>
+      </div>
+      <label className="text-[13px] font-medium">
+        Towns served <span className="font-normal text-ink-3">(comma separated)</span>
+        <input name="area" defaultValue={client.area} className={input} placeholder="Marlboro, Manalapan, Freehold" />
+      </label>
+      <Button type="submit" size="sm" disabled={pending} className="justify-self-start">
+        {pending ? "Saving..." : "Save details"}
+      </Button>
+      <Status state={state} />
+    </form>
   );
 }

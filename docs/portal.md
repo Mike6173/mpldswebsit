@@ -66,7 +66,8 @@ npm run check   # typecheck, lint (portal/admin code only), RLS + seed tests, bu
 | Schema, RLS, sample data | Live on `mplds-portal-db`, tested locally and against the live API |
 | Requests / Tickets (Phase 3) | Live. Portal `/portal/requests`, admin `/admin/tickets`. Data in `lib/app/data/tickets.ts`, actions in `app/actions/tickets.ts`. Emails: client confirmation, Mike alert on new request and client reply, client email on Mike's reply and on done. Internal notes never email. Sample `example.com` addresses never get real mail |
 | Other portal tabs, admin sections | Shells. Filled in Phases 2 to 9 |
-| Integrations (GSC, CallRail, ...) | Not started (Phase 5+). Each gets a mock first |
+| Google Search Console | Built. Admin, Settings connects Mike's Google account (read-only, refresh token encrypted in integration_secrets), lists every property, imports them as client profiles or links them. `lib/app/jobs/gsc-sync.ts` runs daily at 11:00 UTC (`/api/cron/gsc`) and on Sync now. Needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET |
+| Other integrations (CallRail, GBP, ...) | Not started |
 
 ## Code layout
 

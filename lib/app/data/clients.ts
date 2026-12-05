@@ -179,3 +179,20 @@ export async function revokeClientAccess(viewer: Viewer, clientId: string, userI
   const { error } = await sb.from("client_users").delete().eq("client_id", clientId).eq("user_id", userId);
   if (error) throw error;
 }
+
+export async function updateClientProfile(
+  viewer: Viewer,
+  id: string,
+  input: { name: string; websiteUrl: string | null; industry: string | null; status: Client["status"]; serviceArea: string[] },
+): Promise<void> {
+  assertAdmin(viewer);
+  const patch = { name: input.name, website_url: input.websiteUrl, industry: input.industry, status: input.status, service_area: input.serviceArea };
+  if (isDemoMode()) {
+    const c = (await demoData()).clients.find((x) => x.id === id);
+    if (c) Object.assign(c, patch);
+    return;
+  }
+  const sb = await supabaseServer();
+  const { error } = await sb.from("clients").update(patch).eq("id", id);
+  if (error) throw error;
+}

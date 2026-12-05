@@ -132,6 +132,17 @@ describe("client isolation", () => {
     expect(await count(`select 1 from public.leads where client_id = '${A}'`)).toBe(1);
   });
 
+  it("the Search Console summary function can't reach another client's data", async () => {
+    await db.exec(`insert into public.gsc_daily (client_id, date, page, query, clicks) values
+      ('${A}', current_date, '', 'a search', 3), ('${B}', current_date, '', 'b search', 9)`);
+    await asUser(db, ALICE, async () => {
+      const mine = await db.query<{ key: string }>(`select key from public.gsc_top('${A}', current_date - 1, current_date, 'query')`);
+      expect(mine.rows.map((r) => r.key)).toEqual(["a search"]);
+      const theirs = await db.query(`select * from public.gsc_top('${B}', current_date - 1, current_date, 'query')`);
+      expect(theirs.rows).toHaveLength(0);
+    });
+  });
+
   it("logged-out users get nothing", async () => {
     await db.exec("set role anon");
     try {

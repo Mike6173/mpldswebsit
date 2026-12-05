@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
-import { createClientProfile, grantClientAccess, listClientLogins, normalizeUrl, revokeClientAccess } from "@/lib/app/data/clients";
+import { createClientProfile, updateClientProfile, grantClientAccess, listClientLogins, normalizeUrl, revokeClientAccess } from "@/lib/app/data/clients";
 import { makePasswordLink, siteOrigin } from "@/lib/app/password-link";
 import { sendEmail } from "@/lib/app/email/send";
 import { accessAddedEmail, welcomeEmail } from "@/lib/app/email/templates";
@@ -97,4 +97,35 @@ export async function removeClientLogin(form: FormData) {
   if (!client) return;
   await revokeClientAccess(viewer, clientId, userId);
   revalidatePath(`/admin/clients/${client.slug}`);
+}
+
+const editSchema = z.object({
+  id: z.uuid(),
+  name: z.string().trim().min(2, "Enter the business name.").max(120),
+  website: z.string().trim(),
+  industry: z.string().trim().max(80),
+  status: z.enum(["active", "paused", "prospect"]),
+  area: z.string().trim().max(500),
+});
+
+/** Admin: rename a profile, fix its website, set status and towns served */
+export async function editProfile(_: AdminFormState, form: FormData): Promise<AdminFormState> {
+  const viewer = await requireAdmin();
+  const parsed = editSchema.safeParse(Object.fromEntries(["id", "name", "website", "industry", "status", "area"].map((k) => [k, form.get(k) ?? ""])));
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const d = parsed.data;
+  const site = d.website ? normalizeUrl(d.website) : null;
+  if (d.website && !site) return { error: "That doesn't look like a website address." };
+  const client = (await listClients(viewer)).find((c) => c.id === d.id);
+  if (!client) return { error: "Couldn't find that profile." };
+  await updateClientProfile(viewer, d.id, {
+    name: d.name,
+    websiteUrl: site?.url ?? null,
+    industry: d.industry || null,
+    status: d.status,
+    serviceArea: d.area.split(",").map((t) => t.trim()).filter(Boolean),
+  });
+  revalidatePath(`/admin/clients/${client.slug}`);
+  revalidatePath("/admin/clients");
+  return { message: "Saved." };
 }

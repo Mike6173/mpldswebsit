@@ -306,10 +306,23 @@ TOWNS.push(
     "Brick sits on Barnegat Bay and the Metedeconk River, with Route 70 and Route 88 running through it.",
     "Shore and home service businesses here need a site that works on a phone and names the towns they cover.",
     "Marinas, contractors, home service businesses, shops and restaurants"),
-  town("point-pleasant-nj", "Point Pleasant", OCE,
-    "Point Pleasant and Point Pleasant Beach sit on the Manasquan Inlet, with Jenkinson's Boardwalk on the beach side.",
-    "Shore businesses here get a summer rush. A fast mobile site with hours, menus and bookings helps you catch it.",
-    "Restaurants, shops, rentals, fishing charters and home service businesses", ["Point Pleasant Beach"]),
+  {
+    // Dec 5, 2026: "affordable web design point pleasant nj" (15 impressions) was landing on
+    // /services/affordable-website-design instead of this page, so it got its own wording.
+    slug: "point-pleasant-nj",
+    name: "Point Pleasant",
+    county: OCE,
+    includes: ["Point Pleasant Beach"],
+    intro: [
+      "Point Pleasant and Point Pleasant Beach sit on the Manasquan Inlet, with Jenkinson's Boardwalk on the beach side, the Manasquan River to the north and the Point Pleasant Canal running down to Barnegat Bay. Route 88 and Route 35 carry most of the traffic in and out.",
+      "Shore businesses here get a summer rush and a quiet winter. A fast mobile site with your hours, menu, rentals or bookings helps you catch the busy months, and a page that says Point Pleasant and Point Pleasant Beach helps the year round crowd find you too.",
+      "If you are watching your budget, you don't need a big agency. I build affordable websites for small businesses, my prices are public on the pricing page, and every plan is up for negotiation. Call (732) 533-8578 and tell me what you need.",
+    ],
+    fit: "Restaurants, shops, rentals, marinas, fishing charters and home service businesses",
+    seoTitle: "Affordable Web Design in Point Pleasant, NJ",
+    seoDescription:
+      "Affordable websites for Point Pleasant and Point Pleasant Beach businesses by Mike Lopez in Marlboro. Public prices, open to negotiation. Call (732) 533-8578.",
+  },
 );
 
 export interface County {

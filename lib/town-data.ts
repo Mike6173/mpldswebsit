@@ -277,10 +277,22 @@ TOWNS.push(
     "Edison is home to Menlo Park, where Thomas Edison had his lab, and Menlo Park Mall, with Route 1 and Route 27 running through it.",
     "It's a big, busy market. Local businesses need fast sites and town pages to get found over the chains.",
     "Restaurants, shops, offices, medical practices and service businesses"),
-  town("new-brunswick-nj", "New Brunswick", MID,
-    "New Brunswick is home to Rutgers University and a downtown with the State Theatre and plenty of restaurants.",
-    "Restaurants and shops here serve students, workers and theater crowds. A fast mobile site with hours and menus is a must.",
-    "Restaurants, bars, shops, studios and professional offices"),
+  {
+    // Dec 6, 2026: "affordable web design new brunswick nj" (8 impressions at 18) lands on this
+    // page, so it got its own affordable wording, like Point Pleasant on Dec 5.
+    slug: "new-brunswick-nj",
+    name: "New Brunswick",
+    county: MID,
+    intro: [
+      "New Brunswick is the Middlesex County seat, on the Raritan River, with Rutgers University, Robert Wood Johnson University Hospital and a downtown built around the State Theatre and George Street Playhouse. Route 18, Route 27 and the train station on the Northeast Corridor line bring people in every day.",
+      "Restaurants, bars and shops here serve students, hospital staff, commuters and theater crowds, and the student crowd turns over every year. A fast mobile site with your hours, menu and a tap to call button keeps new customers finding you.",
+      "If you are watching your budget, you don't need a big agency. I build affordable websites for small businesses, my prices are public on the pricing page, and every plan is up for negotiation. Call (732) 533-8578 and tell me what you need.",
+    ],
+    fit: "Restaurants, bars, shops, studios and professional offices",
+    seoTitle: "Affordable Web Design in New Brunswick, NJ",
+    seoDescription:
+      "Affordable websites for New Brunswick small businesses by Mike Lopez in Marlboro. Public prices, open to negotiation. Call (732) 533-8578.",
+  },
   town("woodbridge-nj", "Woodbridge", MID,
     "Woodbridge is a large township with Woodbridge Center mall and Route 1 and 9, the Turnpike and the Parkway all nearby.",
     "With that much competition, local businesses need a fast site, town pages and a Google Business Profile that all match.",

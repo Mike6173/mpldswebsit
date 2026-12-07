@@ -151,6 +151,13 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 Also see <TextLink href={twin}>{isWeb ? `social media for ${i.who}` : `web design for ${i.who}`}</TextLink>.
               </p>
             )}
+            <p className="mb-8 text-lg text-ink-2">
+              {isWeb ? (
+                <>Guide: <TextLink href="/blog/how-much-does-a-small-business-website-cost">how much a small business website costs</TextLink>.</>
+              ) : (
+                <>Guide: <TextLink href="/blog/social-media-automation-small-business">how to automate social media for a small business</TextLink>.</>
+              )}
+            </p>
             <p className="text-[15px] text-ink-3">Areas I serve</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 border-t border-ink/15">
               {TOWNS.slice(0, 12).map((t) => (

@@ -89,7 +89,7 @@ export default async function ClientScreen({ params, searchParams }: { params: P
               </Link>
             ))}
           </nav>
-          <div className="px-4 pb-5 pt-2">
+          <div className="overflow-x-auto px-4 pb-5 pt-2">
             <Tab viewer={viewer} client={client} sp={sp} />
           </div>
         </div>

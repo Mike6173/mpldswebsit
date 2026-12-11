@@ -43,7 +43,7 @@ export function Panel({
           {actions && <div className="flex items-center gap-2 text-[13px]">{actions}</div>}
         </header>
       )}
-      <div className={cn("px-4 py-3", bodyClassName)}>{children}</div>
+      <div className={cn("overflow-x-auto px-4 py-3", bodyClassName)}>{children}</div>
     </section>
   );
 }

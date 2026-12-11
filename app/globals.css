@@ -107,5 +107,8 @@ h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.02; font-weight: 600; }
 .work-mode { font-size: 14px; line-height: 1.45; }
 .crm { background: var(--color-crm-bg); }
 .crm h1, .crm h2, .crm h3 { letter-spacing: -0.01em; }
+/* Phones: grid children may shrink below their content, so a wide
+   table scrolls inside its own panel instead of widening the whole page */
+.crm .grid > * { min-width: 0; }
 .work-mode h1, .work-mode h2, .work-mode h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .tnum { font-variant-numeric: tabular-nums; }

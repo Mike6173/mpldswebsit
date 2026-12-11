@@ -8,6 +8,7 @@ import { getViewer } from "@/lib/app/auth";
 import { sendAdminCode, verifyAdminCode } from "@/lib/app/admin-code";
 import { demoViewer } from "@/lib/app/demo";
 import { PORTAL_CLIENT_COOKIE } from "@/lib/app/data";
+import { allowEmail } from "@/lib/app/email-throttle";
 import { makePasswordLink } from "@/lib/app/password-link";
 import { supabaseServer } from "@/lib/app/supabase/server";
 import { supabaseAdmin } from "@/lib/app/supabase/admin";
@@ -52,6 +53,7 @@ export async function resendAdminCode(): Promise<FormState> {
   if (!viewer || viewer.role !== "admin") redirect("/login");
   const r = await sendAdminCode();
   if (r === "wait") return { error: "Give it 30 seconds before asking for another code." };
+  if (r === "limit") return { error: "Too many codes. Wait an hour, then sign in again." };
   if (r === "error") return { error: "Couldn't send a code. Sign in again." };
   return { message: "New code sent. Check your email." };
 }
@@ -78,6 +80,7 @@ export async function requestPasswordReset(_: FormState, form: FormData): Promis
 
   const { data: profile } = await supabaseAdmin().from("profiles").select("user_id").ilike("email", email).maybeSingle();
   if (!profile) return { ok: true, message: sent };
+  if (!(await allowEmail(email, "reset"))) return { ok: true, message: sent }; // one every few minutes
   const link = await makePasswordLink(email, "reset");
   if (!link) return { error: "Something went wrong. Try again in a minute." };
   const res = await sendEmail({ to: email, ...resetPasswordEmail({ link }) });
@@ -98,6 +101,8 @@ export async function createAccount(_: FormState, form: FormData): Promise<FormS
   const sent = `Check your email. The portal sent a link to ${email} to create your password.`;
   if (isDemoMode()) return { ok: true, message: sent };
 
+  // Rate limited per address and per visitor. Same reply either way.
+  if (!(await allowEmail(email, "create"))) return { ok: true, message: sent };
   const admin = supabaseAdmin();
   const { data: profile } = await admin.from("profiles").select("user_id, role").ilike("email", email).maybeSingle();
   if (profile?.role === "admin") return { ok: true, message: sent };

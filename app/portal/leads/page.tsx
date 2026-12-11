@@ -34,12 +34,12 @@ export default async function PortalLeads() {
           </>
         )}
       </h1>
-      <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">Every call and form that came in this month, and where the person found you.</p>
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">Every call, text and form from the last 30 days, and where the person found you.</p>
 
       <section className="mt-12 border-t border-ink/15 pt-8">
         <h2 className="text-[22px] font-semibold">Last 30 days</h2>
         {leads.length === 0 ? (
-          <p className="mt-4 text-ink-2">No leads logged yet. They show up here as soon as they come in.</p>
+          <p className="mt-4 text-ink-2">No new leads in the last 30 days. They show up here as soon as they come in.</p>
         ) : (
           <ul className="mt-4 border-t border-line">
             {leads.map((l) => (

@@ -132,6 +132,21 @@ describe("client isolation", () => {
     expect(await count(`select 1 from public.leads where client_id = '${A}'`)).toBe(1);
   });
 
+  it("a client reply moves a waiting or done request back to Mike, an internal note doesn't", async () => {
+    await db.query(`update public.tickets set status = 'waiting_on_client' where id = '${TA}'`);
+    await asUser(db, ALICE, async () => {
+      await db.query(`insert into public.ticket_messages (ticket_id, author_id, body) values ('${TA}', '${ALICE}', 'Saturday works')`);
+    });
+    let t = await db.query<{ status: string }>(`select status from public.tickets where id = '${TA}'`);
+    expect(t.rows[0].status).toBe("in_progress");
+    await db.query(`update public.tickets set status = 'done' where id = '${TA}'`);
+    await asUser(db, ALICE, async () => {
+      await db.query(`insert into public.ticket_messages (ticket_id, author_id, body) values ('${TA}', '${ALICE}', 'Still broken')`);
+    });
+    t = await db.query<{ status: string }>(`select status from public.tickets where id = '${TA}'`);
+    expect(t.rows[0].status).toBe("open");
+  });
+
   it("the Search Console summary function can't reach another client's data", async () => {
     await db.exec(`insert into public.gsc_daily (client_id, date, page, query, clicks) values
       ('${A}', current_date, '', 'a search', 3), ('${B}', current_date, '', 'b search', 9)`);
@@ -143,19 +158,36 @@ describe("client isolation", () => {
     });
   });
 
-  it("a client can add a new domain but never claim one that already has a profile", async () => {
+  it("adding a domain waits for Mike, gives the same answer for every site, and only Mike can approve", async () => {
+    let reqId = "";
     await asUser(db, BOB, async () => {
       const taken = await db.query<{ r: { status: string } }>("select public.client_add_domain('https://www.a.example.com/about') as r");
-      expect(taken.rows[0].r.status).toBe("exists");
+      expect(taken.rows[0].r.status).toBe("pending");
       expect(await count(`select 1 from public.clients where id = '${A}'`)).toBe(0);
       const added = await db.query<{ r: { status: string } }>("select public.client_add_domain('bobsnewsite.com') as r");
-      expect(added.rows[0].r.status).toBe("added");
-      expect(await count("select 1 from public.clients where website_url = 'https://bobsnewsite.com' and status = 'prospect'")).toBe(1);
+      expect(added.rows[0].r.status).toBe("pending");
+      expect(await count("select 1 from public.clients where website_url = 'https://bobsnewsite.com'")).toBe(0);
+      const again = await db.query<{ r: { status: string; repeat: boolean } }>("select public.client_add_domain('www.bobsnewsite.com') as r");
+      expect(again.rows[0].r).toMatchObject({ status: "pending", repeat: true });
+      const mine = await db.query<{ r: { status: string } }>("select public.client_add_domain('b.example.com') as r");
+      expect(mine.rows[0].r.status).toBe("mine");
       const bad = await db.query<{ r: { status: string } }>("select public.client_add_domain('not a domain') as r");
       expect(bad.rows[0].r.status).toBe("invalid");
+      expect(await count("select 1 from public.domain_requests")).toBe(2);
+      reqId = (await db.query<{ id: string }>("select id from public.domain_requests where domain = 'bobsnewsite.com'")).rows[0].id;
+      await expect(db.query(`select public.admin_approve_domain('${reqId}')`)).rejects.toThrow();
+      await db.query("update public.domain_requests set status = 'approved'");
+      expect(await count("select 1 from public.domain_requests where status = 'approved'")).toBe(0);
     });
     await asUser(db, ALICE, async () => {
-      expect(await count("select 1 from public.clients where website_url = 'https://bobsnewsite.com'")).toBe(0);
+      expect(await count("select 1 from public.domain_requests")).toBe(0);
+    });
+    await asUser(db, ADMIN, async () => {
+      await db.query(`select public.admin_approve_domain('${reqId}')`);
+    });
+    await asUser(db, BOB, async () => {
+      expect(await count("select 1 from public.clients where website_url = 'https://bobsnewsite.com' and status = 'prospect'")).toBe(1);
+      expect(await count(`select 1 from public.clients where id = '${A}'`)).toBe(0);
     });
   });
 
@@ -199,6 +231,16 @@ describe("admin", () => {
       const ok = await db.query<{ ok: boolean }>("select public.admin_code_ok() as ok");
       expect(ok.rows[0].ok).toBe(false);
     }, S1);
+  });
+
+  it("the sign-in email log is server only", async () => {
+    await db.exec(`insert into public.auth_email_log (email, kind) values ('x@example.com', 'create')`);
+    for (const who of [ADMIN, ALICE]) {
+      await asUser(db, who, async () => {
+        await expect(db.query("select * from public.auth_email_log")).rejects.toThrow();
+        await expect(db.query(`insert into public.auth_email_log (email, kind) values ('y@example.com', 'create')`)).rejects.toThrow();
+      });
+    }
   });
 
   it("even an admin cannot read stored API secrets through the API", async () => {

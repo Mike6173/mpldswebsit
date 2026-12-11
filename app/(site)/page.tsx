@@ -171,7 +171,7 @@ export default function HomePage() {
                   </li>
               ))}
             </ul>
-            <p className="mt-6"><TextLink href="/locations">All {TOWNS.length} towns in Monmouth, Middlesex and Ocean County</TextLink></p>
+            <p className="mt-6"><TextLink href="/locations">All {TOWNS.length} towns in Monmouth, Middlesex and Ocean counties</TextLink></p>
             </Reveal>
           </div>
         </div>

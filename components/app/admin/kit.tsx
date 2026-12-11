@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 // Shared pieces for the admin work screens (work mode: 14px, 13px tables).
 
-export const field = "mt-1 block w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none";
+export const field = "mt-1 block w-full rounded-md border border-crm-line bg-surface px-2.5 py-1.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-st-new focus:outline-none focus:ring-2 focus:ring-st-new/15";
 export const th = "py-2 pr-4 font-medium";
 export const td = "py-2 pr-4 align-top";
 
@@ -24,8 +24,8 @@ export function SubmitButton({ children, variant = "primary" }: { children: Reac
     <button
       type="submit"
       className={cn(
-        "inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-        variant === "primary" ? "bg-ink text-white hover:bg-ink/85" : "border border-ink/20 text-ink hover:border-ink",
+        "inline-flex items-center justify-center rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors",
+        variant === "primary" ? "bg-st-new text-white hover:brightness-95" : "border border-crm-line bg-surface text-ink hover:bg-crm-head",
       )}
     >
       {children}
@@ -97,8 +97,8 @@ export function NoClients() {
 
 export function SectionTitle({ children, note }: { children: React.ReactNode; note?: React.ReactNode }) {
   return (
-    <div className="mt-8 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
-      <h2 className="text-[15px] font-semibold">{children}</h2>
+    <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-crm-line pb-2 first:mt-1">
+      <h2 className="text-[14px] font-semibold">{children}</h2>
       {note && <span className="text-[12px] text-ink-3">{note}</span>}
     </div>
   );

@@ -1,4 +1,6 @@
 import "server-only";
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
 
 // Free on-page check: fetch one public page and look at the basics Google reads.
 // Admin only. Refuses private and local addresses so it can't be pointed inward.
@@ -19,7 +21,30 @@ export interface PageCheck {
   problems: string[];
 }
 
-const PRIVATE = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.|\[?::1\]?|.*\.local$|.*\.internal$)/i;
+/** True for loopback, private, link-local, CGNAT, unique-local and other non-public addresses */
+function privateIp(ip: string): boolean {
+  let a = ip.toLowerCase();
+  const mapped = a.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+  if (mapped) a = mapped[1];
+  if (isIP(a) === 4) {
+    const [p, q] = a.split(".").map(Number);
+    return p === 0 || p === 10 || p === 127 || p >= 224 || (p === 100 && q >= 64 && q <= 127) || (p === 169 && q === 254) || (p === 172 && q >= 16 && q <= 31) || (p === 192 && q === 168) || (p === 198 && (q === 18 || q === 19));
+  }
+  // IPv6: anything not global unicast (2000::/3) is refused, and so are mapped or NAT64 forms
+  return !/^[23]/.test(a) || a.startsWith("2001:db8") || a.startsWith("64:ff9b") || a.includes("::ffff:");
+}
+
+/** Resolve the host and make sure every address it points to is public */
+async function publicHost(hostname: string): Promise<boolean> {
+  const h = hostname.replace(/^\[|\]$/g, "");
+  if (!h || /(^localhost$|\.local$|\.internal$|\.localhost$)/i.test(h)) return false;
+  try {
+    const addrs = isIP(h) ? [{ address: h }] : await lookup(h, { all: true, verbatim: true });
+    return addrs.length > 0 && addrs.every((x) => !privateIp(x.address));
+  } catch {
+    return false;
+  }
+}
 
 const text = (html: string) =>
   html
@@ -38,15 +63,22 @@ export async function checkPage(raw: string): Promise<PageCheck | { error: strin
   } catch {
     return { error: "That doesn't look like a web address." };
   }
-  if (!/^https?:$/.test(url.protocol) || PRIVATE.test(url.hostname)) return { error: "Only public websites can be checked." };
-
   const started = Date.now();
-  let res: Response;
-  try {
-    res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(12000), headers: { "User-Agent": "Mozilla/5.0 (compatible; MPLDS page check)" } });
-  } catch {
-    return { error: "Couldn't reach that page. Check the address and try again." };
+  let res: Response | null = null;
+  // Follow redirects by hand so every hop is checked, not just the first address
+  for (let hop = 0; hop < 6; hop++) {
+    if (!/^https?:$/.test(url.protocol) || !(await publicHost(url.hostname))) return { error: "Only public websites can be checked." };
+    try {
+      res = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(12000), headers: { "User-Agent": "Mozilla/5.0 (compatible; MPLDS page check)" } });
+    } catch {
+      return { error: "Couldn't reach that page. Check the address and try again." };
+    }
+    const next = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+    if (!next) break;
+    url = new URL(next, url);
+    res = null;
   }
+  if (!res) return { error: "That page redirects too many times." };
   const ms = Date.now() - started;
   const html = (await res.text()).slice(0, 3_000_000);
   const head = html.match(/<head[\s\S]*?<\/head>/i)?.[0] ?? html;
@@ -65,7 +97,7 @@ export async function checkPage(raw: string): Promise<PageCheck | { error: strin
   const robots = (meta("robots") ?? "").toLowerCase();
 
   const r: PageCheck = {
-    url: res.url,
+    url: url.toString(),
     status: res.status,
     ms,
     title: title ? decode(text(title)) : null,

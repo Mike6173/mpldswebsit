@@ -31,6 +31,18 @@ function sourceFrom(utm: string | null, referrer: string | null, gclid: string |
   return "referral";
 }
 
+/** The redirect URL, only if it is http(s) on the client's own domain or one of its subdomains */
+function safeRedirect(raw: string | null, domain: string): string | null {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    const host = u.hostname.toLowerCase();
+    const d = domain.toLowerCase().replace(/^www\./, "");
+    if ((u.protocol === "https:" || u.protocol === "http:") && (host === d || host.endsWith(`.${d}`))) return u.toString();
+  } catch {}
+  return null;
+}
+
 const clip = (v: unknown, max = 2000) => {
   const t = typeof v === "string" ? v.trim() : "";
   return t ? t.slice(0, max) : null;
@@ -45,19 +57,27 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   } catch {
     return NextResponse.json({ ok: false, error: "Bad request" }, { status: 400, headers: CORS });
   }
-  const back = () =>
-    !isJson && clip(body.redirect)?.startsWith("http")
-      ? NextResponse.redirect(clip(body.redirect)!, { status: 303, headers: CORS })
-      : NextResponse.json({ ok: true }, { headers: CORS });
-
-  if (clip(body.website)) return back(); // honeypot filled: quietly drop
-
   const demo = isDemoMode() ? await demoData() : null;
   const db = demo ? null : supabaseAdmin();
   const site = demo
     ? (demo.sites.find((x) => x.lead_key === key) ?? null)
     : (await db!.from("sites").select("client_id, domain").eq("lead_key", key).maybeSingle()).data;
   if (!site) return NextResponse.json({ ok: false, error: "Unknown form key" }, { status: 404, headers: CORS });
+
+  // Only send people back to the client's own website, never anywhere else
+  const back = () => {
+    const to = isJson ? null : safeRedirect(clip(body.redirect, 500), site.domain);
+    return to ? NextResponse.redirect(to, { status: 303, headers: CORS }) : NextResponse.json({ ok: true }, { headers: CORS });
+  };
+
+  if (clip(body.website)) return back(); // honeypot filled: quietly drop
+
+  // Flood guard: past 20 form leads in 10 minutes for one site, drop quietly (no save, no email)
+  const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+  const recent = demo
+    ? demo.leads.filter((l) => l.client_id === site.client_id && l.type === "form" && l.occurred_at >= since).length
+    : ((await db!.from("leads").select("id", { count: "exact", head: true }).eq("client_id", site.client_id).eq("type", "form").gte("occurred_at", since)).count ?? 0);
+  if (recent >= 20) return back();
 
   const name = clip(body.name, 200);
   const phone = clip(body.phone, 50);

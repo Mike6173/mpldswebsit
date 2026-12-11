@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { fmtNeedBy } from "@/lib/app/format";
+import { io } from "next/cache";
+import { needBy, nyToday } from "@/lib/app/format";
 import { notFound } from "next/navigation";
-import { AdminTopbar } from "@/components/app/admin/topbar";
+import { PageHeader, Panel, StatusLabel, TICKET_STATUS } from "@/components/app/admin/crm";
 import { AdminReplyForm, StatusSelect } from "@/components/app/tickets/forms";
 import { Thread } from "@/components/app/tickets/thread";
 import { requireAdmin } from "@/lib/app/auth";
@@ -18,41 +19,55 @@ export default async function AdminTicketPage({ params }: { params: Promise<{ id
   const { ticket, messages } = found;
   const people = await ticketRecipients(ticket);
 
-  return (
-    <div className="max-w-3xl">
-      <AdminTopbar title="Ticket">
-        <Link href="/admin/tickets" className="text-[13px] text-ink-3 hover:text-ink">
-          All tickets
-        </Link>
-      </AdminTopbar>
+  const [tone, label] = TICKET_STATUS[ticket.status];
+  await io();
+  const due = ticket.due_date ? needBy(ticket.due_date, ticket.status === "done" ? undefined : nyToday()) : null;
 
-      <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="text-[20px] font-semibold">
-            {ticket.title}
-            {ticket.priority === "urgent" && <span className="ml-2 text-[14px] text-bad">Urgent</span>}
-            {ticket.due_date && <span className="ml-2 text-[14px] font-normal text-warn">{fmtNeedBy(ticket.due_date)}</span>}
-          </h2>
-          <p className="mt-1 text-[13px] text-ink-3">
-            <Link href={`/admin/clients/${ticket.client_slug}`} className="text-ink-2 hover:text-accent">
+  return (
+    <div className="max-w-5xl">
+      <p className="mb-2 text-[13px]">
+        <Link href="/admin/tickets" className="text-st-new hover:underline">
+          Requests
+        </Link>
+        <span className="text-ink-3"> / {ticket.client_name}</span>
+      </p>
+      <PageHeader
+        title={ticket.title}
+        sub={
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <StatusLabel tone={tone}>{label}</StatusLabel>
+            {ticket.priority === "urgent" && <span className="font-medium text-bad">Urgent</span>}
+            {due && <span className={due.late ? "font-medium text-bad" : "font-medium text-warn"}>{due.text}</span>}
+            <span className="tnum">Opened {fmtWhen(ticket.created_at)}</span>
+          </span>
+        }
+      />
+      <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
+        <div className="grid gap-5">
+          <Panel title="Request">
+            {ticket.body ? <p className="whitespace-pre-wrap text-[14px] leading-relaxed">{ticket.body}</p> : <p className="text-ink-3">No details given.</p>}
+            {messages.length > 0 && (
+              <div className="mt-4">
+                <Thread messages={messages} compact />
+              </div>
+            )}
+          </Panel>
+          <Panel title="Reply">
+            <AdminReplyForm ticketId={ticket.id} isDone={ticket.status === "done"} />
+          </Panel>
+        </div>
+        <div className="grid content-start gap-5">
+          <Panel title="Status">
+            <StatusSelect ticketId={ticket.id} status={ticket.status} labels={STATUS_LABEL_ADMIN} />
+          </Panel>
+          <Panel title="Client">
+            <Link href={`/admin/clients/${ticket.client_slug}`} className="font-medium text-st-new hover:underline">
               {ticket.client_name}
             </Link>
-            <span className="tnum"> · opened {fmtWhen(ticket.created_at)}</span>
-            {people.length > 0 && <> · emails go to {people.map((p) => p.email).join(", ")}</>}
-          </p>
+            {people.length > 0 && <p className="mt-2 text-[13px] text-ink-3">Emails go to {people.map((p) => p.email).join(", ")}</p>}
+          </Panel>
         </div>
-        <StatusSelect ticketId={ticket.id} status={ticket.status} labels={STATUS_LABEL_ADMIN} />
       </div>
-
-      {ticket.body && <p className="mt-5 whitespace-pre-wrap text-[14px] leading-relaxed">{ticket.body}</p>}
-
-      <section aria-label="Thread" className="mt-6">
-        <Thread messages={messages} compact />
-      </section>
-
-      <section className="mt-6">
-        <AdminReplyForm ticketId={ticket.id} isDone={ticket.status === "done"} />
-      </section>
     </div>
   );
 }

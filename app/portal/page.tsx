@@ -8,7 +8,7 @@ import { list } from "@/lib/app/data/store";
 import { monthNumbers } from "@/lib/app/data/reports";
 import type { Lead, Review } from "@/lib/app/data/types";
 import { sourceLabel } from "@/lib/app/sources";
-import { fmtDay, fmtInt, fmtWhen } from "@/lib/app/format";
+import { fmtDay, fmtInt, fmtWhen, monthLabel, nyLastMonth, nyMonthRange } from "@/lib/app/format";
 
 export const metadata = { title: "Overview" };
 
@@ -20,13 +20,12 @@ export default async function PortalOverview() {
   const client = await getPortalClient(viewer);
   if (!client) return <NoProfile name={viewer.firstName} />;
   await io();
-  const now = new Date();
-  const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-  const month = lm.toLocaleString("en-US", { month: "long" });
-  const monthKey = `${lm.getFullYear()}-${String(lm.getMonth() + 1).padStart(2, "0")}-01`;
-  const monthEnd = new Date(lm.getFullYear(), lm.getMonth() + 1, 0).toISOString().slice(0, 10);
+  // Last month in New York time, same window as the numbers above the lists
+  const monthKey = nyLastMonth();
+  const month = monthLabel(monthKey).split(" ")[0];
+  const range = nyMonthRange(monthKey);
   const f = [["client_id", "eq", client.id]] as [string, "eq", string][];
-  const inMonth = (col: string) => [...f, [col, "gte", monthKey], [col, "lte", `${monthEnd}T23:59:59Z`]] as [string, "eq" | "gte" | "lte", string][];
+  const inMonth = (col: string) => [...f, [col, "gte", range.from], [col, "lt", range.to]] as [string, "eq" | "gte" | "lt", string][];
   const [n, leads, reviews, reports] = await Promise.all([
     monthNumbers(viewer, client.id, monthKey),
     list<Lead>(viewer, "leads", { filters: inMonth("occurred_at"), order: ["occurred_at", "desc"] }),

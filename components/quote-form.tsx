@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@/components/tracker";
 import { EMAIL, FORMSPREE } from "@/lib/site";
 
@@ -22,6 +22,11 @@ const label = "mb-2 block text-[15px] font-medium text-ink";
 
 export function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
+  // After sending, move focus to the thank-you note so screen readers announce it
+  const sentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === "sent") sentRef.current?.focus();
+  }, [status]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,7 +54,7 @@ export function QuoteForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-3xl bg-paper p-8">
+      <div ref={sentRef} tabIndex={-1} role="status" className="rounded-3xl bg-paper p-8 outline-none">
         <p className="text-3xl font-semibold tracking-tight">Got it, thanks.</p>
         <p className="mt-2 text-ink-2">I&apos;ll get back to you soon, usually within a day.</p>
       </div>
@@ -130,7 +135,7 @@ export function NewsletterForm() {
     }
   }
 
-  if (status === "sent") return <p className="text-lg font-medium">You&apos;re on the list. Thanks!</p>;
+  if (status === "sent") return <p role="status" className="text-lg font-medium">You&apos;re on the list. Thanks!</p>;
 
   return (
     <form onSubmit={onSubmit} className="max-w-lg">

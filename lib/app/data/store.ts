@@ -9,7 +9,7 @@ import type { Viewer } from "@/lib/app/data/types";
 // the "Supabase or demo" split. With Supabase, RLS decides access (admins see all,
 // clients see their own portal rows). Demo mode applies the same rules here.
 
-type Op = "eq" | "neq" | "gte" | "lte" | "in";
+type Op = "eq" | "neq" | "gte" | "lte" | "lt" | "in";
 export type Filter = [col: string, op: Op, val: unknown];
 type Row = Record<string, unknown>;
 
@@ -47,6 +47,7 @@ function match(r: Row, filters: Filter[]) {
     if (op === "neq") return v !== val;
     if (op === "gte") return String(v) >= String(val);
     if (op === "lte") return String(v) <= String(val);
+    if (op === "lt") return String(v) < String(val);
     return (val as unknown[]).includes(v);
   });
 }
@@ -79,6 +80,7 @@ export async function list<T = Row>(
       else if (op === "eq") q = q.eq(col, val as never);
       else if (op === "neq") q = q.neq(col, val as never);
       else if (op === "gte") q = q.gte(col, val as never);
+      else if (op === "lt") q = q.lt(col, val as never);
       else q = q.lte(col, val as never);
     }
     if (opts.order) q = q.order(opts.order[0], { ascending: opts.order[1] === "asc" });

@@ -25,6 +25,20 @@
   --color-bad-soft: #fbe9e7;
   --color-note: #fff6cc;
   --color-note-line: #ecd97a;
+
+  /* Admin CRM (internal only, does not follow the website look) */
+  --color-crm-nav: #1e2a3b;
+  --color-crm-nav-2: #2b3a50;
+  --color-crm-bg: #f2f4f7;
+  --color-crm-line: #dde2ea;
+  --color-crm-head: #f7f8fa;
+  /* Status labels: solid color cells, white text */
+  --color-st-new: #3b7be0;
+  --color-st-progress: #e8a33b;
+  --color-st-waiting: #8f62d6;
+  --color-st-done: #2fa66a;
+  --color-st-stuck: #d9475a;
+  --color-st-idle: #8a94a3;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-card: 24px;
   --radius-panel: 16px;
@@ -91,5 +105,7 @@ h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.02; font-weight: 600; }
 
 /* Admin console "work mode": tighter rhythm and tabular numbers */
 .work-mode { font-size: 14px; line-height: 1.45; }
+.crm { background: var(--color-crm-bg); }
+.crm h1, .crm h2, .crm h3 { letter-spacing: -0.01em; }
 .work-mode h1, .work-mode h2, .work-mode h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .tnum { font-variant-numeric: tabular-nums; }

@@ -3,20 +3,34 @@ import { requireClient } from "@/lib/app/auth";
 import { getPortalClient } from "@/lib/app/data";
 import { list } from "@/lib/app/data/store";
 import type { GbpMetric, Review } from "@/lib/app/data/types";
-import { fmtDay, fmtInt } from "@/lib/app/format";
+import { io } from "next/cache";
+import { fmtDay, fmtInt, monthLabel, nyLastMonth } from "@/lib/app/format";
 
 export const metadata = { title: "Reviews" };
+
+const nextMonth = (m: string) => {
+  const [y, mo] = m.split("-").map(Number);
+  return mo === 12 ? `${y + 1}-01-01` : `${y}-${String(mo + 1).padStart(2, "0")}-01`;
+};
 
 export default async function PortalReviews() {
   const viewer = await requireClient();
   const client = await getPortalClient(viewer);
   if (!client) return <NoProfile name={viewer.firstName} />;
   const f = [["client_id", "eq", client.id]] as [string, "eq", string][];
-  const [reviews, gbp] = await Promise.all([
+  await io();
+  const monthKey = nyLastMonth();
+  const next = nextMonth(monthKey);
+  const [reviews, gbp, monthRows] = await Promise.all([
     list<Review>(viewer, "reviews", { filters: f, order: ["created_at", "desc"], limit: 100 }),
     list<GbpMetric>(viewer, "gbp_metrics", { filters: f, order: ["date", "desc"], limit: 1 }),
+    // Listing numbers are stored per day (or per month): add up last month's rows
+    list<GbpMetric>(viewer, "gbp_metrics", { filters: [...f, ["date", "gte", monthKey], ["date", "lt", next]] as [string, "eq" | "gte" | "lt", string][] }),
   ]);
   const latest = gbp[0];
+  const sum = (k: "calls" | "direction_requests" | "website_clicks") =>
+    monthRows.some((x) => x[k] != null) ? monthRows.reduce((t, x) => t + Number(x[k] ?? 0), 0) : null;
+  const listing = { calls: sum("calls"), direction_requests: sum("direction_requests"), website_clicks: sum("website_clicks") };
   const rating = latest?.rating ?? (reviews.length ? reviews.reduce((t, r) => t + r.rating, 0) / reviews.length : null);
   const count = latest?.review_count ?? reviews.length;
 
@@ -35,15 +49,15 @@ export default async function PortalReviews() {
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">New reviews on your Google listing.</p>
 
-      {latest && (latest.calls || latest.direction_requests || latest.website_clicks) ? (
+      {listing.calls || listing.direction_requests || listing.website_clicks ? (
         <section className="mt-12 border-t border-ink/15 pt-8">
-          <h2 className="text-[22px] font-semibold">Your Google listing, last month</h2>
+          <h2 className="text-[22px] font-semibold">Your Google listing in {monthLabel(monthKey).split(" ")[0]}</h2>
           <dl className="mt-4 max-w-xl border-t border-line">
             {(
               [
-                ["Calls from the listing", latest.calls],
-                ["Asked for directions", latest.direction_requests],
-                ["Clicked to your website", latest.website_clicks],
+                ["Calls from the listing", listing.calls],
+                ["Asked for directions", listing.direction_requests],
+                ["Clicked to your website", listing.website_clicks],
               ] as const
             )
               .filter(([, v]) => v != null)

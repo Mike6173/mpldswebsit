@@ -1,9 +1,11 @@
 "use server";
 
+import { nyMonthRange } from "@/lib/app/format";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
+import { approveDomainRequest, declineDomainRequest } from "@/lib/app/data/clients";
 import { insert, list, remove, update, upsert } from "@/lib/app/data/store";
 import { ticketRecipients } from "@/lib/app/data/tickets";
 import { buildReportDraft } from "@/lib/app/data/reports";
@@ -141,7 +143,7 @@ export async function saveGbp(f: FormData) {
     "gbp_metrics",
     {
       client_id: clientId,
-      date: req(f, "date"),
+      date: `${req(f, "date").slice(0, 7)}-01`, // the form sends a month, the column is a date
       rating: n(f, "rating"),
       review_count: n(f, "review_count"),
       calls: n(f, "calls"),
@@ -234,10 +236,10 @@ export async function addRevenueMonth(f: FormData) {
   const { viewer, clientId } = await adminWithClient(f);
   const month = `${req(f, "month").slice(0, 7)}-01`;
   const [billing] = await list<{ retainer_amount: number; commission_rate: number; billing_model: string }>(viewer, "clients_private", { filters: [["client_id", "eq", clientId]] });
-  const next = new Date(month);
-  next.setMonth(next.getMonth() + 1);
+  // The whole month in New York time, end not included, so no day is billed twice
+  const range = nyMonthRange(month);
   const won = await list<{ job_value: number | null }>(viewer, "leads", {
-    filters: [["client_id", "eq", clientId], ["status", "eq", "won"], ["occurred_at", "gte", month], ["occurred_at", "lte", next.toISOString()]],
+    filters: [["client_id", "eq", clientId], ["status", "eq", "won"], ["occurred_at", "gte", range.from], ["occurred_at", "lt", range.to]],
   });
   const wonTotal = won.reduce((t, l) => t + Number(l.job_value ?? 0), 0);
   const model = billing?.billing_model ?? "retainer";
@@ -271,6 +273,9 @@ export async function createReport(f: FormData) {
   const { viewer, clientId } = await adminWithClient(f);
   if (!clientId) throw new Error("Pick a client");
   const month = `${req(f, "month").slice(0, 7)}-01`;
+  // That month already has a report: open it instead of replacing Mike's edits
+  const [existing] = await list<{ id: string }>(viewer, "reports", { filters: [["client_id", "eq", clientId], ["month", "eq", month]], select: "id" });
+  if (existing) redirect(`/admin/reports/${existing.id}`);
   const summary = await buildReportDraft(viewer, clientId, month);
   await upsert(viewer, "reports", { client_id: clientId, month, summary, published: false }, "client_id,month");
   done();
@@ -310,4 +315,18 @@ export async function deleteReport(f: FormData) {
   // The editor page is gone once the report is, so go back to the client's reports
   const back = s(f, "back");
   if (back?.startsWith("/admin")) redirect(back);
+}
+
+// Website requests from "Add a domain" in the portal -------------------------
+
+export async function approveDomain(f: FormData) {
+  const viewer = await requireAdmin();
+  await approveDomainRequest(viewer, req(f, "id"));
+  done();
+}
+
+export async function declineDomain(f: FormData) {
+  const viewer = await requireAdmin();
+  await declineDomainRequest(viewer, req(f, "id"));
+  done();
 }

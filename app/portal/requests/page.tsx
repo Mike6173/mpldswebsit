@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { fmtNeedBy } from "@/lib/app/format";
+import { io } from "next/cache";
+import { fmtNeedBy, nyToday } from "@/lib/app/format";
 import { NewRequestForm } from "@/components/app/tickets/forms";
 import { StatusText } from "@/components/app/tickets/thread";
 import { requireClient } from "@/lib/app/auth";
@@ -16,6 +17,8 @@ export default async function RequestsPage() {
   const tickets = all.filter((t) => t.client_id === client?.id);
   const open = tickets.filter((t) => t.status !== "done");
   const done = tickets.filter((t) => t.status === "done");
+  await io();
+  const today = nyToday();
 
   return (
     <div>
@@ -32,7 +35,7 @@ export default async function RequestsPage() {
             New request
           </h2>
           <div className="mt-6">
-            <NewRequestForm />
+            <NewRequestForm today={today} />
           </div>
         </section>
 

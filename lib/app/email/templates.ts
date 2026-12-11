@@ -89,19 +89,15 @@ ${button(o.link, "Create my password")}
 }
 
 /** To Mike when a client adds a domain in the portal */
-export function domainAddedEmail(o: { who: string; domain: string; existing: boolean; link: string }) {
-  const subject = o.existing ? `${o.who} asked for access to ${o.domain}` : `${o.who} added ${o.domain}`;
+export function domainAddedEmail(o: { who: string; domain: string; link: string }) {
+  const subject = `${o.who} asked to add ${o.domain}`;
   const html = layout({
     preview: subject,
     body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">${esc(subject)}</p>
-<p style="margin:0;color:${C.ink2};">${
-      o.existing
-        ? "That site already has a profile, so they don't see it yet. If they should, add their email under Settings on that profile."
-        : "It's a new prospect profile with their login on it. Link its Search Console site in Settings so their numbers show up."
-    }</p>
+<p style="margin:0;color:${C.ink2};">They can't see anything for it until you approve it. Open the admin dashboard and approve or decline it under Website requests.</p>
 ${button(o.link, "Open in admin")}`,
   });
-  return { subject, html, text: `${subject}\n\n${o.link}` };
+  return { subject, html, text: `${subject}\n\nApprove or decline it in the admin: ${o.link}` };
 }
 
 export { esc as escapeHtml, layout as emailLayout, button as emailButton };

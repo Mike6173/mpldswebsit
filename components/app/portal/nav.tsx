@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { PORTAL_NAV } from "@/lib/app/nav";
 import { cn } from "@/lib/utils";
 
-const isActive = (path: string, href: string) => (href === "/portal" ? path === href : path.startsWith(href));
+// Monthly reports open from the Work page, so they count as Work
+const isActive = (path: string, href: string) =>
+  href === "/portal" ? path === href : path.startsWith(href) || (href === "/portal/work" && path.startsWith("/portal/reports"));
 
 /** Desktop: text tabs under the header. */
 export function PortalTabs() {

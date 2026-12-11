@@ -109,6 +109,23 @@ export function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
+  // Phone menu: Escape closes it, and the page behind can't take keyboard focus while it's open
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const behind = [...document.querySelectorAll<HTMLElement>("main, footer")];
+    behind.forEach((el) => (el.inert = true));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   if (pathname?.startsWith("/dashboard")) return null;
   const active = (href: string) => pathname === href || (href !== "/" && pathname?.startsWith(href + "/"));
@@ -185,6 +202,7 @@ export function Header() {
           </a>
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setOpen((v) => !v)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 lg:hidden"
             aria-expanded={open}

@@ -198,12 +198,12 @@ export async function updateClientProfile(
   if (error) throw error;
 }
 
-export type AddDomainResult = { status: "added"; clientId: string; domain: string } | { status: "exists"; domain: string } | { status: "invalid" } | { status: "limit" };
+export type AddDomainResult = { status: "mine"; clientId: string; domain: string } | { status: "pending"; domain: string; repeat: boolean } | { status: "invalid" } | { status: "limit" };
 
 /**
- * Portal: a client adds their own website. New domains get a prospect profile linked to them.
- * A domain that already has a profile is never handed over; Mike gets asked instead.
- * Checks live in the database function client_add_domain (security definer).
+ * Portal: a client asks to add their website. It waits for Mike to approve it in the admin,
+ * so nobody can claim a business's site first. Every new request gets the same "pending"
+ * answer, whether or not the site is already a client. Checks live in client_add_domain.
  */
 export async function addOwnDomain(viewer: Viewer, raw: string): Promise<AddDomainResult> {
   if (viewer.role !== "client") throw new Error("Clients only");
@@ -211,22 +211,117 @@ export async function addOwnDomain(viewer: Viewer, raw: string): Promise<AddDoma
     const site = normalizeUrl(raw);
     if (!site || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(site.domain)) return { status: "invalid" };
     const d = await demoData();
-    if (d.clientUsers.filter((u) => u.user_id === viewer.userId).length >= 10) return { status: "limit" };
-    if (d.sites.some((x) => x.domain.replace(/^www\./, "") === site.domain)) return { status: "exists", domain: site.domain };
-    const base = slugify(site.domain);
-    let slug = base;
-    for (let i = 2; d.clients.some((c) => c.slug === slug); i++) slug = `${base}-${i}`;
-    const id = randomUUID();
-    d.clients.push({ id, name: site.domain, slug, logo_url: null, website_url: `https://${site.domain}`, industry: null, service_area: [], gsc_property: null, gbp_location_id: null, status: "prospect", created_at: new Date().toISOString() });
-    d.sites.push({ id: randomUUID(), client_id: id, domain: site.domain, stack: "other", repo_url: null, hosting: null, lead_key: randomUUID().replace(/-/g, "") });
-    d.clientUsers.push({ user_id: viewer.userId, client_id: id, first_name: viewer.firstName, full_name: viewer.name, email: viewer.email });
-    return { status: "added", clientId: id, domain: site.domain };
+    const match = d.sites.find((x) => x.domain.replace(/^www\./, "") === site.domain);
+    if (match && d.clientUsers.some((u) => u.user_id === viewer.userId && u.client_id === match.client_id)) return { status: "mine", clientId: match.client_id, domain: site.domain };
+    if (d.domainRequests.some((r) => r.user_id === viewer.userId && r.domain === site.domain)) return { status: "pending", domain: site.domain, repeat: true };
+    const pending = d.domainRequests.filter((r) => r.user_id === viewer.userId && r.status === "pending").length;
+    if (d.clientUsers.filter((u) => u.user_id === viewer.userId).length + pending >= 10) return { status: "limit" };
+    d.domainRequests.push({
+      id: randomUUID(),
+      user_id: viewer.userId,
+      domain: site.domain,
+      first_name: viewer.firstName || null,
+      full_name: viewer.name,
+      email: viewer.email,
+      status: "pending",
+      client_id: null,
+      created_at: new Date().toISOString(),
+      decided_at: null,
+    });
+    return { status: "pending", domain: site.domain, repeat: false };
   }
   const sb = await supabaseServer();
   const { data, error } = await sb.rpc("client_add_domain", { p_domain: raw });
   if (error) throw error;
-  const r = data as { status: string; client_id?: string; domain?: string };
-  if (r.status === "added") return { status: "added", clientId: r.client_id!, domain: r.domain! };
-  if (r.status === "exists") return { status: "exists", domain: r.domain! };
+  const r = data as { status: string; client_id?: string; domain?: string; repeat?: boolean };
+  if (r.status === "mine") return { status: "mine", clientId: r.client_id!, domain: r.domain! };
+  if (r.status === "pending") return { status: "pending", domain: r.domain!, repeat: !!r.repeat };
   return r.status === "limit" ? { status: "limit" } : { status: "invalid" };
+}
+
+export type DomainRequestRow = {
+  id: string;
+  domain: string;
+  status: "pending" | "approved" | "declined";
+  createdAt: string;
+  email: string | null;
+  name: string | null;
+  /** Admin only: the profile that already has this website, if any */
+  existing: { name: string; slug: string } | null;
+};
+
+/** Admin: every pending request. Client: their own pending requests. */
+export async function listDomainRequests(viewer: Viewer): Promise<DomainRequestRow[]> {
+  if (isDemoMode()) {
+    const d = await demoData();
+    return d.domainRequests
+      .filter((r) => r.status === "pending" && (viewer.role === "admin" || r.user_id === viewer.userId))
+      .map((r) => {
+        const site = viewer.role === "admin" ? d.sites.find((s) => s.domain.replace(/^www\./, "") === r.domain) : undefined;
+        const c = site && d.clients.find((x) => x.id === site.client_id);
+        return { id: r.id, domain: r.domain, status: r.status, createdAt: r.created_at, email: r.email, name: r.full_name, existing: c ? { name: c.name, slug: c.slug } : null };
+      });
+  }
+  const sb = await supabaseServer();
+  let q = sb.from("domain_requests").select("id, user_id, domain, status, created_at").eq("status", "pending").order("created_at");
+  if (viewer.role !== "admin") q = q.eq("user_id", viewer.userId);
+  const { data, error } = await q;
+  if (error) throw error;
+  const rows = data ?? [];
+  if (viewer.role !== "admin" || rows.length === 0) {
+    return rows.map((r) => ({ id: r.id, domain: r.domain, status: r.status, createdAt: r.created_at, email: null, name: null, existing: null }));
+  }
+  const userIds = [...new Set(rows.map((r) => r.user_id as string))];
+  const domains = rows.flatMap((r) => [r.domain as string, `www.${r.domain}`]);
+  const [{ data: people }, { data: sites }] = await Promise.all([
+    sb.from("profiles").select("user_id, full_name, email").in("user_id", userIds),
+    sb.from("sites").select("domain, clients(name, slug)").in("domain", domains),
+  ]);
+  return rows.map((r) => {
+    const p = people?.find((x) => x.user_id === r.user_id);
+    const s = sites?.find((x) => (x.domain as string).replace(/^www\./, "") === r.domain);
+    const c = s?.clients as unknown as { name: string; slug: string } | null | undefined;
+    return { id: r.id, domain: r.domain, status: r.status, createdAt: r.created_at, email: p?.email ?? null, name: p?.full_name ?? null, existing: c ? { name: c.name, slug: c.slug } : null };
+  });
+}
+
+/** Admin: approve a request. Links the login to the site's profile (a new prospect profile if the site is new). */
+export async function approveDomainRequest(viewer: Viewer, id: string): Promise<string> {
+  assertAdmin(viewer);
+  if (isDemoMode()) {
+    const d = await demoData();
+    const r = d.domainRequests.find((x) => x.id === id);
+    if (!r) throw new Error("Request not found");
+    let cid = d.sites.find((s) => s.domain.replace(/^www\./, "") === r.domain)?.client_id;
+    if (!cid) {
+      const base = slugify(r.domain);
+      let slug = base;
+      for (let i = 2; d.clients.some((c) => c.slug === slug); i++) slug = `${base}-${i}`;
+      cid = randomUUID();
+      d.clients.push({ id: cid, name: r.domain, slug, logo_url: null, website_url: `https://${r.domain}`, industry: null, service_area: [], gsc_property: null, gbp_location_id: null, status: "prospect", created_at: new Date().toISOString() });
+      d.sites.push({ id: randomUUID(), client_id: cid, domain: r.domain, stack: "other", repo_url: null, hosting: null, lead_key: randomUUID().replace(/-/g, "") });
+    }
+    if (!d.clientUsers.some((u) => u.user_id === r.user_id && u.client_id === cid)) {
+      d.clientUsers.push({ user_id: r.user_id, client_id: cid, first_name: r.first_name ?? "", full_name: r.full_name ?? "", email: r.email ?? "" });
+    }
+    Object.assign(r, { status: "approved", client_id: cid, decided_at: new Date().toISOString() });
+    return cid;
+  }
+  const sb = await supabaseServer();
+  const { data, error } = await sb.rpc("admin_approve_domain", { p_request: id });
+  if (error) throw error;
+  return data as string;
+}
+
+/** Admin: decline a request. The person is not told who owns the site. */
+export async function declineDomainRequest(viewer: Viewer, id: string): Promise<void> {
+  assertAdmin(viewer);
+  if (isDemoMode()) {
+    const r = (await demoData()).domainRequests.find((x) => x.id === id);
+    if (r) Object.assign(r, { status: "declined", decided_at: new Date().toISOString() });
+    return;
+  }
+  const sb = await supabaseServer();
+  const { error } = await sb.from("domain_requests").update({ status: "declined", decided_at: new Date().toISOString() }).eq("id", id);
+  if (error) throw error;
 }

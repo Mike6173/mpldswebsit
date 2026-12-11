@@ -1,6 +1,7 @@
 import { requireClient } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
 import { AddDomainForm } from "@/components/app/portal/add-domain";
+import { PendingDomains } from "@/components/app/portal/pending-domains";
 
 export const metadata = { title: "Your websites" };
 
@@ -25,6 +26,7 @@ export default async function PortalDomains() {
       <div className="mt-8">
         <AddDomainForm />
       </div>
+      <PendingDomains />
     </div>
   );
 }

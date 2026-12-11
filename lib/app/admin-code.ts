@@ -13,6 +13,9 @@ import { adminCodeEmail } from "@/lib/app/email/templates";
 const TTL_MS = 10 * 60 * 1000;
 const MAX_TRIES = 5;
 const RESEND_AFTER_MS = 30 * 1000;
+/** Codes per login session, and new login sessions with a code per hour */
+const MAX_SENDS = 4;
+const MAX_SESSIONS_PER_HOUR = 5;
 
 const hash = (code: string, sessionId: string) => createHash("sha256").update(`${sessionId}:${code}`).digest("hex");
 
@@ -32,13 +35,23 @@ export async function adminCodeOk(): Promise<boolean> {
 }
 
 /** Email a fresh code. Caller must have checked the person is a signed-in admin. */
-export async function sendAdminCode(): Promise<"sent" | "wait" | "error"> {
+export async function sendAdminCode(): Promise<"sent" | "wait" | "limit" | "error"> {
   const s = await currentSession();
   if (!s) return "error";
   const db = supabaseAdmin();
-  const { data: existing } = await db.from("admin_login_codes").select("created_at, verified_at").eq("session_id", s.sessionId).maybeSingle();
+  const { data: existing } = await db.from("admin_login_codes").select("created_at, verified_at, sends").eq("session_id", s.sessionId).maybeSingle();
   if (existing?.verified_at) return "sent";
   if (existing && Date.now() - new Date(existing.created_at).getTime() < RESEND_AFTER_MS) return "wait";
+  // Caps on guessing: a few codes per session, a few sessions per hour
+  if (existing && existing.sends >= MAX_SENDS) return "limit";
+  if (!existing) {
+    const { count } = await db
+      .from("admin_login_codes")
+      .select("session_id", { count: "exact", head: true })
+      .eq("user_id", s.userId)
+      .gte("created_at", new Date(Date.now() - 60 * 60 * 1000).toISOString());
+    if ((count ?? 0) >= MAX_SESSIONS_PER_HOUR) return "limit";
+  }
 
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   const { error } = await db.from("admin_login_codes").upsert({
@@ -47,6 +60,7 @@ export async function sendAdminCode(): Promise<"sent" | "wait" | "error"> {
     code_hash: hash(code, s.sessionId),
     expires_at: new Date(Date.now() + TTL_MS).toISOString(),
     attempts: 0,
+    sends: (existing?.sends ?? 0) + 1,
     verified_at: null,
     created_at: new Date().toISOString(),
   });

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AdminTopbar } from "@/components/app/admin/topbar";
+import { PageHeader, Panel } from "@/components/app/admin/crm";
 import { NewProfileForm } from "@/components/app/admin/client-forms";
 import { requireAdmin } from "@/lib/app/auth";
 
@@ -9,18 +9,22 @@ export default async function NewClientPage() {
   await requireAdmin();
   return (
     <div>
-      <AdminTopbar title="New client profile">
-        <Link href="/admin" className="text-[13px] text-ink-3 hover:text-ink">
-          Home
+      <p className="mb-2 text-[13px]">
+        <Link href="/admin/clients" className="text-st-new hover:underline">
+          Clients
         </Link>
-      </AdminTopbar>
-      <p className="mt-4 max-w-xl text-ink-2">
-        One profile per website. After you create it, add the email of whoever should see it. If someone owns two businesses, add their
-        email to both profiles and they can switch between them.
       </p>
-      <div className="mt-6">
-        <NewProfileForm />
-      </div>
+      <PageHeader title="New client" />
+      <Panel className="max-w-xl">
+        <p className="text-ink-2">
+          One profile per website. After you create it, add the email of whoever
+          should see it. If someone owns two businesses, add their email to both
+          profiles and they can switch between them.
+        </p>
+        <div className="mt-5">
+          <NewProfileForm />
+        </div>
+      </Panel>
     </div>
   );
 }

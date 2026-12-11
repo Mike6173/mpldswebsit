@@ -2,7 +2,7 @@ import Link from "next/link";
 import { io } from "next/cache";
 import { DeleteForm, Label, SectionTitle, SubmitButton, field, td } from "@/components/app/admin/kit";
 import { SearchSummaryBlock } from "@/components/app/search/summary";
-import { addTask, addWork, deleteTask, deleteWork, setTaskStatus } from "@/app/actions/admin";
+import { addWork, deleteWork } from "@/app/actions/admin";
 import { list } from "@/lib/app/data/store";
 import { getSearchSummary } from "@/lib/app/data/search";
 import { listTickets } from "@/lib/app/data/tickets";
@@ -45,7 +45,7 @@ export async function OverviewTab({ viewer, client }: TabProps) {
 
   const attention: { text: string; href: string; tone?: "bad" | "warn" }[] = [
     ...openTickets.map((t) => ({ text: `Request: ${t.title}`, href: `/admin/tickets/${t.id}`, tone: t.status === "open" ? ("warn" as const) : undefined })),
-    ...tasks.filter((t) => t.due_date && t.due_date < today).map((t) => ({ text: `Overdue: ${t.title}`, href: "#tasks", tone: "bad" as const })),
+    ...tasks.filter((t) => t.due_date && t.due_date < today).map((t) => ({ text: `Overdue: ${t.title}`, href: clientHref(client.slug) + "#tasks", tone: "bad" as const })),
     ...badReviews.map((r) => ({ text: `${r.rating}-star review from ${r.author ?? "someone"} has no reply`, href: clientHref(client.slug, "local"), tone: "bad" as const })),
     ...(client.status === "active" && now.getDate() >= 3 && reports.length === 0 ? [{ text: `No ${monthLabel(lastMonthKey)} report yet`, href: clientHref(client.slug, "reports") }] : []),
   ];
@@ -79,50 +79,6 @@ export async function OverviewTab({ viewer, client }: TabProps) {
           </p>
         )}
       </div>
-
-      <div id="tasks">
-        <SectionTitle note={tasks.length ? `${tasks.length} open` : undefined}>To do</SectionTitle>
-      </div>
-      <form action={addTask} className="grid max-w-3xl gap-2 py-3 sm:grid-cols-[1fr_110px_140px_auto] sm:items-end">
-        <input type="hidden" name="client_id" value={client.id} />
-        <Label text="New task">
-          <input name="title" required maxLength={200} className={field} />
-        </Label>
-        <Label text="Priority">
-          <select name="priority" defaultValue="normal" className={field}>
-            <option value="urgent">Urgent</option>
-            <option value="high">High</option>
-            <option value="normal">Normal</option>
-            <option value="low">Low</option>
-          </select>
-        </Label>
-        <Label text="Due">
-          <input type="date" name="due_date" className={field} />
-        </Label>
-        <SubmitButton>Add</SubmitButton>
-      </form>
-      {tasks.length > 0 && (
-        <ul className="max-w-3xl">
-          {tasks.map((t) => {
-            const late = t.due_date && t.due_date < today;
-            return (
-              <li key={t.id} className="flex items-center gap-3 border-b border-line py-2 text-[13px]">
-                <form action={setTaskStatus}>
-                  <input type="hidden" name="id" value={t.id} />
-                  <input type="hidden" name="status" value="done" />
-                  <button type="submit" aria-label={`Mark "${t.title}" done`} className="block size-4 rounded-full border border-ink/30 hover:border-ink" />
-                </form>
-                <span className="flex-1">
-                  {t.title}
-                  {t.priority === "urgent" || t.priority === "high" ? <span className={cn("ml-2 capitalize", t.priority === "urgent" ? "text-bad" : "text-warn")}>{t.priority}</span> : null}
-                </span>
-                <span className={cn("tnum", late ? "font-medium text-bad" : "text-ink-3")}>{t.due_date ? `${fmtDay(`${t.due_date}T12:00:00`)}${late ? ", late" : ""}` : ""}</span>
-                <DeleteForm action={deleteTask} fields={{ id: t.id }} what="this task" />
-              </li>
-            );
-          })}
-        </ul>
-      )}
 
       <SectionTitle note="Visible entries show on the client's Work tab and in their monthly report">Work log</SectionTitle>
       <form action={addWork} className="grid max-w-4xl gap-2 border-b border-line py-3 sm:grid-cols-[130px_1fr_190px]">

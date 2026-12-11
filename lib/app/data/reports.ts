@@ -3,7 +3,7 @@ import { isDemoMode } from "@/lib/app/env";
 import { listClients } from "@/lib/app/data";
 import { list } from "@/lib/app/data/store";
 import type { Viewer } from "@/lib/app/data/types";
-import { fmtInt, fmtMoney, pctChange } from "@/lib/app/format";
+import { fmtInt, fmtMoney, nyMonthRange, pctChange } from "@/lib/app/format";
 
 // Numbers for one client and one calendar month, used by report drafts, the report
 // page and the admin home. Reads through RLS, so clients only get their own.
@@ -56,13 +56,14 @@ async function searchFor(viewer: Viewer, clientId: string, from: string, to: str
 export async function monthNumbers(viewer: Viewer, clientId: string, month: string): Promise<MonthNumbers> {
   const to = monthEnd(month);
   const pm = prevMonth(month);
+  const r = nyMonthRange(month); // leads and reviews are timestamps: cut the month in New York time
   const [cur, prev, leads, reviews, work] = await Promise.all([
     searchFor(viewer, clientId, month, to),
     searchFor(viewer, clientId, pm, monthEnd(pm)),
     list<{ type: string; status: string; job_value: number | null }>(viewer, "leads", {
-      filters: [["client_id", "eq", clientId], ["occurred_at", "gte", month], ["occurred_at", "lte", `${to}T23:59:59Z`]],
+      filters: [["client_id", "eq", clientId], ["occurred_at", "gte", r.from], ["occurred_at", "lt", r.to]],
     }),
-    list<{ rating: number }>(viewer, "reviews", { filters: [["client_id", "eq", clientId], ["created_at", "gte", month], ["created_at", "lte", `${to}T23:59:59Z`]] }),
+    list<{ rating: number }>(viewer, "reviews", { filters: [["client_id", "eq", clientId], ["created_at", "gte", r.from], ["created_at", "lt", r.to]] }),
     list<{ title: string; description_client: string | null; visible_to_client: boolean }>(viewer, "work_log", {
       filters: [["client_id", "eq", clientId], ["date", "gte", month], ["date", "lte", to]],
       order: ["date", "asc"],

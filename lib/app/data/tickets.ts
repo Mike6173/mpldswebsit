@@ -99,8 +99,13 @@ export async function addTicketMessage(viewer: Viewer, ticketId: string, body: s
       internal,
       created_at: new Date().toISOString(),
     });
+    // Same as the ticket_messages_move_status trigger in Supabase
     const t = d.tickets.find((x) => x.id === ticketId);
-    if (t) t.updated_at = new Date().toISOString();
+    if (t && !internal) {
+      t.updated_at = new Date().toISOString();
+      if (viewer.role !== "admin" && t.status === "waiting_on_client") t.status = "in_progress";
+      if (viewer.role !== "admin" && t.status === "done") t.status = "open";
+    }
     return;
   }
   const sb = await supabaseServer();

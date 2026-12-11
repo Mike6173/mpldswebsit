@@ -26,22 +26,34 @@ function useResetOnSuccess(state: TicketFormState, pending: boolean) {
   return ref;
 }
 
-export function NewRequestForm() {
+export function NewRequestForm({ today }: { today: string }) {
   const [state, action, pending] = useActionState(createRequest, {});
+  const v = state.values ?? {};
   return (
-    <form action={action} className="grid gap-5">
-      <Field id="title" name="title" label="What do you need?" required maxLength={140} placeholder="Update my hours on the website" />
+    // key: remount with the values they typed after an error, since React clears the form
+    <form key={JSON.stringify(v)} action={action} className="grid gap-5">
+      <Field id="title" name="title" label="What do you need?" required minLength={3} maxLength={140} defaultValue={v.title} placeholder="Update my hours on the website" />
       <TextArea
         id="body"
         name="body"
         label="Details"
         rows={5}
         maxLength={5000}
+        defaultValue={v.body}
         hint="Links, wording, anything that helps. Optional."
       />
-      <Field id="due_date" name="due_date" type="date" label="Need it by" hint="Optional. I get a reminder each day for the last 3 days before this date." className="max-w-[220px]" />
+      <Field
+        id="due_date"
+        name="due_date"
+        type="date"
+        min={today}
+        defaultValue={v.due_date}
+        label="Need it by"
+        hint="Optional. I get a reminder each day for the last 3 days before this date."
+        className="max-w-[220px]"
+      />
       <label className="flex items-start gap-3 text-[15px] text-ink-2">
-        <input type="checkbox" name="urgent" className="mt-1 size-4 accent-ink" />
+        <input type="checkbox" name="urgent" defaultChecked={v.urgent === "on"} className="mt-1 size-4 accent-ink" />
         <span>
           This is urgent
           <span className="block text-[13px] text-ink-3">Like the site is down or a phone number is wrong.</span>

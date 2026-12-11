@@ -1,21 +1,19 @@
 "use server";
 
-import { headers } from "next/headers";
+import { siteOrigin } from "@/lib/app/password-link";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin, requireClient } from "@/lib/app/auth";
 import { getPortalClient } from "@/lib/app/data";
 import { addTicketMessage, createTicket, getTicket, setTicketStatus, ticketRecipients, STATUSES } from "@/lib/app/data/tickets";
+import { nyToday } from "@/lib/app/format";
 import { MIKE_EMAIL, sendEmail, type Email } from "@/lib/app/email/send";
 import { ticketDoneEmail, ticketForMikeEmail, ticketReceivedEmail, ticketReplyEmail } from "@/lib/app/email/templates";
 
-export type TicketFormState = { error?: string };
+export type TicketFormState = { error?: string; values?: Record<string, string> };
 
-async function origin() {
-  const h = await headers();
-  return h.get("origin") ?? `https://${h.get("host")}`;
-}
+const origin = siteOrigin;
 
 /** Emails never block or undo the save. Failures are logged by sendEmail. */
 async function sendAll(emails: Email[]) {
@@ -26,7 +24,7 @@ const requestSchema = z.object({
   title: z.string().trim().min(3, "Give it a short title.").max(140, "Keep the title under 140 characters."),
   body: z.string().trim().max(5000, "That's a lot. Keep it under 5,000 characters."),
   urgent: z.boolean(),
-  due_date: z.union([z.literal(""), z.iso.date("Pick a real date.")]),
+  due_date: z.union([z.literal(""), z.iso.date("Pick a real date.")]).refine((d) => !d || d >= nyToday(), "Pick today or a later date."),
 });
 
 /** Client: send a new request */
@@ -38,9 +36,11 @@ export async function createRequest(_: TicketFormState, form: FormData): Promise
     urgent: form.get("urgent") === "on",
     due_date: form.get("due_date") ?? "",
   });
-  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  // Sent back with any error so the form keeps what they typed
+  const values = { title: String(form.get("title") ?? ""), body: String(form.get("body") ?? ""), due_date: String(form.get("due_date") ?? ""), urgent: form.get("urgent") === "on" ? "on" : "" };
+  if (!parsed.success) return { error: parsed.error.issues[0].message, values };
   const client = await getPortalClient(viewer);
-  if (!client) return { error: "Your account isn't linked to a business yet. Call or text Mike." };
+  if (!client) return { error: "Your account isn't linked to a business yet. Call or text Mike.", values };
 
   let id: string;
   try {
@@ -56,7 +56,7 @@ export async function createRequest(_: TicketFormState, form: FormData): Promise
     ]);
   } catch (e) {
     console.error("[tickets] create failed", e);
-    return { error: "That didn't save. Try again, or call or text Mike." };
+    return { error: "That didn't save. Try again, or call or text Mike.", values };
   }
   revalidatePath("/portal/requests");
   redirect(`/portal/requests/${id}?sent=1`);

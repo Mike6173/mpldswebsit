@@ -33,11 +33,25 @@ export interface DemoClientUser {
   email: string;
 }
 
+export interface DemoDomainRequest {
+  id: string;
+  user_id: string;
+  domain: string;
+  first_name: string | null;
+  full_name: string | null;
+  email: string | null;
+  status: "pending" | "approved" | "declined";
+  client_id: string | null;
+  created_at: string;
+  decided_at: string | null;
+}
+
 export interface SeedData {
   anchor: string;
   clients: Client[];
   clientsPrivate: ClientPrivate[];
   clientUsers: DemoClientUser[];
+  domainRequests: DemoDomainRequest[];
   sites: Site[];
   gsc: GscDaily[];
   leads: Lead[];
@@ -423,6 +437,7 @@ export function generateSeed(anchorDate: Date = new Date()): SeedData {
     clients: [],
     clientsPrivate: [],
     clientUsers: [],
+    domainRequests: [],
     sites: [],
     gsc: [],
     leads: [],

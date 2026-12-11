@@ -12,7 +12,7 @@ export async function siteOrigin() {
 }
 
 /** One-hour set-password link for an existing login. Only call after checking who asked. */
-export async function makePasswordLink(email: string, kind: "welcome" | "reset"): Promise<string | null> {
+export async function makePasswordLink(email: string, kind: "welcome" | "reset" | "create"): Promise<string | null> {
   if (isDemoMode()) return `${await siteOrigin()}/auth/set-password?token_hash=demo&kind=${kind}`;
   const { data, error } = await supabaseAdmin().auth.admin.generateLink({ type: "recovery", email });
   if (error || !data.properties?.hashed_token) return null;

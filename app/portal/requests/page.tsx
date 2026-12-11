@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fmtNeedBy } from "@/lib/app/format";
 import { NewRequestForm } from "@/components/app/tickets/forms";
 import { StatusText } from "@/components/app/tickets/thread";
 import { requireClient } from "@/lib/app/auth";
@@ -69,6 +70,7 @@ function RequestList({ title, items }: { title: string; items: Awaited<ReturnTyp
               <span className="mt-1 flex flex-wrap gap-x-4 text-[14px] text-ink-3">
                 <StatusText status={t.status} label={STATUS_LABEL[t.status]} />
                 <span>Sent {fmtDay(t.created_at)}</span>
+                {t.due_date && t.status !== "done" && <span>{fmtNeedBy(t.due_date)}</span>}
               </span>
             </Link>
           </li>

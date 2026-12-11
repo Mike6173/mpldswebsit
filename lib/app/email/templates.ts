@@ -74,11 +74,41 @@ ${button(o.link, "Choose a new password")}
   return { subject, html, text };
 }
 
+/** Someone used "Create account" on the login page */
+export function createAccountEmail(o: { link: string }) {
+  const subject = "Create your MPL Digital Services password";
+  const html = layout({
+    preview: "One step left: pick a password for your client portal.",
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Create your password</p>
+<p style="margin:0;color:${C.ink2};">Thanks for signing up for the MPL Digital Services client portal. Pick a password and you can sign in. This button works for 1 hour.</p>
+${button(o.link, "Create my password")}
+<p style="margin:0;font-size:14px;color:${C.ink3};">Didn't sign up? Ignore this email and nothing happens.</p>`,
+  });
+  const text = `Create your password for the MPL Digital Services client portal (works for 1 hour):\n\n${o.link}\n\nDidn't sign up? Ignore this email and nothing happens.`;
+  return { subject, html, text };
+}
+
+/** To Mike when a client adds a domain in the portal */
+export function domainAddedEmail(o: { who: string; domain: string; existing: boolean; link: string }) {
+  const subject = o.existing ? `${o.who} asked for access to ${o.domain}` : `${o.who} added ${o.domain}`;
+  const html = layout({
+    preview: subject,
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">${esc(subject)}</p>
+<p style="margin:0;color:${C.ink2};">${
+      o.existing
+        ? "That site already has a profile, so they don't see it yet. If they should, add their email under Settings on that profile."
+        : "It's a new prospect profile with their login on it. Link its Search Console site in Settings so their numbers show up."
+    }</p>
+${button(o.link, "Open in admin")}`,
+  });
+  return { subject, html, text: `${subject}\n\n${o.link}` };
+}
+
 export { esc as escapeHtml, layout as emailLayout, button as emailButton };
 
 // Ticket emails ---------------------------------------------------------------
 
-type T = { title: string; body?: string | null; priority?: string };
+type T = { title: string; body?: string | null; priority?: string; due_date?: string | null };
 
 const quote = (text: string) =>
   `<div style="margin:16px 0;padding:2px 0 2px 16px;border-left:3px solid ${C.line};color:${C.ink2};white-space:pre-wrap;">${esc(text)}</div>`;
@@ -140,7 +170,7 @@ export function ticketForMikeEmail(o: { kind: "new" | "reply"; clientName: strin
   const html = layout({
     preview: message.slice(0, 120),
     body: `${heading(o.kind === "new" ? `New request from ${o.clientName}` : `${o.clientName} replied`)}
-${para(`${esc(o.who)}${urgent ? ", marked urgent" : ""}`)}
+${para(`${esc(o.who)}${urgent ? ", marked urgent" : ""}${o.ticket.due_date ? `, needs it by ${esc(o.ticket.due_date)}` : ""}`)}
 ${quote(message)}
 ${button(o.link, "Open in admin")}`,
   });
@@ -173,5 +203,17 @@ ${button(o.link, "Read the report")}
 ${para("Questions about anything in it? Just reply to this email.", C.ink3)}`,
   });
   const text = `Hi ${o.firstName}, your ${o.monthName} report for ${o.clientName} is ready: ${o.link}\n\nQuestions? Just reply.\n\nMike`;
+  return { subject, html, text };
+}
+
+/** To Mike, once a day: open requests due in the next 3 days (or today) */
+export function requestsDueEmail(o: { items: { clientName: string; title: string; daysLeft: number; link: string }[] }) {
+  const when = (d: number) => (d === 0 ? "due today" : d === 1 ? "due tomorrow" : `due in ${d} days`);
+  const subject = o.items.length === 1 ? `Request ${when(o.items[0].daysLeft)}: ${o.items[0].clientName}` : `${o.items.length} client requests due soon`;
+  const list = o.items
+    .map((i) => `<p style="margin:0 0 12px;"><a href="${i.link}" style="color:${C.ink};font-weight:600;">${esc(i.clientName)}: ${esc(i.title)}</a><br><span style="color:${C.ink3};">${when(i.daysLeft)}</span></p>`)
+    .join("");
+  const html = layout({ preview: subject, body: `${heading("Requests coming due")}${list}` });
+  const text = `${subject}\n\n${o.items.map((i) => `${i.clientName}: ${i.title} (${when(i.daysLeft)})\n${i.link}`).join("\n\n")}`;
   return { subject, html, text };
 }

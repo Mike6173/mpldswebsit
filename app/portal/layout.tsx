@@ -13,18 +13,10 @@ export const metadata = { title: { default: "Client portal", template: "%s | MPL
 async function PreparedFor() {
   const viewer = await requireClient();
   const [client, all] = await Promise.all([getPortalClient(viewer), listClients(viewer)]);
-  if (!client) return null;
   return (
     <>
-      {all.length > 1 ? (
-        <ProfileSwitcher current={client.id} options={all.map((c) => ({ id: c.id, name: c.name }))} />
-      ) : (
-        <p className="hidden text-right text-[13px] leading-tight text-ink-3 lg:block">
-          Prepared for
-          <span className="block font-medium text-ink-2">{client.name}</span>
-        </p>
-      )}
-      {client.logo_url && (
+      <ProfileSwitcher current={client?.id ?? null} options={all.map((c) => ({ id: c.id, name: c.name }))} />
+      {client?.logo_url && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={client.logo_url} alt={`${client.name} logo`} className="h-8 w-auto" />
       )}

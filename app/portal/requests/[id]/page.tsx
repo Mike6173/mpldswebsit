@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fmtNeedBy } from "@/lib/app/format";
 import { notFound } from "next/navigation";
 import { ClientReplyForm } from "@/components/app/tickets/forms";
 import { StatusText, Thread } from "@/components/app/tickets/thread";
@@ -36,6 +37,7 @@ export default async function RequestPage({
         <StatusText status={ticket.status} label={STATUS_LABEL[ticket.status]} />
         <span>Sent {fmtWhen(ticket.created_at)}</span>
         {ticket.priority === "urgent" && <span className="font-medium text-bad">Urgent</span>}
+        {ticket.due_date && <span>{fmtNeedBy(ticket.due_date)}</span>}
       </p>
 
       {ticket.body && <p className="mt-8 whitespace-pre-wrap text-lg leading-relaxed text-ink-2">{ticket.body}</p>}

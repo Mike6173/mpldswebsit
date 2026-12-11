@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/app/auth/shell";
-import { ForgotPasswordForm, SignInForm } from "@/components/app/auth/forms";
+import { CreateAccountForm, ForgotPasswordForm, SignInForm } from "@/components/app/auth/forms";
 import { Button } from "@/components/app/ui/button";
 import { demoSignIn } from "@/app/actions/auth";
 import { getViewer } from "@/lib/app/auth";
@@ -11,7 +11,7 @@ import { demoData } from "@/lib/app/demo";
 
 export const metadata = { title: "Client login", robots: { index: false, follow: false } };
 
-type Search = Promise<{ forgot?: string }>;
+type Search = Promise<{ forgot?: string; create?: string }>;
 
 export default function LoginPage({ searchParams }: { searchParams: Search }) {
   return (
@@ -26,7 +26,23 @@ const link = "text-ink-2 underline underline-offset-4 hover:text-ink";
 async function Login({ searchParams }: { searchParams: Search }) {
   const viewer = await getViewer();
   if (viewer) redirect(viewer.role === "admin" ? "/admin" : "/portal");
-  const { forgot } = await searchParams;
+  const { forgot, create } = await searchParams;
+
+  if (create) {
+    return (
+      <AuthShell
+        title="Create account"
+        footer={
+          <Link href="/login" className={link}>
+            Back to sign in
+          </Link>
+        }
+      >
+        <p className="mb-8 text-[17px] leading-relaxed text-ink-2">Enter your email. The portal will send you a link to create your password.</p>
+        <CreateAccountForm />
+      </AuthShell>
+    );
+  }
 
   if (forgot) {
     return (
@@ -51,6 +67,12 @@ async function Login({ searchParams }: { searchParams: Search }) {
       <p className="mt-6 text-[15px]">
         <Link href="/login?forgot=1" className={link}>
           Forgot your password?
+        </Link>
+      </p>
+      <p className="mt-3 text-[15px] text-ink-3">
+        New here?{" "}
+        <Link href="/login?create=1" className={link}>
+          Create account
         </Link>
       </p>
       {seed && <DemoAccounts seed={seed} />}

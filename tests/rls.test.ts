@@ -143,6 +143,22 @@ describe("client isolation", () => {
     });
   });
 
+  it("a client can add a new domain but never claim one that already has a profile", async () => {
+    await asUser(db, BOB, async () => {
+      const taken = await db.query<{ r: { status: string } }>("select public.client_add_domain('https://www.a.example.com/about') as r");
+      expect(taken.rows[0].r.status).toBe("exists");
+      expect(await count(`select 1 from public.clients where id = '${A}'`)).toBe(0);
+      const added = await db.query<{ r: { status: string } }>("select public.client_add_domain('bobsnewsite.com') as r");
+      expect(added.rows[0].r.status).toBe("added");
+      expect(await count("select 1 from public.clients where website_url = 'https://bobsnewsite.com' and status = 'prospect'")).toBe(1);
+      const bad = await db.query<{ r: { status: string } }>("select public.client_add_domain('not a domain') as r");
+      expect(bad.rows[0].r.status).toBe("invalid");
+    });
+    await asUser(db, ALICE, async () => {
+      expect(await count("select 1 from public.clients where website_url = 'https://bobsnewsite.com'")).toBe(0);
+    });
+  });
+
   it("logged-out users get nothing", async () => {
     await db.exec("set role anon");
     try {
@@ -156,7 +172,7 @@ describe("client isolation", () => {
 describe("admin", () => {
   it("an admin sees every client and the private fields", async () => {
     await asUser(db, ADMIN, async () => {
-      expect(await count("select 1 from public.clients")).toBe(2);
+      expect(await count("select 1 from public.clients")).toBe(3); // A, B and the domain Bob added
       expect(await count("select 1 from public.clients_private")).toBe(2);
       expect(await count("select 1 from public.ticket_messages where internal")).toBe(1);
       expect(await count("select 1 from public.invoices_revenue")).toBe(1);

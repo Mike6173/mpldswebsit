@@ -106,6 +106,8 @@ export interface Ticket {
   priority: "normal" | "urgent";
   status: TicketStatus;
   category: string | null;
+  /** "Need it by" date the client picked, YYYY-MM-DD */
+  due_date: string | null;
   created_at: string;
   updated_at: string;
 }

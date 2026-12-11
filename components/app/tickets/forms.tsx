@@ -39,6 +39,7 @@ export function NewRequestForm() {
         maxLength={5000}
         hint="Links, wording, anything that helps. Optional."
       />
+      <Field id="due_date" name="due_date" type="date" label="Need it by" hint="Optional. I get a reminder each day for the last 3 days before this date." className="max-w-[220px]" />
       <label className="flex items-start gap-3 text-[15px] text-ink-2">
         <input type="checkbox" name="urgent" className="mt-1 size-4 accent-ink" />
         <span>

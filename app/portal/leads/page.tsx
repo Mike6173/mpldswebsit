@@ -5,7 +5,7 @@ import { requireClient } from "@/lib/app/auth";
 import { getPortalClient } from "@/lib/app/data";
 import { list } from "@/lib/app/data/store";
 import type { Lead } from "@/lib/app/data/types";
-import { fmtInt, fmtMoney, fmtWhen } from "@/lib/app/format";
+import { fmtInt, fmtWhen } from "@/lib/app/format";
 
 export const metadata = { title: "Leads" };
 
@@ -18,20 +18,15 @@ export default async function PortalLeads() {
   if (!client) return <NoProfile name={viewer.firstName} />;
   await io();
   const now = new Date().getTime();
-  const since = new Date(now - 90 * 86400000).toISOString();
+  const since = new Date(now - 30 * 86400000).toISOString();
   const leads = await list<Lead>(viewer, "leads", { filters: [["client_id", "eq", client.id], ["occurred_at", "gte", since]], order: ["occurred_at", "desc"] });
-  const days30 = new Date(now - 30 * 86400000).toISOString();
-  const recent = leads.filter((l) => l.occurred_at >= days30);
-  const bySource = new Map<string, number>();
-  for (const l of recent) bySource.set(l.source, (bySource.get(l.source) ?? 0) + 1);
-  const won = leads.filter((l) => l.status === "won").reduce((t, l) => t + Number(l.job_value ?? 0), 0);
 
   return (
     <div>
       <h1 className="anim-rise max-w-3xl text-[clamp(2rem,5vw,3.25rem)] text-balance">
-        {recent.length ? (
+        {leads.length ? (
           <>
-            {fmtInt(recent.length)} {recent.length === 1 ? "lead" : "leads"} in the last <span className="serif">30 days</span>.
+            {fmtInt(leads.length)} {leads.length === 1 ? "lead" : "leads"} in the last <span className="serif">30 days</span>.
           </>
         ) : (
           <>
@@ -39,27 +34,10 @@ export default async function PortalLeads() {
           </>
         )}
       </h1>
-      <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">Every call and form that came in, and where the person found you.</p>
-
-      {bySource.size > 0 && (
-        <section className="mt-12 border-t border-ink/15 pt-8">
-          <h2 className="text-[22px] font-semibold">Where they came from</h2>
-          <dl className="mt-4 max-w-xl border-t border-line">
-            {[...bySource]
-              .sort((a, b) => b[1] - a[1])
-              .map(([s, n]) => (
-                <div key={s} className="flex items-baseline justify-between border-b border-line py-3">
-                  <dt className="text-ink-2">{sourceLabel(s)}</dt>
-                  <dd className="tnum text-[20px] font-semibold">{n}</dd>
-                </div>
-              ))}
-          </dl>
-          {won > 0 && <p className="mt-3 text-ink-2">Jobs won from leads in the last 90 days: <span className="tnum font-semibold text-ink">{fmtMoney(won)}</span></p>}
-        </section>
-      )}
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">Every call and form that came in this month, and where the person found you.</p>
 
       <section className="mt-12 border-t border-ink/15 pt-8">
-        <h2 className="text-[22px] font-semibold">Last 90 days</h2>
+        <h2 className="text-[22px] font-semibold">Last 30 days</h2>
         {leads.length === 0 ? (
           <p className="mt-4 text-ink-2">No leads logged yet. They show up here as soon as they come in.</p>
         ) : (

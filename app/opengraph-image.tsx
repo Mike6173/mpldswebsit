@@ -11,7 +11,7 @@ export default function OgImage() {
         <div style={{ fontSize: 30, color: "#868b94", fontWeight: 600 }}>MPL Digital Services · Marlboro, NJ</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -3, lineHeight: 1.05 }}>Digital services</div>
-          <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -3, lineHeight: 1.05, color: "#4a4f58", fontStyle: "italic" }}>for small businesses.</div>
+          <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -3, lineHeight: 1.05, color: "#4a4f58", fontStyle: "italic" }}>for businesses.</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 32 }}>
           <span>Web design · Social media · AI automation</span>

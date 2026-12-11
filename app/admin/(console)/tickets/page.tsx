@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fmtNeedBy } from "@/lib/app/format";
 import { AdminTopbar } from "@/components/app/admin/topbar";
 import { StatusText } from "@/components/app/tickets/thread";
 import { requireAdmin } from "@/lib/app/auth";
@@ -63,6 +64,7 @@ export default async function TicketsPage({ searchParams }: { searchParams: Prom
                       {t.title}
                     </Link>
                     {t.priority === "urgent" && t.status !== "done" && <span className="ml-2 font-medium text-bad">Urgent</span>}
+                    {t.due_date && t.status !== "done" && <span className="ml-2 text-warn">{fmtNeedBy(t.due_date)}</span>}
                   </td>
                   <td className="py-2 pr-4 text-ink-2">
                     <Link href={`/admin/clients/${t.client_slug}`} className="hover:text-accent">

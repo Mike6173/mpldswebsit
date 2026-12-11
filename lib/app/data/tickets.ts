@@ -67,7 +67,7 @@ export async function getTicket(viewer: Viewer, id: string): Promise<{ ticket: T
 export async function createTicket(
   viewer: Viewer,
   clientId: string,
-  input: { title: string; body: string; priority: "normal" | "urgent" },
+  input: { title: string; body: string; priority: "normal" | "urgent"; due_date: string | null },
 ): Promise<Ticket> {
   if (!viewer.clientIds.includes(clientId)) throw new Error("This account can't open requests for that business");
   if (isDemoMode()) {

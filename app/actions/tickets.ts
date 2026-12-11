@@ -26,6 +26,7 @@ const requestSchema = z.object({
   title: z.string().trim().min(3, "Give it a short title.").max(140, "Keep the title under 140 characters."),
   body: z.string().trim().max(5000, "That's a lot. Keep it under 5,000 characters."),
   urgent: z.boolean(),
+  due_date: z.union([z.literal(""), z.iso.date("Pick a real date.")]),
 });
 
 /** Client: send a new request */
@@ -35,6 +36,7 @@ export async function createRequest(_: TicketFormState, form: FormData): Promise
     title: form.get("title") ?? "",
     body: form.get("body") ?? "",
     urgent: form.get("urgent") === "on",
+    due_date: form.get("due_date") ?? "",
   });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const client = await getPortalClient(viewer);
@@ -42,7 +44,7 @@ export async function createRequest(_: TicketFormState, form: FormData): Promise
 
   let id: string;
   try {
-    const t = await createTicket(viewer, client.id, { title: parsed.data.title, body: parsed.data.body, priority: parsed.data.urgent ? "urgent" : "normal" });
+    const t = await createTicket(viewer, client.id, { title: parsed.data.title, body: parsed.data.body, priority: parsed.data.urgent ? "urgent" : "normal", due_date: parsed.data.due_date || null });
     id = t.id;
     const base = await origin();
     await sendAll([

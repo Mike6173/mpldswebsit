@@ -197,3 +197,36 @@ export async function updateClientProfile(
   const { error } = await sb.from("clients").update(patch).eq("id", id);
   if (error) throw error;
 }
+
+export type AddDomainResult = { status: "added"; clientId: string; domain: string } | { status: "exists"; domain: string } | { status: "invalid" } | { status: "limit" };
+
+/**
+ * Portal: a client adds their own website. New domains get a prospect profile linked to them.
+ * A domain that already has a profile is never handed over; Mike gets asked instead.
+ * Checks live in the database function client_add_domain (security definer).
+ */
+export async function addOwnDomain(viewer: Viewer, raw: string): Promise<AddDomainResult> {
+  if (viewer.role !== "client") throw new Error("Clients only");
+  if (isDemoMode()) {
+    const site = normalizeUrl(raw);
+    if (!site || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(site.domain)) return { status: "invalid" };
+    const d = await demoData();
+    if (d.clientUsers.filter((u) => u.user_id === viewer.userId).length >= 10) return { status: "limit" };
+    if (d.sites.some((x) => x.domain.replace(/^www\./, "") === site.domain)) return { status: "exists", domain: site.domain };
+    const base = slugify(site.domain);
+    let slug = base;
+    for (let i = 2; d.clients.some((c) => c.slug === slug); i++) slug = `${base}-${i}`;
+    const id = randomUUID();
+    d.clients.push({ id, name: site.domain, slug, logo_url: null, website_url: `https://${site.domain}`, industry: null, service_area: [], gsc_property: null, gbp_location_id: null, status: "prospect", created_at: new Date().toISOString() });
+    d.sites.push({ id: randomUUID(), client_id: id, domain: site.domain, stack: "other", repo_url: null, hosting: null, lead_key: randomUUID().replace(/-/g, "") });
+    d.clientUsers.push({ user_id: viewer.userId, client_id: id, first_name: viewer.firstName, full_name: viewer.name, email: viewer.email });
+    return { status: "added", clientId: id, domain: site.domain };
+  }
+  const sb = await supabaseServer();
+  const { data, error } = await sb.rpc("client_add_domain", { p_domain: raw });
+  if (error) throw error;
+  const r = data as { status: string; client_id?: string; domain?: string };
+  if (r.status === "added") return { status: "added", clientId: r.client_id!, domain: r.domain! };
+  if (r.status === "exists") return { status: "exists", domain: r.domain! };
+  return r.status === "limit" ? { status: "limit" } : { status: "invalid" };
+}

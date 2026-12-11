@@ -734,6 +734,7 @@ export function generateSeed(anchorDate: Date = new Date()): SeedData {
       priority: t.priority,
       status: t.status,
       category: null,
+      due_date: null,
       created_at: created.toISOString(),
       updated_at: new Date(created.getTime() + 3 * 3600000).toISOString(),
     });

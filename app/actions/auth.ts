@@ -12,7 +12,7 @@ import { makePasswordLink } from "@/lib/app/password-link";
 import { supabaseServer } from "@/lib/app/supabase/server";
 import { supabaseAdmin } from "@/lib/app/supabase/admin";
 import { sendEmail } from "@/lib/app/email/send";
-import { resetPasswordEmail } from "@/lib/app/email/templates";
+import { createAccountEmail, resetPasswordEmail } from "@/lib/app/email/templates";
 
 export type FormState = { ok?: boolean; error?: string; message?: string };
 
@@ -86,6 +86,36 @@ export async function requestPasswordReset(_: FormState, form: FormData): Promis
 }
 
 /**
+ * "Create account" on the login page: just an email. We make the login with no password and
+ * email a link to create one. Same reply whether or not the email already has a login,
+ * so nobody can use this to find out who our clients are.
+ */
+export async function createAccount(_: FormState, form: FormData): Promise<FormState> {
+  if (String(form.get("website") ?? "")) return { ok: true, message: "" }; // spam trap
+  const parsed = emailSchema.safeParse(form.get("email"));
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const email = parsed.data.toLowerCase();
+  const sent = `Check your email. The portal sent a link to ${email} to create your password.`;
+  if (isDemoMode()) return { ok: true, message: sent };
+
+  const admin = supabaseAdmin();
+  const { data: profile } = await admin.from("profiles").select("user_id, role").ilike("email", email).maybeSingle();
+  if (profile?.role === "admin") return { ok: true, message: sent };
+  if (profile) {
+    // Already has a login: send a normal reset link instead
+    const link = await makePasswordLink(email, "reset");
+    if (link) await sendEmail({ to: email, ...resetPasswordEmail({ link }) });
+    return { ok: true, message: sent };
+  }
+  const { error } = await admin.auth.admin.createUser({ email, email_confirm: true });
+  if (error) return { error: "Couldn't create that account. Check the email and try again." };
+  const link = await makePasswordLink(email, "create");
+  const res = link ? await sendEmail({ to: email, ...createAccountEmail({ link }) }) : { ok: false };
+  if (!res.ok) return { error: "The account was made but the email didn't send. Use \"Forgot your password?\" to get a new link." };
+  return { ok: true, message: sent };
+}
+
+/**
  * Second half of a welcome or reset email. The emailed link only opens the form;
  * the token is used when they submit it, so email scanners that preview links can't burn it.
  */
@@ -93,7 +123,7 @@ export async function setPassword(_: FormState, form: FormData): Promise<FormSta
   const tokenHash = String(form.get("token_hash") ?? "");
   const parsed = passwordSchema.safeParse({ password: form.get("password"), confirm: form.get("confirm") });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
-  if (isDemoMode()) return { error: "Setting a password needs Supabase." };
+  if (isDemoMode()) return form.get("kind") === "create" ? { ok: true, message: "Your password is saved." } : { error: "Setting a password needs Supabase." };
 
   const sb = await supabaseServer();
   const { data, error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
@@ -102,6 +132,11 @@ export async function setPassword(_: FormState, form: FormData): Promise<FormSta
   }
   const { error: upd } = await sb.auth.updateUser({ password: parsed.data.password });
   if (upd) return { error: "Couldn't save that password. Try a longer one." };
+  if (form.get("kind") === "create") {
+    // New sign-ups go back to the login page and sign in with the new password
+    await sb.auth.signOut();
+    return { ok: true, message: "Your password is saved." };
+  }
   redirect(await homeFor(data.user.id));
 }
 

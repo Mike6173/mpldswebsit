@@ -33,7 +33,7 @@ export default async function PortalReviews() {
           </>
         )}
       </h1>
-      <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">New reviews on your Google listing and the replies I posted for you.</p>
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">New reviews on your Google listing.</p>
 
       {latest && (latest.calls || latest.direction_requests || latest.website_clicks) ? (
         <section className="mt-12 border-t border-ink/15 pt-8">
@@ -74,12 +74,6 @@ export default async function PortalReviews() {
                   <span className="tnum text-[14px] text-ink-3">{fmtDay(r.created_at)}</span>
                 </p>
                 {r.text && <p className="mt-2 leading-relaxed">{r.text}</p>}
-                {r.reply && (
-                  <p className="mt-3 border-l-2 border-line pl-4 text-[15px] text-ink-2">
-                    <span className="block text-[13px] text-ink-3">Your reply</span>
-                    {r.reply}
-                  </p>
-                )}
               </li>
             ))}
           </ul>

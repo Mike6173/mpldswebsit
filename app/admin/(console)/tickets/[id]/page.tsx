@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fmtNeedBy } from "@/lib/app/format";
 import { notFound } from "next/navigation";
 import { AdminTopbar } from "@/components/app/admin/topbar";
 import { AdminReplyForm, StatusSelect } from "@/components/app/tickets/forms";
@@ -30,6 +31,7 @@ export default async function AdminTicketPage({ params }: { params: Promise<{ id
           <h2 className="text-[20px] font-semibold">
             {ticket.title}
             {ticket.priority === "urgent" && <span className="ml-2 text-[14px] text-bad">Urgent</span>}
+            {ticket.due_date && <span className="ml-2 text-[14px] font-normal text-warn">{fmtNeedBy(ticket.due_date)}</span>}
           </h2>
           <p className="mt-1 text-[13px] text-ink-3">
             <Link href={`/admin/clients/${ticket.client_slug}`} className="text-ink-2 hover:text-accent">

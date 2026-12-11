@@ -11,7 +11,7 @@ import { SERVICE_PROJECTS, ECOMMERCE_PROJECTS, PLATFORMS, COUNTY } from "@/lib/s
 export const metadata: Metadata = {
   title: { absolute: "Web Design & Digital Services in Marlboro, NJ | MPLDS" },
   description:
-    "Mike Lopez builds websites, apps and social media for small businesses in Marlboro, NJ and Monmouth County, built to show up on Google. Call (732) 533-8578.",
+    "Mike Lopez builds websites, apps and social media for businesses in Marlboro, NJ and Monmouth County, built to show up on Google. Call (732) 533-8578.",
   alternates: { canonical: "/" },
 };
 
@@ -45,7 +45,7 @@ export default function HomePage() {
         <Wrap className="text-center">
           <p className="anim-rise text-[15px] text-ink-3">Mike Lopez · MPL Digital Services</p>
           <h1 className="mx-auto mt-5 max-w-5xl text-[clamp(3rem,9vw,7.5rem)]">
-            <RiseWords text="Digital services for small businesses." serifFrom={3} />
+            <RiseWords text="Digital services for businesses." serifFrom={3} />
           </h1>
           <div className="anim-rise" style={{ animationDelay: "0.35s" }}>
             <ul className="mx-auto mt-8 flex max-w-3xl flex-col items-center justify-center gap-x-3 gap-y-2 text-lg text-ink sm:flex-row sm:flex-wrap md:text-xl">

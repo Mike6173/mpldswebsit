@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { requestPasswordReset, resendAdminCode, setPassword, signIn, submitAdminCode, type FormState } from "@/app/actions/auth";
+import Link from "next/link";
+import { createAccount, requestPasswordReset, resendAdminCode, setPassword, signIn, submitAdminCode, type FormState } from "@/app/actions/auth";
 import { Button } from "@/components/app/ui/button";
 import { Field } from "@/components/app/ui/field";
 
@@ -48,11 +49,44 @@ export function ForgotPasswordForm() {
   );
 }
 
-export function SetPasswordForm({ tokenHash, label }: { tokenHash: string; label: string }) {
+export function CreateAccountForm() {
+  const [state, action, pending] = useActionState(createAccount, {});
+  if (state.ok)
+    return (
+      <p role="status" className="text-[17px] leading-relaxed text-ink-2">
+        {state.message || "Check your email for a link to create your password."}
+      </p>
+    );
+  return (
+    <form action={action} className="grid gap-5">
+      <Field id="email" name="email" type="email" label="Email" autoComplete="email" required autoCapitalize="none" autoFocus />
+      {/* spam trap, hidden from people */}
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <Button type="submit" size="lg" disabled={pending}>
+        {pending ? "Sending..." : "Continue"}
+      </Button>
+      <Status state={state} />
+    </form>
+  );
+}
+
+export function SetPasswordForm({ tokenHash, label, kind }: { tokenHash: string; label: string; kind?: string }) {
   const [state, action, pending] = useActionState(setPassword, {});
+  if (state.ok)
+    return (
+      <div className="grid gap-6">
+        <p role="status" className="text-[17px] text-good">
+          {state.message}
+        </p>
+        <Link href="/login" className="inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-[16px] font-medium text-white hover:bg-ink/85">
+          Take me back to sign in
+        </Link>
+      </div>
+    );
   return (
     <form action={action} className="grid gap-5">
       <input type="hidden" name="token_hash" value={tokenHash} />
+      {kind && <input type="hidden" name="kind" value={kind} />}
       <Field
         id="password"
         name="password"

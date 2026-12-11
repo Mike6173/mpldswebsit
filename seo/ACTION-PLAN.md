@@ -81,3 +81,23 @@ Rules for these pages:
 - Internal links: each town links to 6 nearby towns, its county hub, industry pages and guides. Each industry page links to the other industries, its web or social twin, and town pages.
 - Once Search Console has 3 to 4 weeks of data: rewrite titles on pages with impressions but no clicks, and add towns that show up in queries but don't have a page yet. Never delete a page that has impressions.
 - Ask Mike which client sites also got social media work from him. If any did, say so on that social media page.
+
+## 13-week forecast (set Dec 11, 2026, baseline in seo/gsc/2026-12-11/)
+
+Weekly numbers (last 7 days in Search Console) at each checkpoint. These are estimates from 2 weeks of data, not promises. Baseline week: 1,460 impressions, 1 click, 18 queries in the top 10.
+
+| Checkpoint | Case | Impressions a week | Clicks a week | Queries in top 10 |
+|---|---|---|---|---|
+| Jan 8, 2027 (week 4) | Conservative | 1,500 | 1 | 20 |
+| | Expected | 2,500 | 6 | 30 |
+| | Strong | 3,500 | 12 | 45 |
+| Feb 5, 2027 (week 8) | Conservative | 2,000 | 3 | 25 |
+| | Expected | 4,000 | 15 | 50 |
+| | Strong | 7,000 | 40 | 90 |
+| Mar 12, 2027 (week 13) | Conservative | 2,500 | 5 | 30 |
+| | Expected | 5,500 | 30 | 70 |
+| | Strong | 10,000 | 80 | 140 |
+
+Calls and quote requests from search by week 13 (total): conservative 0 to 1, expected 2 to 4, strong 6 or more. Strong needs the Google Business Profile verified, a few reviews and some links from client sites. About a third of impressions today come from the Google listing guide, which is national traffic and unlikely to turn into calls.
+
+Reports compare each week with the expected row (straight line between checkpoints) and say ahead, on track or behind.

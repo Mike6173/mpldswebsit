@@ -39,6 +39,7 @@ export const SERVICE_PROJECTS: Project[] = [
   { name: "Upgrade Services", url: "https://upgradeserve.com", image: "/work/upgrade.jpg", blurb: "Commercial window cleaning" },
   { name: "Gradiant Services", url: "https://gradiantserve.com", image: "/work/gradiant.jpg", blurb: "Painting, commercial & residential" },
   { name: "Global BMU", url: "https://globalbmu.com", image: "/work/globalbmu.jpg", blurb: "Facade access equipment" },
+  { name: "V&S Home Inspection", url: "https://www.vshomeinspectioninc.com", image: "/work/vshome.jpg", blurb: "Home inspections, Staten Island & NJ" },
 ];
 
 export const ECOMMERCE_PROJECTS: Project[] = [

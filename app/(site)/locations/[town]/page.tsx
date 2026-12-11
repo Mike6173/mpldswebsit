@@ -47,7 +47,10 @@ export default async function LocationPage({ params }: { params: Promise<{ town:
   const { notes, faq, nearby } = townDetails(t);
   const c = countyOf(t);
   const place = `${t.name}, ${STATE}`;
-  const guides = getMarkdownPosts().slice(0, 3);
+  // The guides town searchers ask about most (cost, choosing a designer, getting on Google)
+  const TOWN_GUIDES = ["how-much-does-a-small-business-website-cost", "how-to-choose-a-web-designer", "google-business-profile-setup"];
+  const posts = getMarkdownPosts();
+  const guides = TOWN_GUIDES.map((s) => posts.find((p) => p.slug === s)).filter((p) => p !== undefined);
   const idx = TOWNS.findIndex((x) => x.slug === town);
   const work = [ALL_PROJECTS[idx % ALL_PROJECTS.length], ALL_PROJECTS[(idx + 3) % ALL_PROJECTS.length]];
   const faqs = [

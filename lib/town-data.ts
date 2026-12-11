@@ -277,10 +277,22 @@ TOWNS.push(
     "Edison is home to Menlo Park, where Thomas Edison had his lab, and Menlo Park Mall, with Route 1 and Route 27 running through it.",
     "It's a big, busy market. Local businesses need fast sites and town pages to get found over the chains.",
     "Restaurants, shops, offices, medical practices and service businesses"),
-  town("new-brunswick-nj", "New Brunswick", MID,
-    "New Brunswick is home to Rutgers University and a downtown with the State Theatre and plenty of restaurants.",
-    "Restaurants and shops here serve students, workers and theater crowds. A fast mobile site with hours and menus is a must.",
-    "Restaurants, bars, shops, studios and professional offices"),
+  {
+    // Dec 6, 2026: "affordable web design new brunswick nj" (8 impressions at 18) lands on this
+    // page, so it got its own affordable wording, like Point Pleasant on Dec 5.
+    slug: "new-brunswick-nj",
+    name: "New Brunswick",
+    county: MID,
+    intro: [
+      "New Brunswick is the Middlesex County seat, on the Raritan River, with Rutgers University, Robert Wood Johnson University Hospital and a downtown built around the State Theatre and George Street Playhouse. Route 18, Route 27 and the train station on the Northeast Corridor line bring people in every day.",
+      "Restaurants, bars and shops here serve students, hospital staff, commuters and theater crowds, and the student crowd turns over every year. A fast mobile site with your hours, menu and a tap to call button keeps new customers finding you.",
+      "If you are watching your budget, you don't need a big agency. I build affordable websites for small businesses, my prices are public on the pricing page, and every plan is up for negotiation. Call (732) 533-8578 and tell me what you need.",
+    ],
+    fit: "Restaurants, bars, shops, studios and professional offices",
+    seoTitle: "Affordable Web Design in New Brunswick, NJ",
+    seoDescription:
+      "Affordable websites for New Brunswick small businesses by Mike Lopez in Marlboro. Public prices, open to negotiation. Call (732) 533-8578.",
+  },
   town("woodbridge-nj", "Woodbridge", MID,
     "Woodbridge is a large township with Woodbridge Center mall and Route 1 and 9, the Turnpike and the Parkway all nearby.",
     "With that much competition, local businesses need a fast site, town pages and a Google Business Profile that all match.",
@@ -306,10 +318,23 @@ TOWNS.push(
     "Brick sits on Barnegat Bay and the Metedeconk River, with Route 70 and Route 88 running through it.",
     "Shore and home service businesses here need a site that works on a phone and names the towns they cover.",
     "Marinas, contractors, home service businesses, shops and restaurants"),
-  town("point-pleasant-nj", "Point Pleasant", OCE,
-    "Point Pleasant and Point Pleasant Beach sit on the Manasquan Inlet, with Jenkinson's Boardwalk on the beach side.",
-    "Shore businesses here get a summer rush. A fast mobile site with hours, menus and bookings helps you catch it.",
-    "Restaurants, shops, rentals, fishing charters and home service businesses", ["Point Pleasant Beach"]),
+  {
+    // Dec 5, 2026: "affordable web design point pleasant nj" (15 impressions) was landing on
+    // /services/affordable-website-design instead of this page, so it got its own wording.
+    slug: "point-pleasant-nj",
+    name: "Point Pleasant",
+    county: OCE,
+    includes: ["Point Pleasant Beach"],
+    intro: [
+      "Point Pleasant and Point Pleasant Beach sit on the Manasquan Inlet, with Jenkinson's Boardwalk on the beach side, the Manasquan River to the north and the Point Pleasant Canal running down to Barnegat Bay. Route 88 and Route 35 carry most of the traffic in and out.",
+      "Shore businesses here get a summer rush and a quiet winter. A fast mobile site with your hours, menu, rentals or bookings helps you catch the busy months, and a page that says Point Pleasant and Point Pleasant Beach helps the year round crowd find you too.",
+      "If you are watching your budget, you don't need a big agency. I build affordable websites for small businesses, my prices are public on the pricing page, and every plan is up for negotiation. Call (732) 533-8578 and tell me what you need.",
+    ],
+    fit: "Restaurants, shops, rentals, marinas, fishing charters and home service businesses",
+    seoTitle: "Affordable Web Design in Point Pleasant, NJ",
+    seoDescription:
+      "Affordable websites for Point Pleasant and Point Pleasant Beach businesses by Mike Lopez in Marlboro. Public prices, open to negotiation. Call (732) 533-8578.",
+  },
 );
 
 export interface County {

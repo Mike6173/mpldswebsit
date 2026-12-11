@@ -3,6 +3,7 @@ title: "Social Media Automation for Small Businesses, Explained Simply"
 excerpt: "What social media automation is, what you can safely automate, what you shouldn't, and how a small business can post every week without thinking about it."
 category: Social Media
 date: 2026-11-26
+updated: 2026-12-10
 keyword: social media automation for small business
 service: /services/social-media
 faq:
@@ -41,10 +42,10 @@ You don't need all of these. Most small businesses need one scheduler and one de
 
 ## A simple weekly setup that works
 
-1. **Collect photos all week.** Finished jobs, behind the scenes, new products, your team.
-2. **Once a month, sit down for an hour.** Pick the best photos and write short captions in plain English.
-3. **Schedule everything** for the next few weeks, a couple of posts per week.
-4. **Check in for five minutes a day** to answer comments and messages.
+- **Collect photos all week.** Finished jobs, behind the scenes, new products, your team.
+- **Once a month, sit down for an hour.** Pick the best photos and write short captions in plain English.
+- **Schedule everything** for the next few weeks, a couple of posts per week.
+- **Check in for five minutes a day** to answer comments and messages.
 
 That's it. Your pages stay active, and you're not stuck on your phone every night.
 
@@ -56,6 +57,26 @@ That's it. Your pages stay active, and you're not stuck on your phone every nigh
 - A new product or service
 - A thank you to a local customer (with permission)
 - Something happening in your town
+
+## Using AI to write captions
+
+AI tools like ChatGPT or Claude are good at the part most owners hate: staring at a blank caption box. Give it the photo's story in one line ("finished a kitchen backsplash in Freehold, white subway tile, two days") and ask for three short captions in a friendly, plain tone. Pick one, fix anything that sounds off, and schedule it.
+
+A few rules keep it from sounding like a robot:
+
+- **Start from something real.** A real job, a real product, a real question a customer asked. AI is for the wording, not the facts.
+- **Cut the extras.** Delete the hashtag pile, the emoji strings and phrases nobody says out loud.
+- **Never let it invent things.** No made up reviews, prices, results or promises. If it adds a detail you didn't give it, take it out.
+
+Used this way, AI cuts most of the writing time, and your posts still sound like you.
+
+## Doing it yourself vs having it done
+
+**Doing it yourself** costs nothing but time. Meta Business Suite is free, Canva has a free plan, and the monthly routine above takes about an hour plus a few minutes a day for replies. This works well if you like taking photos and you'll actually block off the hour.
+
+**Having it done for you** makes sense when you know you won't keep up with it. You still send photos from your phone, but someone else writes, designs, schedules and keeps an eye on the accounts. My social media plan is $350 a month, listed on my [pricing page](/pricing), and like all my plans it's up for negotiation.
+
+There's also a middle option: I set up the tools, the templates and the routine once, show you how it works, and you run it from there. That falls under [business automation](/services/business-automation).
 
 ## Make social media point to your website
 

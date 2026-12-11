@@ -269,10 +269,22 @@ TOWNS.push(
     "South Amboy is a small city on Raritan Bay with its own NJ Transit station.",
     "Small businesses here do best with a simple site and a Google listing that match, so locals and commuters can find them.",
     "Shops, restaurants and home service businesses"),
-  town("monroe-township-nj", "Monroe Township", MID,
-    "Monroe Township in southern Middlesex County has a lot of active-adult communities and a growing number of local businesses.",
-    "Businesses serving Monroe residents need a site that's easy to read, easy to call from and clear about what they do.",
-    "Home service businesses, medical and wellness practices, and shops"),
+  {
+    // Dec 11, 2026: SEO searches ("seo company monroe township nj" and others, positions 10 to 15)
+    // land on this page, so it says what Mike does for SEO.
+    slug: "monroe-township-nj",
+    name: "Monroe Township",
+    county: MID,
+    intro: [
+      "Monroe Township is in southern Middlesex County, next to Jamesburg, with Route 33, Applegarth Road and Turnpike Exit 8A, large active adult communities like Rossmoor, Clearbrook and Concordia, and a growing number of local businesses.",
+      "Businesses serving Monroe residents need a site that's easy to read, easy to call from and clear about what they do. Bigger text, plain page names and a phone number you can tap go a long way.",
+      "Every website I build includes basic search engine optimization (SEO): page titles and descriptions that say what you do and where, a sitemap sent to Google, and a Google Business Profile that matches your site. If you already have a site and just want it to show up better locally, call (732) 533-8578 and we can start there.",
+    ],
+    fit: "Home service businesses, medical and wellness practices, consultants and shops",
+    seoTitle: "Web Design and SEO in Monroe Township, NJ",
+    seoDescription:
+      "Websites and local SEO for Monroe Township, NJ businesses by Mike Lopez in Marlboro. Public prices, open to negotiation. Call (732) 533-8578.",
+  },
   town("edison-nj", "Edison", MID,
     "Edison is home to Menlo Park, where Thomas Edison had his lab, and Menlo Park Mall, with Route 1 and Route 27 running through it.",
     "It's a big, busy market. Local businesses need fast sites and town pages to get found over the chains.",
@@ -293,10 +305,23 @@ TOWNS.push(
     seoDescription:
       "Affordable websites for New Brunswick small businesses by Mike Lopez in Marlboro. Public prices, open to negotiation. Call (732) 533-8578.",
   },
-  town("woodbridge-nj", "Woodbridge", MID,
-    "Woodbridge is a large township with Woodbridge Center mall and Route 1 and 9, the Turnpike and the Parkway all nearby.",
-    "With that much competition, local businesses need a fast site, town pages and a Google Business Profile that all match.",
-    "Shops, restaurants, auto businesses, offices and service businesses", ["Iselin", "Colonia", "Fords"]),
+  {
+    // Dec 11, 2026: "website designer woodbridge" and similar searches (positions 8 to 20) land
+    // here, so the page uses that wording and names more of the township.
+    slug: "woodbridge-nj",
+    name: "Woodbridge",
+    county: MID,
+    includes: ["Iselin", "Colonia", "Fords"],
+    intro: [
+      "Woodbridge is a large township with Woodbridge Center mall, Metropark station and the Oak Tree Road shops in Iselin, plus Colonia, Fords, Avenel and Port Reading, with Route 1 and 9, the Turnpike and the Parkway all nearby.",
+      "With that much competition, local businesses need a fast site, a page that names the section of town they work in and a Google Business Profile that all match.",
+      "If you are looking for a website designer in Woodbridge, you deal with me directly, not an account manager. I build new small business websites and redesign old ones, with basic SEO included. My prices are public on the pricing page and every plan is up for negotiation. Call (732) 533-8578.",
+    ],
+    fit: "Shops, restaurants, auto businesses, offices and service businesses",
+    seoTitle: "Website Designer in Woodbridge, NJ",
+    seoDescription:
+      "Website designer for Woodbridge, Iselin, Colonia and Fords businesses. Mike Lopez in Marlboro builds sites with SEO included. Call (732) 533-8578.",
+  },
   town("spotswood-nj", "Spotswood", MID,
     "Spotswood is a small borough between East Brunswick and Monroe Township.",
     "Small local businesses here do well with a simple, clear site and a matching Google listing.",

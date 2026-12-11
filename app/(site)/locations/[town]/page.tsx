@@ -151,6 +151,9 @@ export default async function LocationPage({ params }: { params: Promise<{ town:
                   <Link href={`/blog/${g.slug}`} className="block py-3 text-[17px] text-ink-2 hover:text-ink">{g.title}</Link>
                 </li>
               ))}
+              <li className="border-b border-ink/15">
+                <Link href="/pricing" className="block py-3 text-[17px] text-ink-2 hover:text-ink">Website prices</Link>
+              </li>
             </ul>
           </Reveal>
         </Wrap>

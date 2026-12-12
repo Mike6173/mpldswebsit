@@ -3,7 +3,7 @@ title: "How to Create a Business Listing on Google (Free)"
 excerpt: "How to get your business listed on Google for free: create and verify a Google Business Profile so you show up on Maps and local search."
 category: Getting Found on Google
 date: 2026-11-26
-updated: 2026-12-02
+updated: 2026-12-12
 keyword: how to set up google business profile
 service: /services/web-design
 faq:
@@ -24,6 +24,18 @@ If your business doesn't have one yet, this is the single biggest free step you 
 People call it a lot of names: a Google business listing, a Google local page, Google My Business, Google Maps listing. They all mean the same free Google Business Profile. Google renamed "Google My Business" to "Google Business Profile" a few years ago, but the setup is the same.
 
 Getting "listed on Google" can also mean showing up in the regular search results below the map. That part comes from having your own website that Google can read. The profile gets you on the map; a website gets you into the results and gives people a place to call you from.
+
+## How to add your business to Google Maps for free
+
+Adding a business to Google Maps and listing a business on Google are the same job. You do it once, for free, with a Google Business Profile. Here is the short version:
+
+- Go to business.google.com and sign in with a Google account.
+- Search for your business name. If it is already there, claim it. If not, choose to add it.
+- Enter the name, category, phone number, website and either your address or the towns you serve.
+- Verify. Google will ask for a postcard, a phone call, a text, an email or a short video, depending on what it offers your business.
+- Once verified, your business can show on Google Maps. It can take a few days to appear.
+
+You never pay Google for any of this. If someone calls or emails saying you must pay to appear on Maps, it is not Google.
 
 ## Before you start
 

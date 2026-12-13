@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { io } from "next/cache";
-import { PageHeader, Panel, StatCard, crmButton, crmTable } from "@/components/app/admin/crm";
+import { Panel, crmButton, crmTable } from "@/components/app/admin/crm";
 import { ClientSelect, DeleteForm, Label, NoClients, SubmitButton, field } from "@/components/app/admin/kit";
 import { addTask, approveDomain, declineDomain, deleteTask, setTaskStatus } from "@/app/actions/admin";
 import { listDomainRequests } from "@/lib/app/data/clients";
@@ -88,11 +88,40 @@ export default async function AdminHome() {
     ["Unpaid", fmtMoney(unpaidTotal)],
   ];
 
+  const nyHour = Number(now.toLocaleString("en-US", { hour: "numeric", hour12: false, timeZone: "America/New_York" })) % 24;
+  const greeting = nyHour < 12 ? "Good morning" : nyHour < 18 ? "Good afternoon" : "Good evening";
+  const firstName = viewer.firstName.split("@")[0] || "Mike";
+  const dateLine = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "America/New_York" });
+
   const toneDot = (t?: "bad" | "warn") => (t === "bad" ? "bg-st-stuck" : t === "warn" ? "bg-st-progress" : "bg-st-idle");
 
   return (
     <div>
-      <PageHeader title="Dashboard" sub={now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "America/New_York" })} />
+      <section className="glass-hero mb-5 rounded-[24px] px-5 pt-6 pb-5 sm:px-7 sm:pt-8">
+        <p className="text-[13px] text-white/60">{dateLine}</p>
+        <h1 className="mt-1 text-[30px] leading-tight font-semibold tracking-tight sm:text-[38px]">
+          {greeting}, <span className="serif">{firstName}</span>
+        </h1>
+        <p className="mt-2 text-white/75">
+          {attention.length === 0 ? (
+            "All clear. Nothing is waiting on you."
+          ) : (
+            <a href="#attention" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              {attention.length === 1 ? "One thing needs you today." : `${attention.length} things need you today.`}
+            </a>
+          )}
+        </p>
+        {clients.length > 0 && (
+          <dl className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-5">
+            {stats.map(([k, v]) => (
+              <div key={k} className="glass-tile rounded-2xl px-4 py-3 last:col-span-2 md:last:col-span-1">
+                <dt className="text-[12px] text-white/60">{k}</dt>
+                <dd className="tnum mt-1 text-[24px] font-semibold">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </section>
       {domainRequests.length > 0 && (
         <Panel title="Website requests" note={domainRequests.length} className="mb-5" bodyClassName="p-0">
           <ul>
@@ -141,14 +170,8 @@ export default async function AdminHome() {
         </Panel>
       ) : (
         <div className="grid gap-5">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-            {stats.map(([k, v]) => (
-              <StatCard key={k} label={k} value={v} />
-            ))}
-          </div>
-
           <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
-            <Panel title="Needs attention" note={attention.length || undefined} bodyClassName="p-0">
+            <Panel id="attention" title="Needs attention" note={attention.length || undefined} bodyClassName="p-0">
               {attention.length === 0 ? (
                 <p className="px-4 py-6 text-ink-2">All clear. Nothing is waiting on you.</p>
               ) : (

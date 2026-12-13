@@ -32,7 +32,7 @@ export default async function TicketsPage() {
           const [tone, label] = TICKET_STATUS[s];
           const items = s === "done" ? all.filter((t) => t.status === "done").sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 15) : all.filter((t) => t.status === s).sort(order);
           return (
-            <section key={s} aria-label={label} className="flex min-h-[200px] flex-col rounded-lg border border-crm-line bg-crm-head">
+            <section key={s} aria-label={label} className="flex min-h-[200px] flex-col rounded-2xl border border-crm-line bg-crm-head">
               <header className="flex items-center justify-between px-3 py-2.5">
                 <StatusLabel tone={tone}>{label}</StatusLabel>
                 <span className="tnum text-[12px] text-ink-3">{s === "done" ? "latest" : items.length}</span>

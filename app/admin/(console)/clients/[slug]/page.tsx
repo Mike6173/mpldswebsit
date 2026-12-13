@@ -76,7 +76,7 @@ export default async function ClientScreen({ params, searchParams }: { params: P
           </dl>
         </Panel>
 
-        <div className="min-w-0 rounded-lg border border-crm-line bg-surface">
+        <div className="min-w-0 rounded-2xl border border-crm-line bg-surface">
           <nav aria-label="Client sections" className="flex gap-1 overflow-x-auto border-b border-crm-line px-2 text-[13px]">
             {CLIENT_TABS.map(([k, label]) => (
               <Link

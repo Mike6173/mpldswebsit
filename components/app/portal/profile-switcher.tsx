@@ -6,10 +6,10 @@ import { choosePortalClient } from "@/app/actions/auth";
 const ADD = "__add";
 
 /** Domain picker in the header, like Search Console: your sites, then "Add a domain" */
-export function ProfileSwitcher({ current, options }: { current: string | null; options: { id: string; name: string }[] }) {
+export function ProfileSwitcher({ current, options, full }: { current: string | null; options: { id: string; name: string }[]; full?: boolean }) {
   const router = useRouter();
   return (
-    <form action={choosePortalClient} className="min-w-0 text-right text-[13px] leading-tight text-ink-3">
+    <form action={choosePortalClient} className={full ? "w-full" : "min-w-0"}>
       <label htmlFor="profile" className="sr-only">
         Website
       </label>
@@ -23,7 +23,7 @@ export function ProfileSwitcher({ current, options }: { current: string | null; 
           e.target.value = current ?? "";
           router.push("/portal/domains");
         }}
-        className="min-w-0 max-w-[40vw] truncate sm:max-w-[46vw] rounded-full border border-ink/15 bg-surface py-1.5 pl-3 pr-7 text-[14px] font-medium text-ink-2 lg:max-w-[260px]"
+        className={`truncate rounded-full border border-white/15 bg-white/10 py-2 pl-3.5 pr-8 text-[14px] font-medium text-white [&>option]:text-ink ${full ? "w-full" : "min-w-0 max-w-[46vw]"}`}
       >
         {!current && <option value="">No website yet</option>}
         {options.map((o) => (

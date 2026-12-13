@@ -33,7 +33,7 @@ export function Panel({
   id?: string;
 }) {
   return (
-    <section id={id} className={cn("rounded-lg border border-crm-line bg-surface", className)}>
+    <section id={id} className={cn("rounded-2xl border border-crm-line bg-surface shadow-[0_1px_2px_rgb(15_17_21/0.04)]", className)}>
       {(title || actions) && (
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-crm-line px-4 py-3">
           <h2 className="text-[14px] font-semibold text-ink">
@@ -85,7 +85,7 @@ export function StatusLabel({ tone, children, className }: { tone: Tone; childre
 
 export function StatCard({ label, value, detail, tone }: { label: string; value: React.ReactNode; detail?: React.ReactNode; tone?: "good" | "bad" }) {
   return (
-    <div className="rounded-lg border border-crm-line bg-surface px-4 py-3">
+    <div className="rounded-2xl border border-crm-line bg-surface px-4 py-3 shadow-[0_1px_2px_rgb(15_17_21/0.04)]">
       <p className="text-[12px] text-ink-3">{label}</p>
       <p className="tnum mt-1 text-[24px] font-semibold text-ink">{value}</p>
       {detail && <p className={cn("tnum mt-0.5 text-[12px]", tone === "good" ? "text-good" : tone === "bad" ? "text-bad" : "text-ink-3")}>{detail}</p>}

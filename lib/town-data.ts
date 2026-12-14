@@ -387,11 +387,12 @@ export const COUNTIES: County[] = [
   {
     slug: "middlesex-county-nj",
     name: MID,
-    seoTitle: "Web Design & Development in Middlesex County, NJ",
+    seoTitle: "Website Design & Development in Middlesex County, NJ",
     intro: "Middlesex County is right over the line from Marlboro. Old Bridge, Sayreville, East Brunswick and the rest are an easy drive to meet in person.",
     body: [
       "MPL Digital Services is me, Mike Lopez. I do website design and web development for small businesses in Middlesex County, from local shops and restaurants to contractors and service companies. You deal with one person from the first call to launch day.",
       "I build on WordPress, Shopify, Squarespace, Wix, Webflow or custom code, whichever fits. Every site is built to work well on a phone, make calling you easy, and name the towns you serve so nearby customers find you on Google.",
+      "Website design in Middlesex County starts with a short phone call about what you sell, which towns you work in and what your current site is missing. From Marlboro it is a quick drive up Route 9 or Route 18 if you would rather sit down together.",
     ],
   },
   {

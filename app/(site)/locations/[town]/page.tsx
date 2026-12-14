@@ -171,6 +171,7 @@ function CountyPage({ slug }: { slug: string }) {
   const work = [ALL_PROJECTS[idx % ALL_PROJECTS.length], ALL_PROJECTS[(idx + 4) % ALL_PROJECTS.length]];
   const faqs = [
     { question: `Do you do web development in ${c.name}, or just design?`, answer: `Both. I design the site and build it, on WordPress, Shopify, Squarespace, Wix, Webflow or custom code. I also set up the basics for Google so people in ${c.name} can find you.` },
+    { question: `How much does website design cost in ${c.name}?`, answer: `A starter website is ${price("starter-website")}, a business website is ${price("business-website")}, an online store is ${price("online-store")} and a redesign is ${price("website-redesign")}. Every price is on the pricing page, and all plans are up for negotiation.` },
     { question: `Can we meet in person in ${c.name}?`, answer: `Yes. I'm based in Marlboro, so ${c.name} is a drive away. We can also do everything by phone and email.` },
     { question: "How do I get a quote for a website?", answer: `Call ${PHONE} or fill out the quote form with what you need. I'll get back to you with a straight price, usually within a day.` },
   ];
@@ -196,18 +197,17 @@ function CountyPage({ slug }: { slug: string }) {
       </PageHead>
       <section className="pb-20 md:pb-28">
         <Wrap>
-          <Reveal>
-            <ul className="grid border-t border-ink/15 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
-              {towns.map((t) => (
-                <li key={t.slug} className="border-b border-ink/15">
-                  <Link href={`/locations/${t.slug}`} className="group block py-5">
-                    <span className="block text-2xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-2">{t.name}</span>
-                    {t.includes?.length ? <span className="mt-0.5 block text-[14px] text-ink-3">and {t.includes.join(", ")}</span> : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          {/* No fade-in here: this list is on the first screen, and hiding it until scripts run slowed the page */}
+          <ul className="grid border-t border-ink/15 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+            {towns.map((t) => (
+              <li key={t.slug} className="border-b border-ink/15">
+                <Link href={`/locations/${t.slug}`} className="group block py-5">
+                  <span className="block text-2xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-2">{t.name}</span>
+                  {t.includes?.length ? <span className="mt-0.5 block text-[14px] text-ink-3">and {t.includes.join(", ")}</span> : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <p className="mt-10 text-center text-lg text-ink-2">
             Don&apos;t see your town? I work with businesses anywhere. <TextLink href="/contact">Get a free quote</TextLink>.
           </p>

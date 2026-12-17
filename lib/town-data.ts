@@ -250,10 +250,24 @@ TOWNS.push(
     fit: "Restaurants, shops, fishing and charter businesses, and home services",
     seoTitle: "Web Design and WordPress Help in Manasquan, NJ",
   },
-  town("spring-lake-nj", "Spring Lake", MON,
-    "Spring Lake is a quiet shore borough known for its long boardwalk, its lake and its historic homes.",
-    "Inns, shops and home service businesses here need a clean, classy site with real photos.",
-    "Inns, boutiques, restaurants, contractors and home service businesses"),
+  {
+    // Dec 17, 2026: "web design company spring lake nj", "web development spring lake" and several
+    // Spring Lake Heights searches show this page at 35 to 45, so both towns are named here.
+    slug: "spring-lake-nj",
+    name: "Spring Lake",
+    county: MON,
+    includes: ["Spring Lake Heights"],
+    intro: [
+      "Spring Lake is a quiet shore borough known for its long boardwalk, its lake and its historic homes, with shops along Third Avenue and a train station on the North Jersey Coast Line. Spring Lake Heights sits just inland, along Route 71.",
+      "Inns, shops and home service businesses here need a clean, classy site with real photos. Summer visitors look you up on a phone, so hours, directions and a number to tap should be easy to find.",
+      "If you are looking for a web design company in Spring Lake, you would be working with one person. I do the design, the web development and the basic search setup (SEO) myself, on WordPress, Shopify, Squarespace, Wix or custom code.",
+      "Prices are public on the pricing page and every plan is up for negotiation. Call (732) 533-8578 and tell me about your business.",
+    ],
+    fit: "Inns, boutiques, restaurants, contractors and home service businesses",
+    seoTitle: "Web Design & Development in Spring Lake, NJ",
+    seoDescription:
+      "Web design, web development and SEO for Spring Lake and Spring Lake Heights, NJ businesses by Mike Lopez in Marlboro. Call (732) 533-8578.",
+  },
   town("millstone-nj", "Millstone Township", MON,
     "Millstone Township is a rural township in western Monmouth County with farms, horse properties and wide-open land.",
     "Farms and local businesses here often run on word of mouth. A simple site with hours, photos and a way to reach you helps new customers find you.",
@@ -295,10 +309,23 @@ TOWNS.push(
     seoDescription:
       "Websites and local SEO for Monroe Township, NJ businesses by Mike Lopez in Marlboro. Public prices, open to negotiation. Call (732) 533-8578.",
   },
-  town("edison-nj", "Edison", MID,
-    "Edison is home to Menlo Park, where Thomas Edison had his lab, and Menlo Park Mall, with Route 1 and Route 27 running through it.",
-    "It's a big, busy market. Local businesses need fast sites and town pages to get found over the chains.",
-    "Restaurants, shops, offices, medical practices and service businesses"),
+  {
+    // Dec 17, 2026: "website design edison", "mobile website design edison nj" and "web development
+    // edison nj" show this page at 23 to 50, so it uses that wording and more local detail.
+    slug: "edison-nj",
+    name: "Edison",
+    county: MID,
+    intro: [
+      "Edison is home to Menlo Park, where Thomas Edison had his lab, and Menlo Park Mall, with Route 1, Route 27 and I-287 running through it. Raritan Center, Middlesex College and the Edison train station are all in the township too.",
+      "It's a big, busy market, from the restaurants and shops near Oak Tree Road to the offices and warehouses around Raritan Center. A small business here needs its own page for each main service and a clear list of the towns it covers.",
+      "Website design for an Edison business should start with the phone. I build every site to work on a mobile screen first: text you can read without zooming, a menu that opens with a thumb and a phone number you can tap to call.",
+      "I do the design and the web development myself, on WordPress, Shopify, Squarespace, Wix, Webflow or custom code. Prices are public on the pricing page and every plan is up for negotiation. Call (732) 533-8578.",
+    ],
+    fit: "Restaurants, shops, offices, medical practices and service businesses",
+    seoTitle: "Website Design & Development in Edison, NJ",
+    seoDescription:
+      "Mobile friendly website design and web development for Edison, NJ small businesses by Mike Lopez in Marlboro. Public prices. Call (732) 533-8578.",
+  },
   {
     // Dec 6, 2026: "affordable web design new brunswick nj" (8 impressions at 18) lands on this
     // page, so it got its own affordable wording, like Point Pleasant on Dec 5.

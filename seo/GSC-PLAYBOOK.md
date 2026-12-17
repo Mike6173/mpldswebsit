@@ -39,6 +39,7 @@ Aqua-Pro went from 1,660 impressions a week (position 39) to 15,000+ a week in a
 Impressions, clicks, CTR, average position (7 and 28 days, vs previous), **queries in top 10**, **queries at 11 to 20**, pages indexed vs not indexed.
 
 ## What we learned (add a dated line after each study session)
+- 2026-12-17: Pages that stay out of Google can be thin as well as badly linked. Comparing each page's text with the rest of the site (5 word runs found nowhere else) put the social media trade pages last, and four of those six were the ones not indexed. Yesterday's indexing requests had not worked after one day. Middlesex County searches mostly show the Monroe Township page, so check by page before editing the county page.
 - 2026-12-16: Don't trust an old "all pages indexed" note. Open Indexing > Pages > "Discovered, currently not indexed" each week and inspect what is listed: Freehold and four social media trade pages were still out. Check that every hub page links to its child pages (the social media page did not).
 - 2026-12-15: Search Console data now ends Dec 13 (about a 2 day lag). Leaving pages alone for 2 weeks after a title or copy change keeps the test clean, so quiet days with no shipping are fine.
 - 2026-12-14: Check guide titles against each other before writing a new one: two guides on the same Facebook question (Nov 29 and Nov 30) split its impressions. On county pages, "website design" wording is what Middlesex searchers type (11 to 13, close to page 1).

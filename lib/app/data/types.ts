@@ -75,6 +75,19 @@ export interface Lead {
   message?: string | null;
 }
 
+/** A website form submission caught as spam. Never a lead. */
+export interface FormSpam {
+  id: string;
+  client_id: string;
+  received_at: string;
+  name: string | null;
+  email: string | null;
+  phone: string | null;
+  message: string | null;
+  page: string | null;
+  reason: "honeypot" | "links";
+}
+
 export interface GbpMetric {
   client_id: string;
   date: string;

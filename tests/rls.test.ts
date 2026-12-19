@@ -30,6 +30,8 @@ beforeAll(async () => {
     insert into public.sites (client_id, domain) values ('${A}', 'a.example.com'), ('${B}', 'b.example.com');
     insert into public.leads (client_id, type, occurred_at, source, job_value)
       values ('${A}', 'call', now(), 'gbp', 500), ('${B}', 'form', now(), 'chatgpt', 800);
+    insert into public.form_spam (client_id, name, message, reason)
+      values ('${A}', 'Bot A', 'cheap seo', 'honeypot'), ('${B}', 'Bot B', 'cheap links', 'links');
     insert into public.reviews (client_id, rating, created_at) values ('${A}', 5, now()), ('${B}', 4, now());
     insert into public.gsc_daily (client_id, date, page, query, clicks) values
       ('${A}', current_date, '/', 'water damage', 4), ('${B}', current_date, '/', 'window cleaning', 7);
@@ -59,7 +61,7 @@ describe("client isolation", () => {
 
   it("a client cannot read another client's portal data", async () => {
     await asUser(db, ALICE, async () => {
-      for (const t of ["leads", "reviews", "gsc_daily", "tickets", "work_log"]) {
+      for (const t of ["leads", "reviews", "gsc_daily", "tickets", "work_log", "form_spam"]) {
         expect(await count(`select 1 from public.${t} where client_id = '${B}'`), t).toBe(0);
         expect(await count(`select 1 from public.${t} where client_id = '${A}'`), t).toBeGreaterThan(0);
       }
@@ -132,6 +134,18 @@ describe("client isolation", () => {
     expect(await count(`select 1 from public.leads where client_id = '${A}'`)).toBe(1);
   });
 
+  it("a client can read their spam folder but not add to it or empty it", async () => {
+    await asUser(db, ALICE, async () => {
+      await expect(
+        db.query(`insert into public.form_spam (client_id, message, reason) values ('${A}', 'x', 'links')`),
+      ).rejects.toThrow();
+      await db.query(`delete from public.form_spam`);
+      await db.query(`update public.form_spam set message = 'changed'`);
+    });
+    expect(await count(`select 1 from public.form_spam where client_id = '${A}' and message = 'cheap seo'`)).toBe(1);
+    expect(await count(`select 1 from public.form_spam`)).toBe(2);
+  });
+
   it("a client reply moves a waiting or done request back to Mike, an internal note doesn't", async () => {
     await db.query(`update public.tickets set status = 'waiting_on_client' where id = '${TA}'`);
     await asUser(db, ALICE, async () => {
@@ -195,6 +209,7 @@ describe("client isolation", () => {
     await db.exec("set role anon");
     try {
       await expect(db.query("select * from public.clients")).rejects.toThrow();
+      await expect(db.query("select * from public.form_spam")).rejects.toThrow();
     } finally {
       await db.exec("reset role");
     }

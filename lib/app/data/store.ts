@@ -21,11 +21,13 @@ const DEMO_KEY: Record<string, string> = {
   work_log: "workLog",
   work_log_private: "workLogPrivate",
   invoices_revenue: "revenue",
+  form_spam: "formSpam",
 };
 
 /** What a client login can read, mirroring the RLS policies */
 const CLIENT_READ: Record<string, (r: Row) => boolean> = {
   leads: () => true,
+  form_spam: () => true,
   gbp_metrics: () => true,
   reviews: () => true,
   gsc_daily: () => true,

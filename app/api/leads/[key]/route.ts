@@ -9,7 +9,8 @@ import { emailLayoutText } from "@/lib/app/email/lead";
 // Public endpoint for client websites: their contact form posts here (HTML form or
 // fetch with JSON) and it becomes a lead. Each site has its own secret lead_key
 // (Admin, client page, Website lead form). Spam guard: a hidden "website" field
-// that people leave empty.
+// that people leave empty, plus messages stuffed with links. Spam is kept in
+// form_spam (the client's spam folder in the portal), never as a lead, and never emails.
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
 
@@ -43,6 +44,16 @@ function safeRedirect(raw: string | null, domain: string): string | null {
   return null;
 }
 
+/** Most spam in the folder per site per hour. Past that, spam is dropped. */
+const SPAM_PER_HOUR = 100;
+
+/** Why a submission looks like spam, or null if it looks real */
+function spamReason(honeypot: string | null, message: string | null): "honeypot" | "links" | null {
+  if (honeypot) return "honeypot";
+  if (message && (message.match(/https?:\/\/|www\./gi)?.length ?? 0) >= 3) return "links";
+  return null;
+}
+
 const clip = (v: unknown, max = 2000) => {
   const t = typeof v === "string" ? v.trim() : "";
   return t ? t.slice(0, max) : null;
@@ -70,7 +81,27 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     return to ? NextResponse.redirect(to, { status: 303, headers: CORS }) : NextResponse.json({ ok: true }, { headers: CORS });
   };
 
-  if (clip(body.website)) return back(); // honeypot filled: quietly drop
+  const name = clip(body.name, 200);
+  const phone = clip(body.phone, 50);
+  const email = clip(body.email, 200);
+  const message = clip(body.message);
+  const referrer = clip(body.referrer, 500) ?? request.headers.get("referer");
+  const page = clip(body.page, 500) ?? referrer;
+
+  const reason = spamReason(clip(body.website), message);
+  if (reason) {
+    // Into the spam folder, unless bots are pouring in (then drop quietly)
+    const hour = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const spam = { client_id: site.client_id, received_at: new Date().toISOString(), name, email, phone, message, page, reason };
+    if (demo) {
+      const n = demo.formSpam.filter((x) => x.client_id === site.client_id && x.received_at >= hour).length;
+      if (n < SPAM_PER_HOUR) demo.formSpam.unshift({ id: randomUUID(), ...spam });
+    } else {
+      const n = (await db!.from("form_spam").select("id", { count: "exact", head: true }).eq("client_id", site.client_id).gte("received_at", hour)).count ?? 0;
+      if (n < SPAM_PER_HOUR) await db!.from("form_spam").insert(spam);
+    }
+    return back();
+  }
 
   // Flood guard: past 20 form leads in 10 minutes for one site, drop quietly (no save, no email)
   const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
@@ -79,13 +110,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     : ((await db!.from("leads").select("id", { count: "exact", head: true }).eq("client_id", site.client_id).eq("type", "form").gte("occurred_at", since)).count ?? 0);
   if (recent >= 20) return back();
 
-  const name = clip(body.name, 200);
-  const phone = clip(body.phone, 50);
-  const email = clip(body.email, 200);
-  const message = clip(body.message);
   if (!name && !phone && !email && !message) return NextResponse.json({ ok: false, error: "Empty form" }, { status: 400, headers: CORS });
 
-  const referrer = clip(body.referrer, 500) ?? request.headers.get("referer");
   const lead = {
     client_id: site.client_id,
     type: "form",
@@ -95,7 +121,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     email,
     message,
     caller_city: clip(body.city, 100),
-    landing_page: clip(body.page, 500) ?? referrer,
+    landing_page: page,
     utm_source: clip(body.utm_source, 200),
     utm_medium: clip(body.utm_medium, 200),
     utm_campaign: clip(body.utm_campaign, 200),

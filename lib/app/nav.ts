@@ -1,4 +1,5 @@
-// Navigation for both sides. Keep the portal to these five, nothing nested.
+// Navigation for both sides. The portal tab bar keeps to these five, nothing nested.
+// Website forms (/portal/forms) sits in the side menu and is linked from Leads.
 
 export const PORTAL_NAV = [
   { href: "/portal", label: "Overview" },

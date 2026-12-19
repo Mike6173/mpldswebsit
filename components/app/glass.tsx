@@ -9,6 +9,7 @@ import {
   House,
   Inbox,
   LayoutDashboard,
+  Mail,
   MessageSquare,
   Phone,
   Search,
@@ -36,6 +37,7 @@ const ICONS = {
   work: ClipboardList,
   chat: MessageSquare,
   globe: Globe,
+  forms: Mail,
 } satisfies Record<string, LucideIcon>;
 
 export type GlassItem = {

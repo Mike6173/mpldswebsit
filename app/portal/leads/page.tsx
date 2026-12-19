@@ -1,4 +1,5 @@
 import { io } from "next/cache";
+import Link from "next/link";
 import { NoProfile } from "@/components/app/portal/empty";
 import { sourceLabel } from "@/lib/app/sources";
 import { requireClient } from "@/lib/app/auth";
@@ -35,6 +36,12 @@ export default async function PortalLeads() {
         )}
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">Every call, text and form from the last 30 days, and where the person found you.</p>
+      <p className="mt-3 text-[15px] text-ink-2">
+        Want the full messages people typed, or your spam folder?{" "}
+        <Link href="/portal/forms" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+          Open website forms
+        </Link>
+      </p>
 
       <section className="mt-12 border-t border-ink/15 pt-8">
         <h2 className="text-[22px] font-semibold">Last 30 days</h2>

@@ -20,8 +20,9 @@ const MAIN: GlassItem[] = [
   { href: "/portal/work", label: "Work", icon: "work", also: ["/portal/reports"] },
   { href: "/portal/requests", label: "Requests", icon: "chat" },
 ];
+const FORMS: GlassItem = { href: "/portal/forms", label: "Website forms", icon: "forms" };
 const GROUPS: GlassGroup[] = [
-  { items: MAIN.slice(0, 3) },
+  { items: [...MAIN.slice(0, 2), FORMS, MAIN[2]] },
   { label: "With Mike", items: MAIN.slice(3) },
   { label: "Your account", items: [{ href: "/portal/domains", label: "Your websites", icon: "globe" }] },
 ];

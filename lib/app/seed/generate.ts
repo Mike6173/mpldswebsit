@@ -7,6 +7,7 @@
  */
 import type {
   Client,
+  FormSpam,
   ClientPrivate,
   GbpMetric,
   GscDaily,
@@ -55,6 +56,7 @@ export interface SeedData {
   sites: Site[];
   gsc: GscDaily[];
   leads: Lead[];
+  formSpam: FormSpam[];
   gbp: GbpMetric[];
   reviews: Review[];
   tickets: Ticket[];
@@ -441,6 +443,7 @@ export function generateSeed(anchorDate: Date = new Date()): SeedData {
     sites: [],
     gsc: [],
     leads: [],
+    formSpam: [],
     gbp: [],
     reviews: [],
     tickets: [],
@@ -804,6 +807,26 @@ export function generateSeed(anchorDate: Date = new Date()): SeedData {
       status: "open",
     },
   );
+
+  // A few spam form posts per site so the portal spam folder has something in it
+  const SPAM: Pick<FormSpam, "name" | "email" | "message" | "reason">[] = [
+    { name: "Rank Boost", email: "sales@rankboost.example.com", message: "We can get you on page one of Google in 7 days. Reply for a free audit.", reason: "honeypot" },
+    { name: null, email: "promo@example.com", message: "Cheap backlinks http://links.example.com http://more.example.com www.deals.example.com", reason: "links" },
+    { name: "Web Design Team", email: "hello@redesign.example.com", message: "Your website looks outdated. We build new sites for $199.", reason: "honeypot" },
+    { name: "Jessica", email: "jess@example.com", message: "Hi, check my profile http://a.example.com http://b.example.com http://c.example.com", reason: "links" },
+  ];
+  for (const site of data.sites) {
+    SPAM.forEach((x, i) => {
+      data.formSpam.push({
+        id: uid("5a"),
+        client_id: site.client_id,
+        received_at: new Date(today.getTime() - (i * 6 + 1) * 86400000 + 13 * 3600000).toISOString(),
+        phone: null,
+        page: `https://${site.domain}/contact`,
+        ...x,
+      });
+    });
+  }
 
   return data;
 }

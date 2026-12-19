@@ -27,6 +27,7 @@ export interface Industry {
     h1: string;
     intro: string;
     ideas: string[];
+    advice?: { term: string; detail: string }[]; // trade specific advice, keeps the page from being thin
   };
   faq: { question: string; answer: string };
 }
@@ -63,6 +64,12 @@ export const INDUSTRIES: Industry[] = [
         "Your crew and trucks out on a job",
         "Storm warnings with a reminder that you answer 24/7",
         "Plain answers to common insurance questions",
+      ],
+      advice: [
+        { term: "What to photograph", detail: "Equipment set up in a room, a wall opened for drying, the same corner a few days later. Take the wide shot first, then the close one, and keep addresses, mail and family photos out of the frame." },
+        { term: "Ask before you post", detail: "A flooded home is a bad day for someone. Get the owner's OK in writing, skip the street name, and wait until the job is finished." },
+        { term: "When to post", detail: "Frozen pipe tips before the first cold week, sump pump reminders before heavy rain. Posts like these can be written once and scheduled for the season." },
+        { term: "Where to post", detail: "Facebook is where homeowners ask neighbors for a name. LinkedIn is a better fit for property managers, plumbers and insurance agents who send work your way." },
       ],
     },
     faq: {
@@ -101,6 +108,12 @@ export const INDUSTRIES: Industry[] = [
         "Office cleaning schedules for local businesses",
         "Answers to the questions customers always ask",
       ],
+      advice: [
+        { term: "How to get a good before and after", detail: "Stand in the same spot, hold the phone at the same height and use the same light for both photos. Ovens, grout, carpets and entry floors show the biggest change." },
+        { term: "Keep the customer private", detail: "Ask first, and check the shot for mail, screens, family photos and alarm panels. In offices, look for anything on a desk or whiteboard." },
+        { term: "Homes and offices need different posts", detail: "Homeowners respond to tips and transformations. Office managers want to see a steady crew, a clear checklist and work done after hours." },
+        { term: "When to post", detail: "Move-out season, the weeks before the holidays and the first warm days of spring are when people think about hiring a cleaner. Schedule those posts ahead." },
+      ],
     },
     faq: {
       question: "Do you build websites for cleaning companies?",
@@ -138,6 +151,12 @@ export const INDUSTRIES: Industry[] = [
         "Storefronts you keep clean around town",
         "Short videos of a squeegee pass",
       ],
+      advice: [
+        { term: "What films well", detail: "A single squeegee pass, a lift going up, the view from inside as the glass clears. Ten seconds is plenty, and it can run on Instagram, Facebook and TikTok." },
+        { term: "Reaching building managers", detail: "They are more likely to see you on LinkedIn than on TikTok. Show the building type, the access method and the safety setup, since that is what they have to sign off on." },
+        { term: "Reaching homeowners", detail: "Facebook works well here. Post the finished front of the house, the screens being washed, and a reminder when pollen season ends." },
+        { term: "Photos you can use", detail: "Ask the building or homeowner before naming them. If they would rather not be named, post the glass and leave out the address." },
+      ],
     },
     faq: {
       question: "Do you build websites for window cleaning companies?",
@@ -174,6 +193,12 @@ export const INDUSTRIES: Industry[] = [
         "Exterior jobs in local neighborhoods",
         "Quick tips on picking a finish",
         "Your crew at work",
+      ],
+      advice: [
+        { term: "How to shoot a room", detail: "Use daylight, turn off the yellow lamps and shoot from the doorway before and after. Colors look wrong under mixed light, and color is what people are judging." },
+        { term: "Show the prep", detail: "Taping, sanding, patching and covered floors. Homeowners worry about mess and shortcuts, so these photos answer the question before they ask it." },
+        { term: "Name the color", detail: "Put the paint color, brand and finish in the caption. It is the first thing people ask in the comments." },
+        { term: "When to post", detail: "Exterior work in early spring, so you are on their mind when the weather turns. Interior rooms in the fall, before people have family over for the holidays." },
       ],
     },
     faq: {

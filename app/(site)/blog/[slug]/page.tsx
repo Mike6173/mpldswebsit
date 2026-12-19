@@ -34,7 +34,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   if (!post) notFound();
   const url = `${SITE_URL}/blog/${slug}`;
   const service = post.service ? getService(post.service.replace("/services/", "")) : undefined;
-  const more = posts.filter((p) => p.slug !== slug).slice(0, 3);
+  // Rotate through the list so every guide is linked from three others, not just the newest ones.
+  const at = posts.indexOf(post);
+  const more = [1, 2, 3].map((n) => posts[(at + n) % posts.length]).filter((p) => p.slug !== slug);
 
   const schemas: object[] = [
     {

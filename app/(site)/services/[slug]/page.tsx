@@ -5,6 +5,7 @@ import { Wrap, H2, PageHead, Breadcrumbs, Buttons, SpecList, WorkCard, ClosingCT
 import { Reveal, Frame, Marquee } from "@/components/motion";
 import { SERVICES, ALL_SERVICE_PAGES, getService, focusFor } from "@/lib/services";
 import { TOWNS } from "@/lib/town-data";
+import { SOCIAL_INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
 import { SITE_URL, BRAND, PLATFORMS, SERVICE_PROJECTS, ECOMMERCE_PROJECTS, TOWN, STATE, COUNTY } from "@/lib/site";
 
@@ -91,6 +92,29 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     <Link href={`/services/${r.slug}`} className="group grid gap-1 py-6 md:grid-cols-[240px_1fr] md:gap-6">
                       <span className="text-xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-1.5">{r.name}</span>
                       <span className="text-[17px] leading-relaxed text-ink-2">{r.short}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </Wrap>
+        </section>
+      )}
+
+      {slug === "social-media" && (
+        <section className="py-16 md:py-24">
+          <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <H2>Social media by trade.</H2>
+              <p className="mt-5 max-w-sm text-lg leading-relaxed text-ink-2">What to post depends on the work you do. Pick yours.</p>
+            </Reveal>
+            <Reveal>
+              <ul className="border-t border-ink/15">
+                {SOCIAL_INDUSTRIES.map((i) => (
+                  <li key={i.slug} className="border-b border-ink/15">
+                    <Link href={`/services/social-media/${i.slug}`} className="group grid gap-1 py-6 md:grid-cols-[240px_1fr] md:gap-6">
+                      <span className="text-xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-1.5">{i.trade}</span>
+                      <span className="text-[17px] leading-relaxed text-ink-2">{i.social!.intro}</span>
                     </Link>
                   </li>
                 ))}

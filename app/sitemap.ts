@@ -6,10 +6,11 @@ import { INDUSTRIES, SOCIAL_INDUSTRIES } from "@/lib/industries";
 import { getMarkdownPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const page = (path: string, priority: number, lastModified: Date = now) => ({
+  // Only pages with a real edit date (guides) get lastModified. A build time
+  // on every page would tell Google everything changed on each deploy.
+  const page = (path: string, priority: number, lastModified?: Date) => ({
     url: `${SITE_URL}${path}`,
-    lastModified,
+    ...(lastModified ? { lastModified } : {}),
     changeFrequency: "monthly" as const,
     priority,
   });

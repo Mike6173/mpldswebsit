@@ -5,7 +5,9 @@ import { Wrap, H2, PageHead, Breadcrumbs, Buttons, SpecList, WorkCard, ClosingCT
 import { Reveal, Frame } from "@/components/motion";
 import { INDUSTRIES, SOCIAL_INDUSTRIES, getIndustry } from "@/lib/industries";
 import { TOWNS } from "@/lib/town-data";
-import { SITE_URL, BRAND, PHONE, TOWN, STATE } from "@/lib/site";
+import { SITE_URL, BRAND, PHONE, TOWN, STATE, PRICING, NEGOTIABLE, priceLabel } from "@/lib/site";
+
+const socialPrice = PRICING.find((p) => p.slug === "social-media")!;
 
 export const dynamicParams = false;
 
@@ -57,6 +59,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       : { question: `Can you run social media for ${i.who}?`, answer: `Yes. I can post for you or set up automation so posts go out on their own. Send me photos from your jobs and I'll handle the rest. Call ${PHONE}.` },
     { question: "Where are you located?", answer: `I'm based in ${TOWN}, ${STATE}. I meet with businesses around Monmouth County in person and work with ${i.who} anywhere online.` },
     { question: isWeb ? "How much does it cost?" : "Do I have to make the posts?", answer: isWeb ? "It depends on how many pages you need and what the site has to do. Tell me about your business and I'll give you a real price up front, in writing." : "No. Send me photos when you have them and I'll write and schedule the posts." },
+    ...(isWeb ? [] : [{ question: `How much does social media for ${i.who} cost?`, answer: `${priceLabel(socialPrice)}. What you get: ${socialPrice.includes.join(". ")}. ${NEGOTIABLE}` }]),
   ];
   const first = i.projects[0];
 
@@ -114,6 +117,17 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           )}
         </Wrap>
       </section>
+
+      {!isWeb && i.social?.advice && (
+        <section className="py-16 md:py-24">
+          <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <H2>Getting it right for <span className="serif">{i.who}.</span></H2>
+            </Reveal>
+            <SpecList rows={i.social.advice} cols="md:grid-cols-[240px_1fr]" />
+          </Wrap>
+        </section>
+      )}
 
       {i.projects.length > 0 && (
         <section className="py-16 md:py-24">

@@ -1,9 +1,9 @@
 ---
-title: "Do I Need a Website if I Have a Facebook Page?"
-excerpt: "A Facebook page is a good start, but it is not a website. Here is what each one does for a small business and when it is time to add a real site."
+title: "Website vs Facebook Page: What Each One Does"
+excerpt: "Website or Facebook page? A side by side look at what each one does well for a small business, where Facebook falls short and how to use both."
 category: Websites
 date: 2026-11-29
-keyword: do i need a website if i have a facebook page
+keyword: website vs facebook page for small business
 service: /services/web-design
 faq:
   - q: "Can a Facebook page show up on Google?"
@@ -87,5 +87,7 @@ It is probably time if any of these sound familiar:
 ## Not sure where to start?
 
 I'm Mike Lopez, and I build websites for small businesses around Marlboro, Monmouth County, Middlesex County and Ocean County. I can also hook your website and Facebook page together so posting stays simple.
+
+If your question is whether you can skip the website altogether, I answer that in [Do I need a website if I have Facebook or Instagram?](/blog/do-i-need-a-website-if-i-have-facebook)
 
 Call me at **(732) 533-8578** for a free quote, or [send a message](/contact). If you want to see the kind of sites I build first, take a look at [my website design work](/services/web-design), and if you are deciding on a platform, read [WordPress vs Shopify vs Squarespace vs Wix](/blog/wordpress-vs-shopify-vs-squarespace-vs-wix).

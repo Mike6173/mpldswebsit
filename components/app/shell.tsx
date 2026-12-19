@@ -164,7 +164,7 @@ export function TabBar({ items, primary, label }: { items: ShellItem[]; primary:
                 )}
                 <span className="max-w-full truncate">
                   {i.short ?? i.label}
-                  {i.count ? <span className="sr-only">, {i.count} open</span> : null}
+                  {i.count ? <span className="sr-only">, {i.count} waiting</span> : null}
                 </span>
               </Link>
             </li>

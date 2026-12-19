@@ -27,7 +27,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
     userId: user.id,
     role: profile?.role === "admin" ? "admin" : "client",
     name,
-    firstName: links?.[0]?.first_name ?? name.split(" ")[0],
+    firstName: links?.[0]?.first_name || (name.includes("@") ? "" : name.split(" ")[0]),
     email: user.email ?? "",
     clientIds: (links ?? []).map((l) => l.client_id as string),
     demo: false,

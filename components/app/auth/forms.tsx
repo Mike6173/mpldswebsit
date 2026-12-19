@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
-import { createAccount, requestPasswordReset, resendAdminCode, setPassword, signIn, submitAdminCode, type FormState } from "@/app/actions/auth";
+import { requestPasswordReset, resendAdminCode, sendSignInCode, setPassword, signIn, submitAdminCode, verifySignInCode, type CodeState, type FormState } from "@/app/actions/auth";
 import { Button } from "@/components/app/ui/button";
 import { Field } from "@/components/app/ui/field";
 
@@ -49,24 +49,60 @@ export function ForgotPasswordForm() {
   );
 }
 
-export function CreateAccountForm() {
-  const [state, action, pending] = useActionState(createAccount, {});
-  if (state.ok)
+/** Email, then the 6-digit code we email. Used for both signing in and creating an account. */
+export function EmailCodeForm({ button = "Email me a code" }: { button?: string }) {
+  const [round, setRound] = useState(0);
+  return <EmailCodeSteps key={round} button={button} restart={() => setRound((r) => r + 1)} />;
+}
+
+function EmailCodeSteps({ button, restart }: { button: string; restart: () => void }) {
+  const [sent, send, sending] = useActionState<CodeState, FormData>(sendSignInCode, {});
+  const [checked, check, checking] = useActionState<CodeState, FormData>(verifySignInCode, {});
+  if (!sent.ok || !sent.email) {
     return (
-      <p role="status" className="text-[17px] leading-relaxed text-ink-2">
-        {state.message || "Check your email for a link to create your password."}
-      </p>
+      <form action={send} className="grid gap-5">
+        <Field id="email" name="email" type="email" label="Email" autoComplete="email" required autoCapitalize="none" autoFocus />
+        {/* spam trap, hidden from people */}
+        <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+        <Button type="submit" size="lg" disabled={sending}>
+          {sending ? "Sending..." : button}
+        </Button>
+        <Status state={sent} />
+      </form>
     );
+  }
   return (
-    <form action={action} className="grid gap-5">
-      <Field id="email" name="email" type="email" label="Email" autoComplete="email" required autoCapitalize="none" autoFocus />
-      {/* spam trap, hidden from people */}
-      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <Button type="submit" size="lg" disabled={pending}>
-        {pending ? "Sending..." : "Continue"}
-      </Button>
-      <Status state={state} />
-    </form>
+    <div className="grid gap-5">
+      <p role="status" className="text-[17px] leading-relaxed text-ink-2">
+        {sent.message}
+      </p>
+      <form action={check} className="grid gap-5">
+        <input type="hidden" name="email" value={sent.email} />
+        <Field
+          id="code"
+          name="code"
+          label="Code"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          pattern="[0-9 ]*"
+          maxLength={11}
+          required
+          autoFocus
+          className="[&_input]:font-mono [&_input]:text-[22px] [&_input]:tracking-[0.3em]"
+        />
+        <Button type="submit" size="lg" disabled={checking}>
+          {checking ? "Checking..." : "Sign in"}
+        </Button>
+        <Status state={{ error: checked.error }} />
+      </form>
+      <p className="text-[15px] text-ink-3">
+        No email? Check spam, or{" "}
+        <button type="button" onClick={restart} className="text-ink-2 underline underline-offset-4 hover:text-ink">
+          try again
+        </button>
+        .
+      </p>
+    </div>
   );
 }
 

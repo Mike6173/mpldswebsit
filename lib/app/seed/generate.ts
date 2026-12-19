@@ -47,12 +47,20 @@ export interface DemoDomainRequest {
   decided_at: string | null;
 }
 
+/** A login with no website yet (signed up, waiting on Mike) */
+export interface DemoSignup {
+  user_id: string;
+  email: string;
+  created_at: string;
+}
+
 export interface SeedData {
   anchor: string;
   clients: Client[];
   clientsPrivate: ClientPrivate[];
   clientUsers: DemoClientUser[];
   domainRequests: DemoDomainRequest[];
+  signups: DemoSignup[];
   sites: Site[];
   gsc: GscDaily[];
   leads: Lead[];
@@ -440,6 +448,7 @@ export function generateSeed(anchorDate: Date = new Date()): SeedData {
     clientsPrivate: [],
     clientUsers: [],
     domainRequests: [],
+    signups: [{ user_id: "00000000-0000-4000-8000-00000000a001", email: "dana@harborview-hvac.example.com", created_at: addDays(today, -1).toISOString() }],
     sites: [],
     gsc: [],
     leads: [],

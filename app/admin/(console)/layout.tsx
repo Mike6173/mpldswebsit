@@ -7,15 +7,17 @@ import { signOut } from "@/app/actions/auth";
 import { requireAdmin } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
 import { listTickets } from "@/lib/app/data/tickets";
+import { isWaiting, listAccounts } from "@/lib/app/data/clients";
 
 // Foyer-style shell: light flat sidebar on desktop, bottom tab bar on phones.
 // The shell is static and prerendered. Anything that needs the signed-in user
 // streams in inside <Suspense>. Every page also calls requireAdmin itself.
 
-function items(openTickets = 0): ShellItem[] {
+function items(openTickets = 0, waiting = 0): ShellItem[] {
   return [
     { href: "/admin", label: "Dashboard", short: "Home", icon: "dashboard", exact: true },
-    { href: "/admin/clients", label: "Clients", icon: "clients", also: ["/admin/reports"], except: ["/admin/clients/new"] },
+    { href: "/admin/accounts", label: "All clients", short: "Clients", icon: "clients", count: waiting },
+    { href: "/admin/clients", label: "Websites", short: "Sites", icon: "globe", also: ["/admin/reports"], except: ["/admin/clients/new"] },
     { href: "/admin/tickets", label: "Requests", icon: "requests", count: openTickets },
     { href: "/admin/settings", label: "Settings", icon: "settings" },
   ];
@@ -30,21 +32,23 @@ const signOutButton = (
   </form>
 );
 
-async function openCount() {
-  const tickets = await listTickets(await requireAdmin());
-  return tickets.filter((t) => t.status === "open").length;
+/** The menu with its counts: open requests, and sign-ups waiting on Mike */
+async function countedItems() {
+  const viewer = await requireAdmin();
+  const [tickets, accounts] = await Promise.all([listTickets(viewer), listAccounts(viewer)]);
+  return items(tickets.filter((t) => t.status === "open").length, accounts.filter(isWaiting).length);
 }
 
 async function Nav() {
   return (
-    <SideNav label="Admin" items={items(await openCount())}>
+    <SideNav label="Admin" items={await countedItems()}>
       <SearchButton />
     </SideNav>
   );
 }
 
 async function Tabs() {
-  return <TabBar label="Admin" items={items(await openCount())} primary={NEW_CLIENT} />;
+  return <TabBar label="Admin" items={await countedItems()} primary={NEW_CLIENT} />;
 }
 
 async function Account() {

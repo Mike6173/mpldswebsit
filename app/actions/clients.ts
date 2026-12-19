@@ -5,8 +5,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
-import { createClientProfile, updateClientProfile, grantClientAccess, listClientLogins, normalizeUrl, revokeClientAccess } from "@/lib/app/data/clients";
-import { makePasswordLink, siteOrigin } from "@/lib/app/password-link";
+import { addWebsiteToAccount, createClientProfile, ensureLogin, grantClientAccess, listAccounts, listClientLogins, normalizeUrl, removeSignup, revokeClientAccess, updateClientProfile } from "@/lib/app/data/clients";
+import { siteOrigin } from "@/lib/app/password-link";
 import { sendEmail } from "@/lib/app/email/send";
 import { accessAddedEmail, welcomeEmail } from "@/lib/app/email/templates";
 
@@ -61,9 +61,8 @@ export async function addClientLogin(_: AdminFormState, form: FormData): Promise
   const loginUrl = `${await siteOrigin()}/login`;
   let message: string;
   if (res.isNew) {
-    const link = await makePasswordLink(email, "welcome");
-    const sent = link && (await sendEmail({ to: email, ...welcomeEmail({ firstName: parsed.data.firstName, clientName: client.name, link, loginUrl }) })).ok;
-    message = sent ? `Added. ${parsed.data.firstName} got a welcome email to set a password.` : "Added, but the welcome email didn't send. Use Resend welcome email.";
+    const sent = (await sendEmail({ to: email, ...welcomeEmail({ firstName: parsed.data.firstName, clientName: client.name, loginUrl }) })).ok;
+    message = sent ? `Added. ${parsed.data.firstName} got a welcome email with how to sign in.` : "Added, but the welcome email didn't send. Use Resend welcome email.";
   } else {
     await sendEmail({ to: email, ...accessAddedEmail({ firstName: parsed.data.firstName, clientName: client.name, loginUrl }) });
     message = `Added. ${parsed.data.firstName} already has a login, so they'll see this profile next time they sign in.`;
@@ -72,7 +71,7 @@ export async function addClientLogin(_: AdminFormState, form: FormData): Promise
   return { message };
 }
 
-/** Admin: send a fresh welcome (set-password) email, e.g. after the first one expired */
+/** Admin: send the welcome email again */
 export async function resendWelcome(form: FormData) {
   const viewer = await requireAdmin();
   const clientId = String(form.get("client_id") ?? "");
@@ -81,10 +80,7 @@ export async function resendWelcome(form: FormData) {
   if (!client) return;
   const login = (await listClientLogins(viewer, clientId)).find((l) => l.userId === userId);
   if (!login) return;
-  const link = await makePasswordLink(login.email, "welcome");
-  if (link) {
-    await sendEmail({ to: login.email, ...welcomeEmail({ firstName: login.firstName, clientName: client.name, link, loginUrl: `${await siteOrigin()}/login` }) });
-  }
+  await sendEmail({ to: login.email, ...welcomeEmail({ firstName: login.firstName, clientName: client.name, loginUrl: `${await siteOrigin()}/login` }) });
   revalidatePath(`/admin/clients/${client.slug}`);
 }
 
@@ -128,4 +124,80 @@ export async function editProfile(_: AdminFormState, form: FormData): Promise<Ad
   revalidatePath(`/admin/clients/${client.slug}`);
   revalidatePath("/admin/clients");
   return { message: "Saved." };
+}
+
+// All clients page -------------------------------------------------------------
+
+const siteSchema = z.object({
+  userId: z.uuid(),
+  clientId: z.string().trim(),
+  website: z.string().trim().max(200),
+  firstName: z.string().trim().max(60),
+});
+
+/** Admin: approve a sign-up, or add another website to a client. Emails them either way. */
+export async function addSiteToAccount(_: AdminFormState, form: FormData): Promise<AdminFormState> {
+  const viewer = await requireAdmin();
+  const parsed = siteSchema.safeParse({
+    userId: form.get("user_id"),
+    clientId: form.get("client_id") ?? "",
+    website: form.get("website") ?? "",
+    firstName: form.get("first_name") ?? "",
+  });
+  if (!parsed.success) return { error: "Pick a website or type a new address." };
+  const d = parsed.data;
+  if (!d.clientId && !d.website) return { error: "Pick a website or type a new address." };
+  const res = await addWebsiteToAccount(viewer, { userId: d.userId, clientId: d.clientId || null, website: d.clientId ? null : d.website, firstName: d.firstName || null });
+  if (!res.ok) return { error: res.error };
+  const acct = (await listAccounts(viewer)).find((a) => a.userId === d.userId);
+  const loginUrl = `${await siteOrigin()}/login`;
+  const firstName = d.firstName || acct?.name.split(" ")[0] || "";
+  if (acct?.email) {
+    const mail = res.firstSite ? welcomeEmail({ firstName, clientName: res.clientName, loginUrl }) : accessAddedEmail({ firstName, clientName: res.clientName, loginUrl });
+    await sendEmail({ to: acct.email, ...mail });
+  }
+  revalidatePath("/admin", "layout");
+  const name = res.clientName.replace(/\.$/, "");
+  return { message: res.firstSite ? `Approved. ${acct?.email ?? "They"} can now see ${name}.` : `Added ${name}.` };
+}
+
+const newClientSchema = z.object({
+  email: z.email("Enter a valid email address."),
+  firstName: z.string().trim().max(60),
+  clientId: z.string().trim(),
+  website: z.string().trim().max(200),
+});
+
+/** Admin: add a client by email and give them a website in one step */
+export async function addClientAccount(_: AdminFormState, form: FormData): Promise<AdminFormState> {
+  const viewer = await requireAdmin();
+  const parsed = newClientSchema.safeParse({ email: form.get("email"), firstName: form.get("first_name") ?? "", clientId: form.get("client_id") ?? "", website: form.get("website") ?? "" });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const d = parsed.data;
+  if (!d.clientId && !d.website) return { error: "Pick a website or type a new address." };
+  const login = await ensureLogin(viewer, d.email, d.firstName);
+  if (!login.ok) return { error: login.error };
+  const f = new FormData();
+  f.set("user_id", login.userId);
+  f.set("client_id", d.clientId);
+  f.set("website", d.website);
+  f.set("first_name", d.firstName);
+  return addSiteToAccount({}, f);
+}
+
+/** Admin: take one website away from a client */
+export async function removeSiteFromAccount(form: FormData) {
+  const viewer = await requireAdmin();
+  const clientId = String(form.get("client_id") ?? "");
+  const userId = String(form.get("user_id") ?? "");
+  if (!(await listClients(viewer)).some((c) => c.id === clientId)) return;
+  await revokeClientAccess(viewer, clientId, userId);
+  revalidatePath("/admin", "layout");
+}
+
+/** Admin: delete a sign-up that has no websites */
+export async function deleteSignup(form: FormData) {
+  const viewer = await requireAdmin();
+  await removeSignup(viewer, String(form.get("user_id") ?? ""));
+  revalidatePath("/admin", "layout");
 }

@@ -94,3 +94,28 @@ export async function verifyAdminCode(code: string): Promise<{ ok: true } | { ok
   await db.from("admin_login_codes").update({ verified_at: new Date().toISOString() }).eq("session_id", s.sessionId);
   return { ok: true };
 }
+
+/**
+ * Signing in with an emailed code already proves the admin has the inbox, so that
+ * login session skips the second code. Called right after verifyOtp, with its token.
+ */
+export async function markAdminSessionVerified(accessToken: string): Promise<boolean> {
+  try {
+    const claims = JSON.parse(Buffer.from(accessToken.split(".")[1], "base64url").toString()) as { session_id?: string; sub?: string };
+    if (!claims.session_id || !claims.sub) return false;
+    const now = new Date().toISOString();
+    const { error } = await supabaseAdmin().from("admin_login_codes").upsert({
+      session_id: claims.session_id,
+      user_id: claims.sub,
+      code_hash: "email-code-sign-in",
+      expires_at: now,
+      attempts: 0,
+      sends: 0,
+      verified_at: now,
+      created_at: now,
+    });
+    return !error;
+  } catch {
+    return false;
+  }
+}

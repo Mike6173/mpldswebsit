@@ -7,7 +7,8 @@ export type AdminSection = { slug: string; label: string; key: string };
 // `key` is the "g then key" shortcut
 export const ADMIN_NAV: AdminSection[] = [
   { slug: "", label: "Dashboard", key: "h" },
-  { slug: "clients", label: "Clients", key: "c" },
+  { slug: "accounts", label: "All clients", key: "a" },
+  { slug: "clients", label: "Websites", key: "c" },
   { slug: "tickets", label: "Requests", key: "i" },
   { slug: "settings", label: "Settings", key: "," },
 ];

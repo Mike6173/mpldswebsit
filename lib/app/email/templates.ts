@@ -32,18 +32,18 @@ function button(href: string, label: string) {
 </td></tr></table>`;
 }
 
-/** To a new client login: set a password to get in */
-export function welcomeEmail(o: { firstName: string; clientName: string; link: string; loginUrl: string }) {
+/** To a new client login: their portal is ready, sign in with an email code */
+export function welcomeEmail(o: { firstName: string; clientName: string; loginUrl: string }) {
   const subject = `Your ${o.clientName} client portal is ready`;
+  const hi = o.firstName ? `Hi ${esc(o.firstName)}, your portal is ready` : "Your portal is ready";
   const html = layout({
-    preview: "Set your password to see your calls, reviews and what I'm working on.",
-    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Hi ${esc(o.firstName)}, your portal is ready</p>
+    preview: "Sign in with your email to see your calls, reviews and what I'm working on.",
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">${hi}</p>
 <p style="margin:0 0 12px;color:${C.ink2};">I set up a client portal for <strong style="color:${C.ink};">${esc(o.clientName)}</strong>. It's where you'll see your calls, reviews and what I've been working on, and where you can send me requests.</p>
-<p style="margin:0;color:${C.ink2};">Pick a password to get started:</p>
-${button(o.link, "Set my password")}
-<p style="margin:0;font-size:14px;color:${C.ink3};">This button works for 1 hour. After that, go to <a href="${esc(o.loginUrl)}" style="color:${C.ink3};">${esc(o.loginUrl.replace(/^https?:\/\//, ""))}</a> and use "Forgot your password?" to get a fresh one.</p>`,
+<p style="margin:0;color:${C.ink2};">There's no password. Enter this email address on the sign-in page and I'll email you a 6-digit code.</p>
+${button(o.loginUrl, "Sign in")}`,
   });
-  const text = `Hi ${o.firstName}, I set up a client portal for ${o.clientName}.\n\nSet your password here (works for 1 hour): ${o.link}\n\nAfter that, go to ${o.loginUrl} and use "Forgot your password?".\n\nMike Lopez, MPL Digital Services, (732) 533-8578`;
+  const text = `${o.firstName ? `Hi ${o.firstName}, ` : ""}I set up a client portal for ${o.clientName}.\n\nSign in here with this email address. You'll get a 6-digit code, no password needed: ${o.loginUrl}\n\nMike Lopez, MPL Digital Services, (732) 533-8578`;
   return { subject, html, text };
 }
 
@@ -52,11 +52,38 @@ export function accessAddedEmail(o: { firstName: string; clientName: string; log
   const subject = `You can now see ${o.clientName} in your portal`;
   const html = layout({
     preview: `${o.clientName} was added to your client portal.`,
-    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Hi ${esc(o.firstName)}</p>
-<p style="margin:0;color:${C.ink2};">I added <strong style="color:${C.ink};">${esc(o.clientName)}</strong> to your client portal. Sign in with your usual email and password, then switch to it at the top of the page.</p>
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">${o.firstName ? `Hi ${esc(o.firstName)}` : "Good news"}</p>
+<p style="margin:0;color:${C.ink2};">I added <strong style="color:${C.ink};">${esc(o.clientName)}</strong> to your client portal. Sign in with your email, then switch to it at the top of the page.</p>
 ${button(o.loginUrl, "Sign in")}`,
   });
-  const text = `Hi ${o.firstName}, I added ${o.clientName} to your client portal. Sign in with your usual email and password: ${o.loginUrl}\n\nMike`;
+  const text = `${o.firstName ? `Hi ${o.firstName}, ` : ""}I added ${o.clientName} to your client portal. Sign in with your email: ${o.loginUrl}\n\nMike`;
+  return { subject, html, text };
+}
+
+/** Sign-in and create-account code */
+export function signInCodeEmail(o: { code: string }) {
+  const subject = `${o.code} is your MPL Digital Services sign-in code`;
+  const html = layout({
+    preview: "Your sign-in code. It works for 1 hour.",
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Your sign-in code</p>
+<p style="margin:16px 0;font-size:34px;font-weight:700;letter-spacing:8px;color:${C.ink};font-family:Menlo,Consolas,monospace;">${esc(o.code)}</p>
+<p style="margin:0;color:${C.ink2};">Type it on the sign-in page. It works for 1 hour and only once.</p>
+<p style="margin:12px 0 0;font-size:14px;color:${C.ink3};">Didn't ask for this? Ignore it. Nobody can sign in without the code.</p>`,
+  });
+  const text = `Your MPL Digital Services sign-in code: ${o.code}\n\nIt works for 1 hour and only once. Didn't ask for this? Ignore it.`;
+  return { subject, html, text };
+}
+
+/** To Mike when someone new confirms their email */
+export function newSignupEmail(o: { email: string; link: string }) {
+  const subject = `New sign-up: ${o.email}`;
+  const html = layout({
+    preview: "Someone created a portal account. Approve it and pick their website.",
+    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">${esc(o.email)} created an account</p>
+<p style="margin:0;color:${C.ink2};">They can't see anything until you approve them and connect a website.</p>
+${button(o.link, "Review in All clients")}`,
+  });
+  const text = `${o.email} created a portal account. Approve them and connect a website: ${o.link}`;
   return { subject, html, text };
 }
 
@@ -71,20 +98,6 @@ ${button(o.link, "Choose a new password")}
 <p style="margin:0;font-size:14px;color:${C.ink3};">Didn't ask for this? Ignore it and your password stays the same.</p>`,
   });
   const text = `Pick a new password for your MPL Digital Services client portal (works for 1 hour):\n\n${o.link}\n\nDidn't ask for this? Ignore it and your password stays the same.`;
-  return { subject, html, text };
-}
-
-/** Someone used "Create account" on the login page */
-export function createAccountEmail(o: { link: string }) {
-  const subject = "Create your MPL Digital Services password";
-  const html = layout({
-    preview: "One step left: pick a password for your client portal.",
-    body: `<p style="margin:0 0 12px;font-size:22px;font-weight:600;">Create your password</p>
-<p style="margin:0;color:${C.ink2};">Thanks for signing up for the MPL Digital Services client portal. Pick a password and you can sign in. This button works for 1 hour.</p>
-${button(o.link, "Create my password")}
-<p style="margin:0;font-size:14px;color:${C.ink3};">Didn't sign up? Ignore this email and nothing happens.</p>`,
-  });
-  const text = `Create your password for the MPL Digital Services client portal (works for 1 hour):\n\n${o.link}\n\nDidn't sign up? Ignore this email and nothing happens.`;
   return { subject, html, text };
 }
 

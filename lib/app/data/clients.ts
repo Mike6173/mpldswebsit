@@ -4,6 +4,7 @@ import { isDemoMode } from "@/lib/app/env";
 import { demoData } from "@/lib/app/demo";
 import { supabaseServer } from "@/lib/app/supabase/server";
 import { supabaseAdmin } from "@/lib/app/supabase/admin";
+import { listClients } from "@/lib/app/data";
 import type { Client, Viewer } from "@/lib/app/data/types";
 
 // Admin side of client profiles: one profile per client website, and the
@@ -324,4 +325,183 @@ export async function declineDomainRequest(viewer: Viewer, id: string): Promise<
   const sb = await supabaseServer();
   const { error } = await sb.from("domain_requests").update({ status: "declined", decided_at: new Date().toISOString() }).eq("id", id);
   if (error) throw error;
+}
+
+// All clients: every login and the websites it can see ---------------------------
+
+export interface AccountSite {
+  clientId: string;
+  name: string;
+  slug: string;
+  domain: string | null;
+}
+
+export interface AccountRow {
+  userId: string;
+  email: string;
+  name: string;
+  createdAt: string;
+  lastSignIn: string | null;
+  sites: AccountSite[];
+  /** Domains they asked for in the portal that Mike hasn't decided on */
+  asked: { id: string; domain: string }[];
+}
+
+/** Admin: every client login, newest first. Logins with no websites are waiting for approval. */
+export async function listAccounts(viewer: Viewer): Promise<AccountRow[]> {
+  assertAdmin(viewer);
+  if (isDemoMode()) {
+    const d = await demoData();
+    const byUser = new Map<string, AccountRow>();
+    const siteOf = (clientId: string): AccountSite | null => {
+      const c = d.clients.find((x) => x.id === clientId);
+      return c ? { clientId: c.id, name: c.name, slug: c.slug, domain: d.sites.find((x) => x.client_id === c.id)?.domain ?? null } : null;
+    };
+    for (const s of d.signups) byUser.set(s.user_id, { userId: s.user_id, email: s.email, name: "", createdAt: s.created_at, lastSignIn: s.created_at, sites: [], asked: [] });
+    for (const u of d.clientUsers) {
+      const row = byUser.get(u.user_id) ?? { userId: u.user_id, email: u.email, name: u.full_name, createdAt: d.anchor, lastSignIn: d.anchor, sites: [], asked: [] };
+      if (!row.name) row.name = u.full_name;
+      const site = siteOf(u.client_id);
+      if (site && !row.sites.some((x) => x.clientId === site.clientId)) row.sites.push(site);
+      byUser.set(u.user_id, row);
+    }
+    for (const r of d.domainRequests.filter((x) => x.status === "pending")) {
+      const row = byUser.get(r.user_id) ?? { userId: r.user_id, email: r.email ?? "", name: r.full_name ?? "", createdAt: r.created_at, lastSignIn: r.created_at, sites: [], asked: [] };
+      row.asked.push({ id: r.id, domain: r.domain });
+      byUser.set(r.user_id, row);
+    }
+    return [...byUser.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+
+  const admin = supabaseAdmin();
+  const [{ data: users }, { data: profiles }, { data: links }, { data: clients }, { data: sites }, { data: asks }] = await Promise.all([
+    admin.auth.admin.listUsers({ perPage: 1000 }),
+    admin.from("profiles").select("user_id, role, full_name, email"),
+    admin.from("client_users").select("user_id, client_id, first_name"),
+    admin.from("clients").select("id, name, slug"),
+    admin.from("sites").select("client_id, domain"),
+    admin.from("domain_requests").select("id, user_id, domain").eq("status", "pending"),
+  ]);
+  const role = new Map((profiles ?? []).map((p) => [p.user_id as string, p]));
+  return (users?.users ?? [])
+    .filter((u) => role.get(u.id)?.role !== "admin")
+    .map((u) => {
+      const mine = (links ?? []).filter((l) => l.user_id === u.id);
+      return {
+        userId: u.id,
+        email: u.email ?? (role.get(u.id)?.email as string) ?? "",
+        name: (role.get(u.id)?.full_name as string) || (mine[0]?.first_name as string) || "",
+        createdAt: u.created_at,
+        lastSignIn: u.last_sign_in_at ?? null,
+        sites: mine.flatMap((l) => {
+          const c = (clients ?? []).find((x) => x.id === l.client_id);
+          return c ? [{ clientId: c.id as string, name: c.name as string, slug: c.slug as string, domain: ((sites ?? []).find((x) => x.client_id === c.id)?.domain as string) ?? null }] : [];
+        }),
+        asked: (asks ?? []).filter((a) => a.user_id === u.id).map((a) => ({ id: a.id as string, domain: a.domain as string })),
+      };
+    })
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+/** Logins waiting for Mike: they confirmed their email but see no website yet */
+export const isWaiting = (a: AccountRow) => a.sites.length === 0 && (Boolean(a.lastSignIn) || a.asked.length > 0);
+
+/** Find the profile for a domain, or make a new one named after it */
+async function profileForWebsite(viewer: Viewer, website: string): Promise<{ id: string; name: string; isNew: boolean } | null> {
+  const site = normalizeUrl(website);
+  if (!site) return null;
+  if (isDemoMode()) {
+    const d = await demoData();
+    const hit = d.sites.find((x) => x.domain.replace(/^www\./, "") === site.domain);
+    const c = hit && d.clients.find((x) => x.id === hit.client_id);
+    if (c) return { id: c.id, name: c.name, isNew: false };
+  } else {
+    const sb = await supabaseServer();
+    const { data: hit } = await sb.from("sites").select("client_id, clients(name)").in("domain", [site.domain, `www.${site.domain}`]).limit(1).maybeSingle();
+    if (hit) return { id: hit.client_id as string, name: ((hit.clients as unknown as { name: string } | null)?.name as string) ?? site.domain, isNew: false };
+  }
+  const c = await createClientProfile(viewer, { name: site.domain, websiteUrl: site.url, industry: null });
+  return { id: c.id, name: c.name, isNew: true };
+}
+
+export type AddSiteResult = { ok: true; clientName: string; firstSite: boolean } | { ok: false; error: string };
+
+/**
+ * Admin: connect a website to a login. Pick an existing profile, or type an address
+ * (an existing profile for that domain is reused, otherwise a new one is made).
+ * Also closes any matching "add a domain" request from that person.
+ */
+export async function addWebsiteToAccount(
+  viewer: Viewer,
+  input: { userId: string; clientId: string | null; website: string | null; firstName: string | null },
+): Promise<AddSiteResult> {
+  assertAdmin(viewer);
+  const accounts = await listAccounts(viewer);
+  const acct = accounts.find((a) => a.userId === input.userId);
+  if (!acct) return { ok: false, error: "Couldn't find that login." };
+
+  let target: { id: string; name: string } | null = null;
+  if (input.clientId) {
+    const c = (await listClients(viewer)).find((x) => x.id === input.clientId);
+    if (c) target = { id: c.id, name: c.name };
+  } else if (input.website) {
+    target = await profileForWebsite(viewer, input.website);
+    if (!target) return { ok: false, error: "That doesn't look like a website address. Try something like bayshore.com." };
+  }
+  if (!target) return { ok: false, error: "Pick a website or type a new address." };
+  if (acct.sites.some((x) => x.clientId === target.id)) return { ok: false, error: `They can already see ${target.name}.` };
+
+  const firstName = input.firstName?.trim() || acct.name.split(" ")[0] || "";
+  if (isDemoMode()) {
+    const d = await demoData();
+    d.clientUsers.push({ user_id: acct.userId, client_id: target.id, first_name: firstName, full_name: acct.name || firstName, email: acct.email });
+    d.signups = d.signups.filter((x) => x.user_id !== acct.userId);
+    const domain = d.sites.find((x) => x.client_id === target.id)?.domain;
+    for (const r of d.domainRequests) if (r.user_id === acct.userId && r.domain === domain && r.status === "pending") Object.assign(r, { status: "approved", client_id: target.id, decided_at: new Date().toISOString() });
+  } else {
+    const sb = await supabaseServer();
+    const { error } = await sb.from("client_users").insert({ user_id: acct.userId, client_id: target.id, first_name: firstName || null });
+    if (error && error.code !== "23505") return { ok: false, error: "Couldn't connect that website. Try again." };
+    const { data: dom } = await sb.from("sites").select("domain").eq("client_id", target.id);
+    const domains = (dom ?? []).map((x) => (x.domain as string).replace(/^www\./, ""));
+    const done = acct.asked.filter((a) => domains.includes(a.domain)).map((a) => a.id);
+    if (done.length) await sb.from("domain_requests").update({ status: "approved", client_id: target.id, decided_at: new Date().toISOString() }).in("id", done);
+  }
+  return { ok: true, clientName: target.name, firstSite: acct.sites.length === 0 };
+}
+
+/** Admin: delete a sign-up that never got a website (spam, typo, wrong person) */
+export async function removeSignup(viewer: Viewer, userId: string): Promise<boolean> {
+  assertAdmin(viewer);
+  const acct = (await listAccounts(viewer)).find((a) => a.userId === userId);
+  if (!acct || acct.sites.length) return false;
+  if (isDemoMode()) {
+    const d = await demoData();
+    d.signups = d.signups.filter((x) => x.user_id !== userId);
+    d.domainRequests = d.domainRequests.filter((x) => x.user_id !== userId);
+    return true;
+  }
+  const { error } = await supabaseAdmin().auth.admin.deleteUser(userId);
+  return !error;
+}
+
+/** Admin: find or make a client login for an email (no password; they sign in with a code) */
+export async function ensureLogin(viewer: Viewer, email: string, firstName: string): Promise<{ ok: true; userId: string } | { ok: false; error: string }> {
+  assertAdmin(viewer);
+  const e = email.trim().toLowerCase();
+  if (isDemoMode()) {
+    const d = await demoData();
+    const known = d.clientUsers.find((u) => u.email === e)?.user_id ?? d.signups.find((s) => s.email === e)?.user_id;
+    if (known) return { ok: true, userId: known };
+    const userId = randomUUID();
+    d.signups.push({ user_id: userId, email: e, created_at: new Date().toISOString() });
+    return { ok: true, userId };
+  }
+  const admin = supabaseAdmin();
+  const { data: profile } = await admin.from("profiles").select("user_id, role").ilike("email", e).maybeSingle();
+  if (profile?.role === "admin") return { ok: false, error: "That's an admin login. Use the client's own email." };
+  if (profile) return { ok: true, userId: profile.user_id as string };
+  const { data, error } = await admin.auth.admin.createUser({ email: e, email_confirm: true, user_metadata: { full_name: firstName } });
+  if (error || !data.user) return { ok: false, error: "Couldn't create that login. Check the email and try again." };
+  return { ok: true, userId: data.user.id };
 }

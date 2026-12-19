@@ -2,8 +2,8 @@ import Link from "next/link";
 import { io } from "next/cache";
 import { Panel, crmButton, crmTable } from "@/components/app/admin/crm";
 import { ClientSelect, DeleteForm, Label, NoClients, SubmitButton, field } from "@/components/app/admin/kit";
-import { addTask, approveDomain, declineDomain, deleteTask, setTaskStatus } from "@/app/actions/admin";
-import { listDomainRequests } from "@/lib/app/data/clients";
+import { addTask, deleteTask, setTaskStatus } from "@/app/actions/admin";
+import { isWaiting, listAccounts } from "@/lib/app/data/clients";
 import { clientHref } from "@/components/app/admin/client/shared";
 import { requireAdmin } from "@/lib/app/auth";
 import { isDemoMode } from "@/lib/app/env";
@@ -29,8 +29,8 @@ export default async function AdminHome() {
   const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const lastMonthKey = `${lastMonth.getFullYear()}-${String(lastMonth.getMonth() + 1).padStart(2, "0")}-01`;
 
-  const [domainRequests, tickets, tasks, leads, reviews, work, reports, billing, unpaid, sync] = await Promise.all([
-    listDomainRequests(viewer),
+  const [accounts, tickets, tasks, leads, reviews, work, reports, billing, unpaid, sync] = await Promise.all([
+    listAccounts(viewer),
     listTickets(viewer),
     list<Task>(viewer, "tasks", { filters: [["status", "eq", "open"]], order: ["due_date", "asc"] }),
     list<Lead>(viewer, "leads", { filters: [["occurred_at", "gte", days30]], select: "id, client_id, occurred_at, status, type, job_value" }),
@@ -57,6 +57,7 @@ export default async function AdminHome() {
     }),
   );
 
+  const waiting = accounts.filter(isWaiting);
   const newTickets = tickets.filter((t) => t.status === "open");
   const overdue = tasks.filter((t) => t.due_date && t.due_date < today);
   const badReviews = reviews.filter((r) => r.rating <= 3 && !r.reply);
@@ -122,43 +123,28 @@ export default async function AdminHome() {
           </dl>
         )}
       </section>
-      {domainRequests.length > 0 && (
-        <Panel title="Website requests" note={domainRequests.length} className="mb-5" bodyClassName="p-0">
+      {waiting.length > 0 && (
+        <Panel
+          title="Waiting for approval"
+          note={waiting.length}
+          className="mb-5"
+          bodyClassName="p-0"
+          actions={
+            <Link href="/admin/accounts" className={crmButton.primary}>
+              Review
+            </Link>
+          }
+        >
           <ul>
-            {domainRequests.map((r) => (
-              <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-crm-line px-4 py-3 first:border-t-0">
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium">{r.domain}</p>
-                  <p className="text-ink-2">
-                    {r.name && r.name !== r.email ? `${r.name}, ` : ""}
-                    {r.email ?? "Unknown login"} asked {fmtDay(r.createdAt)}.{" "}
-                    {r.existing ? (
-                      <>
-                        Already a profile:{" "}
-                        <Link href={`/admin/clients/${r.existing.slug}`} className="underline">
-                          {r.existing.name}
-                        </Link>
-                        . Approving gives them access to it.
-                      </>
-                    ) : (
-                      "New site. Approving makes a prospect profile."
-                    )}
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  <form action={approveDomain}>
-                    <input type="hidden" name="id" value={r.id} />
-                    <button type="submit" className={crmButton.primary}>
-                      Approve
-                    </button>
-                  </form>
-                  <form action={declineDomain}>
-                    <input type="hidden" name="id" value={r.id} />
-                    <button type="submit" className={crmButton.secondary}>
-                      Decline
-                    </button>
-                  </form>
-                </div>
+            {waiting.slice(0, 5).map((a) => (
+              <li key={a.userId} className="border-t border-crm-line first:border-t-0">
+                <Link href="/admin/accounts" className="flex flex-wrap items-baseline gap-x-3 px-4 py-2.5 hover:bg-crm-head">
+                  <span className="font-medium break-all">{a.email}</span>
+                  <span className="text-[13px] text-ink-3">
+                    signed up {fmtDay(a.createdAt)}
+                    {a.asked.length > 0 && `, asked for ${a.asked.map((x) => x.domain).join(", ")}`}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

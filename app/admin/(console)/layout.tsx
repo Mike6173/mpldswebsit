@@ -8,17 +8,19 @@ import { signOut } from "@/app/actions/auth";
 import { requireAdmin } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
 import { listTickets } from "@/lib/app/data/tickets";
+import { isWaiting, listAccounts } from "@/lib/app/data/clients";
 
 // Glass shell: navy sky, frosted side panel, light content sheet.
 // The shell is static and prerendered. Anything that needs the signed-in user
 // streams in inside <Suspense>. Every page also calls requireAdmin itself.
 
-function groups(openTickets: number): GlassGroup[] {
+function groups(openTickets: number, waiting: number): GlassGroup[] {
   return [
     {
       items: [
         { href: "/admin", label: "Dashboard", icon: "dashboard", exact: true },
-        { href: "/admin/clients", label: "Clients", icon: "clients" },
+        { href: "/admin/accounts", label: "All clients", icon: "clients", count: waiting },
+        { href: "/admin/clients", label: "Websites", icon: "globe" },
         { href: "/admin/tickets", label: "Requests", icon: "requests", count: openTickets },
       ],
     },
@@ -44,17 +46,21 @@ async function User() {
   );
 }
 
+async function navGroups() {
+  const viewer = await requireAdmin();
+  const [tickets, accounts] = await Promise.all([listTickets(viewer), listAccounts(viewer)]);
+  return groups(tickets.filter((t) => t.status === "open").length, accounts.filter(isWaiting).length);
+}
+
 async function SideNav() {
-  const tickets = await listTickets(await requireAdmin());
-  return <GlassNav label="Admin" groups={groups(tickets.filter((t) => t.status === "open").length)} />;
+  return <GlassNav label="Admin" groups={await navGroups()} />;
 }
 
 async function MobileBar() {
-  const tickets = await listTickets(await requireAdmin());
   return (
     <GlassMobileBar
       home="/admin"
-      groups={groups(tickets.filter((t) => t.status === "open").length)}
+      groups={await navGroups()}
       actions={<SearchIconButton />}
       drawerExtra={
         <Link href="/admin/clients/new" className="flex items-center justify-center gap-2 rounded-2xl bg-st-new px-3 py-3 text-[15px] font-medium text-white">

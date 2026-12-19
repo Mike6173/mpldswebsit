@@ -5,15 +5,15 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { DEMO_COOKIE, REQUIRE_ADMIN_MFA, isDemoMode } from "@/lib/app/env";
 import { getViewer } from "@/lib/app/auth";
-import { sendAdminCode, verifyAdminCode } from "@/lib/app/admin-code";
+import { markAdminSessionVerified, sendAdminCode, verifyAdminCode } from "@/lib/app/admin-code";
 import { demoViewer } from "@/lib/app/demo";
 import { PORTAL_CLIENT_COOKIE } from "@/lib/app/data";
 import { allowEmail } from "@/lib/app/email-throttle";
-import { makePasswordLink } from "@/lib/app/password-link";
+import { makePasswordLink, siteOrigin } from "@/lib/app/password-link";
 import { supabaseServer } from "@/lib/app/supabase/server";
 import { supabaseAdmin } from "@/lib/app/supabase/admin";
-import { sendEmail } from "@/lib/app/email/send";
-import { createAccountEmail, resetPasswordEmail } from "@/lib/app/email/templates";
+import { MIKE_EMAIL, sendEmail } from "@/lib/app/email/send";
+import { newSignupEmail, resetPasswordEmail, signInCodeEmail } from "@/lib/app/email/templates";
 
 export type FormState = { ok?: boolean; error?: string; message?: string };
 
@@ -58,7 +58,7 @@ export async function resendAdminCode(): Promise<FormState> {
   return { message: "New code sent. Check your email." };
 }
 
-/** Everyone signs in with email and password. Mike creates client logins in the admin. */
+/** Sign in with a password (still works for logins that set one). Most people use an email code. */
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   const parsed = signInSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
@@ -88,36 +88,67 @@ export async function requestPasswordReset(_: FormState, form: FormData): Promis
   return { ok: true, message: sent };
 }
 
+export type CodeState = FormState & { email?: string };
+
 /**
- * "Create account" on the login page: just an email. We make the login with no password and
- * email a link to create one. Same reply whether or not the email already has a login,
- * so nobody can use this to find out who our clients are.
+ * Step 1 of signing in or creating an account: just an email. We email a 6-digit code.
+ * New emails get a login made here, with no access to anything until Mike approves it.
+ * The reply is the same whether or not the email already had a login.
  */
-export async function createAccount(_: FormState, form: FormData): Promise<FormState> {
-  if (String(form.get("website") ?? "")) return { ok: true, message: "" }; // spam trap
-  const parsed = emailSchema.safeParse(form.get("email"));
+export async function sendSignInCode(_: CodeState, form: FormData): Promise<CodeState> {
+  if (String(form.get("website") ?? "")) return { ok: true, email: "" }; // spam trap
+  const parsed = emailSchema.safeParse(String(form.get("email") ?? "").trim());
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const email = parsed.data.toLowerCase();
-  const sent = `Check your email. The portal sent a link to ${email} to create your password.`;
-  if (isDemoMode()) return { ok: true, message: sent };
+  const sent: CodeState = { ok: true, email, message: `We sent a 6-digit code to ${email}. It can take a minute to arrive.` };
+  if (isDemoMode()) return sent;
 
-  // Rate limited per address and per visitor. Same reply either way.
-  if (!(await allowEmail(email, "create"))) return { ok: true, message: sent };
+  // One code per address every few minutes, and caps per visitor. Same reply either way.
+  if (!(await allowEmail(email, "code"))) return { ...sent, message: `A code was sent to ${email} in the last few minutes. Check your inbox and spam folder.` };
   const admin = supabaseAdmin();
-  const { data: profile } = await admin.from("profiles").select("user_id, role").ilike("email", email).maybeSingle();
-  if (profile?.role === "admin") return { ok: true, message: sent };
-  if (profile) {
-    // Already has a login: send a normal reset link instead
-    const link = await makePasswordLink(email, "reset");
-    if (link) await sendEmail({ to: email, ...resetPasswordEmail({ link }) });
-    return { ok: true, message: sent };
+  const { data: profile } = await admin.from("profiles").select("user_id").ilike("email", email).maybeSingle();
+  if (!profile) {
+    const { error } = await admin.auth.admin.createUser({ email, email_confirm: true });
+    if (error && !/already/i.test(error.message)) return { error: "Couldn't send a code to that email. Check it and try again." };
   }
-  const { error } = await admin.auth.admin.createUser({ email, email_confirm: true });
-  if (error) return { error: "Couldn't create that account. Check the email and try again." };
-  const link = await makePasswordLink(email, "create");
-  const res = link ? await sendEmail({ to: email, ...createAccountEmail({ link }) }) : { ok: false };
-  if (!res.ok) return { error: "The account was made but the email didn't send. Use \"Forgot your password?\" to get a new link." };
-  return { ok: true, message: sent };
+  const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email });
+  const code = data?.properties?.email_otp;
+  if (error || !code) {
+    console.error("[auth] code link failed", error?.message);
+    return { error: "Something went wrong. Try again in a minute." };
+  }
+  const res = await sendEmail({ to: email, ...signInCodeEmail({ code }) });
+  if (!res.ok) return { error: "The code email didn't send. Try again in a minute." };
+  return sent;
+}
+
+/** Step 2: check the code. Admins skip the second code, since this was already one. */
+export async function verifySignInCode(_: CodeState, form: FormData): Promise<CodeState> {
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const code = String(form.get("code") ?? "").replace(/\D/g, "");
+  const keep = { ok: true, email };
+  if (code.length < 6) return { ...keep, error: "Enter the 6 digits from the email." };
+  if (isDemoMode()) return { ...keep, error: "Codes need Supabase. Use a demo account below." };
+
+  const sb = await supabaseServer();
+  const { data, error } = await sb.auth.verifyOtp({ email, token: code, type: "email" });
+  if (error || !data.user || !data.session) return { ...keep, error: "That code isn't right or has expired. Check the newest email, or send a new code." };
+
+  const db = supabaseAdmin();
+  const [{ data: profile }, { count }] = await Promise.all([
+    db.from("profiles").select("role").eq("user_id", data.user.id).single(),
+    db.from("client_users").select("client_id", { count: "exact", head: true }).eq("user_id", data.user.id),
+  ]);
+  if (profile?.role === "admin") {
+    await markAdminSessionVerified(data.session.access_token);
+    redirect("/admin");
+  }
+  // Brand new and not connected to a website yet: tell Mike once
+  const isNew = Date.now() - new Date(data.user.created_at).getTime() < 2 * 60 * 60 * 1000;
+  if (!count && isNew && (await allowEmail(email, "signup-notice"))) {
+    await sendEmail({ to: MIKE_EMAIL, ...newSignupEmail({ email, link: `${await siteOrigin()}/admin/accounts` }) });
+  }
+  redirect("/portal");
 }
 
 /**

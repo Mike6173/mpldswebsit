@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/app/auth/shell";
-import { CreateAccountForm, ForgotPasswordForm, SignInForm } from "@/components/app/auth/forms";
+import { EmailCodeForm, ForgotPasswordForm, SignInForm } from "@/components/app/auth/forms";
 import { Button } from "@/components/app/ui/button";
 import { demoSignIn } from "@/app/actions/auth";
 import { getViewer } from "@/lib/app/auth";
@@ -11,7 +11,7 @@ import { demoData } from "@/lib/app/demo";
 
 export const metadata = { title: "Client login", robots: { index: false, follow: false } };
 
-type Search = Promise<{ forgot?: string; create?: string }>;
+type Search = Promise<{ forgot?: string; create?: string; password?: string }>;
 
 export default function LoginPage({ searchParams }: { searchParams: Search }) {
   return (
@@ -26,7 +26,7 @@ const link = "text-ink-2 underline underline-offset-4 hover:text-ink";
 async function Login({ searchParams }: { searchParams: Search }) {
   const viewer = await getViewer();
   if (viewer) redirect(viewer.role === "admin" ? "/admin" : "/portal");
-  const { forgot, create } = await searchParams;
+  const { forgot, create, password } = await searchParams;
 
   if (create) {
     return (
@@ -38,8 +38,8 @@ async function Login({ searchParams }: { searchParams: Search }) {
           </Link>
         }
       >
-        <p className="mb-8 text-[17px] leading-relaxed text-ink-2">Enter your email. The portal will send you a link to create your password.</p>
-        <CreateAccountForm />
+        <p className="mb-8 text-[17px] leading-relaxed text-ink-2">Just your email. I&apos;ll send a 6-digit code to confirm it&apos;s you. Once you&apos;re in, I connect your website to your account.</p>
+        <EmailCodeForm button="Create account" />
       </AuthShell>
     );
   }
@@ -60,19 +60,40 @@ async function Login({ searchParams }: { searchParams: Search }) {
     );
   }
 
+  if (password) {
+    return (
+      <AuthShell
+        title="Sign in with a password"
+        footer={
+          <Link href="/login" className={link}>
+            Use an email code instead
+          </Link>
+        }
+      >
+        <SignInForm />
+        <p className="mt-6 text-[15px]">
+          <Link href="/login?forgot=1" className={link}>
+            Forgot your password?
+          </Link>
+        </p>
+      </AuthShell>
+    );
+  }
+
   const seed = isDemoMode() ? await demoData() : null;
   return (
     <AuthShell title="Client login">
-      <SignInForm />
-      <p className="mt-6 text-[15px]">
-        <Link href="/login?forgot=1" className={link}>
-          Forgot your password?
-        </Link>
-      </p>
-      <p className="mt-3 text-[15px] text-ink-3">
+      <p className="mb-8 text-[17px] leading-relaxed text-ink-2">Enter your email and I&apos;ll send you a 6-digit code. No password needed.</p>
+      <EmailCodeForm />
+      <p className="mt-8 text-[15px] text-ink-3">
         New here?{" "}
         <Link href="/login?create=1" className={link}>
           Create account
+        </Link>
+      </p>
+      <p className="mt-3 text-[15px] text-ink-3">
+        <Link href="/login?password=1" className={link}>
+          Sign in with a password
         </Link>
       </p>
       {seed && <DemoAccounts seed={seed} />}

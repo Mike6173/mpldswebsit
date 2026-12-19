@@ -1,69 +1,55 @@
 import { Suspense } from "react";
-import { LogOut, Plus } from "lucide-react";
 import Link from "next/link";
 import { CommandPalette } from "@/components/app/admin/command-palette";
-import { GlassIconLink, GlassMobileBar, GlassNav, GlassUser, SearchIconButton, type GlassGroup } from "@/components/app/glass";
+import { MainAction, SearchButton, ShellAccount, SideNav, TabBar, type ShellItem } from "@/components/app/shell";
 import { Logo } from "@/components/logo";
 import { signOut } from "@/app/actions/auth";
 import { requireAdmin } from "@/lib/app/auth";
 import { listClients } from "@/lib/app/data";
 import { listTickets } from "@/lib/app/data/tickets";
 
-// Glass shell: navy sky, frosted side panel, light content sheet.
+// Foyer-style shell: light flat sidebar on desktop, bottom tab bar on phones.
 // The shell is static and prerendered. Anything that needs the signed-in user
 // streams in inside <Suspense>. Every page also calls requireAdmin itself.
 
-function groups(openTickets: number): GlassGroup[] {
+function items(openTickets = 0): ShellItem[] {
   return [
-    {
-      items: [
-        { href: "/admin", label: "Dashboard", icon: "dashboard", exact: true },
-        { href: "/admin/clients", label: "Clients", icon: "clients" },
-        { href: "/admin/tickets", label: "Requests", icon: "requests", count: openTickets },
-      ],
-    },
-    { label: "Setup", items: [{ href: "/admin/settings", label: "Settings", icon: "settings" }] },
+    { href: "/admin", label: "Dashboard", short: "Home", icon: "dashboard", exact: true },
+    { href: "/admin/clients", label: "Clients", icon: "clients", also: ["/admin/reports"], except: ["/admin/clients/new"] },
+    { href: "/admin/tickets", label: "Requests", icon: "requests", count: openTickets },
+    { href: "/admin/settings", label: "Settings", icon: "settings" },
   ];
 }
+const NEW_CLIENT: ShellItem = { href: "/admin/clients/new", label: "New client", short: "New", icon: "plus" };
 
-async function User() {
+const signOutButton = (
+  <form action={signOut}>
+    <button type="submit" className="text-[13px] text-ink-3 underline decoration-line underline-offset-4 hover:text-ink">
+      Sign out
+    </button>
+  </form>
+);
+
+async function openCount() {
+  const tickets = await listTickets(await requireAdmin());
+  return tickets.filter((t) => t.status === "open").length;
+}
+
+async function Nav() {
+  return (
+    <SideNav label="Admin" items={items(await openCount())}>
+      <SearchButton />
+    </SideNav>
+  );
+}
+
+async function Tabs() {
+  return <TabBar label="Admin" items={items(await openCount())} primary={NEW_CLIENT} />;
+}
+
+async function Account() {
   const viewer = await requireAdmin();
-  return (
-    <GlassUser
-      name={viewer.name}
-      email={viewer.email}
-      note={viewer.demo ? "demo" : undefined}
-      signOut={
-        <form action={signOut}>
-          <button type="submit" aria-label="Sign out" title="Sign out" className="grid h-8 w-8 place-items-center rounded-full text-white/60 hover:bg-white/10 hover:text-white">
-            <LogOut aria-hidden className="h-4 w-4" />
-          </button>
-        </form>
-      }
-    />
-  );
-}
-
-async function SideNav() {
-  const tickets = await listTickets(await requireAdmin());
-  return <GlassNav label="Admin" groups={groups(tickets.filter((t) => t.status === "open").length)} />;
-}
-
-async function MobileBar() {
-  const tickets = await listTickets(await requireAdmin());
-  return (
-    <GlassMobileBar
-      home="/admin"
-      groups={groups(tickets.filter((t) => t.status === "open").length)}
-      actions={<SearchIconButton />}
-      drawerExtra={
-        <Link href="/admin/clients/new" className="flex items-center justify-center gap-2 rounded-2xl bg-st-new px-3 py-3 text-[15px] font-medium text-white">
-          <Plus aria-hidden className="h-4 w-4" /> New client
-        </Link>
-      }
-      footer={<User />}
-    />
-  );
+  return <ShellAccount name={viewer.name} detail={viewer.email} note={viewer.demo ? "demo" : undefined} signOut={signOutButton} />;
 }
 
 async function Palette() {
@@ -73,36 +59,48 @@ async function Palette() {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="work-mode glass-app min-h-dvh lg:flex lg:p-3">
-      <aside className="glass-panel sticky top-3 hidden h-[calc(100dvh-24px)] w-[244px] shrink-0 flex-col self-start rounded-l-[28px] border-r-0 py-4 pl-3 lg:flex">
-        <div className="flex items-center gap-2 pr-3 pl-2">
-          <Link href="/admin" aria-label="Admin home" className="mr-auto">
-            <Logo tone="white" className="text-[11px]" />
-          </Link>
-          <SearchIconButton />
-          <GlassIconLink href="/admin/clients/new" label="New client" primary>
-            <Plus aria-hidden className="h-4 w-4" />
-          </GlassIconLink>
+    <div className="work-mode crm min-h-dvh lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-[256px] shrink-0 flex-col border-r border-line bg-surface px-4 pt-6 pb-5 lg:flex">
+        <Link href="/admin" aria-label="Admin home" className="px-2">
+          <Logo className="text-[12px]" />
+        </Link>
+        <p className="mt-2.5 px-2 text-[12.5px] leading-snug text-ink-3">Client console</p>
+        <div className="mt-6">
+          <MainAction href={NEW_CLIENT.href} label={NEW_CLIENT.label} icon="plus" />
         </div>
-        <div className="mt-4 flex-1 overflow-y-auto py-5">
-          <Suspense fallback={null}>
-            <SideNav />
+        <div className="mt-6 flex-1 overflow-y-auto">
+          <Suspense
+            fallback={
+              <SideNav label="Admin" items={items()}>
+                <SearchButton />
+              </SideNav>
+            }
+          >
+            <Nav />
           </Suspense>
         </div>
-        <div className="pr-3">
-          <Suspense fallback={<div className="h-14" />}>
-            <User />
-          </Suspense>
-        </div>
+        <Suspense fallback={<div className="h-20 border-t border-line" />}>
+          <Account />
+        </Suspense>
       </aside>
-      <Suspense fallback={<div className="glass-dock sticky top-0 z-40 h-14 lg:hidden" />}>
-        <MobileBar />
-      </Suspense>
-      <div className="crm glass-sheet mt-2 flex min-h-[calc(100dvh-64px)] min-w-0 flex-1 flex-col rounded-t-[24px] lg:-ml-px lg:mt-0 lg:min-h-[calc(100dvh-24px)] lg:rounded-[28px]">
-        <main id="main" className="min-w-0 flex-1 px-4 py-5 md:px-6 md:py-6 lg:px-8 lg:py-7">
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Phones: logo, search and sign out sit above the page, not in a sticky bar */}
+        <div className="flex items-center justify-between gap-3 px-4 pt-4 md:px-6 lg:hidden">
+          <Link href="/admin" aria-label="Admin home">
+            <Logo className="text-[10px]" />
+          </Link>
+          <div className="flex items-center gap-3">
+            <SearchButton variant="icon" />
+            {signOutButton}
+          </div>
+        </div>
+        <main id="main" className="min-w-0 flex-1 px-4 py-5 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-6 md:py-6 lg:px-8 lg:py-7 lg:pb-10">
           {children}
         </main>
       </div>
+      <Suspense fallback={<TabBar label="Admin" items={items()} primary={NEW_CLIENT} />}>
+        <Tabs />
+      </Suspense>
       <Suspense fallback={null}>
         <Palette />
       </Suspense>

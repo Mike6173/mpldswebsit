@@ -116,65 +116,6 @@ h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.02; font-weight: 600; }
 .work-mode h1, .work-mode h2, .work-mode h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .tnum { font-variant-numeric: tabular-nums; }
 
-/* Glass shell (admin and portal): navy night sky, frosted side panel, and a light
-   content sheet. The selected nav item is a tab in the sheet's color that joins it. */
-.glass-app {
-  --sheet: var(--color-crm-bg);
-  background:
-    radial-gradient(1100px 620px at 8% -12%, color-mix(in srgb, var(--color-glass-2) 85%, transparent) 0%, transparent 62%),
-    radial-gradient(900px 520px at 105% 115%, var(--color-glass-3) 0%, transparent 58%),
-    linear-gradient(180deg, var(--color-glass-1), color-mix(in srgb, var(--color-glass-1) 80%, black));
-  background-attachment: fixed;
-  isolation: isolate;
-}
-.glass-app::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.55;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, white 50%, transparent 51%),
-    radial-gradient(1px 1px at 72% 9%, white 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 38% 64%, white 50%, transparent 51%),
-    radial-gradient(1px 1px at 88% 42%, white 50%, transparent 51%),
-    radial-gradient(1px 1px at 22% 86%, white 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 61% 31%, white 50%, transparent 51%),
-    radial-gradient(1px 1px at 93% 78%, white 50%, transparent 51%),
-    radial-gradient(1px 1px at 4% 52%, white 50%, transparent 51%);
-  background-size: 520px 520px;
-}
-.glass-portal { --sheet: var(--color-paper); }
-.glass-panel {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05));
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 30px 60px -24px rgb(0 0 0 / 0.55);
-}
-.glass-sheet { background: var(--sheet); }
-.glass-tab { position: relative; background: var(--sheet); }
-.glass-tab::before,
-.glass-tab::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-}
-.glass-tab::before { top: -18px; background: radial-gradient(circle at 0 0, transparent 17.5px, var(--sheet) 18px); }
-.glass-tab::after { bottom: -18px; background: radial-gradient(circle at 0 100%, transparent 17.5px, var(--sheet) 18px); }
-/* Dark glass for things that float over the light sheet (phone tab bar) */
-.glass-dock {
-  background: color-mix(in srgb, var(--color-glass-1) 84%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid rgb(255 255 255 / 0.12);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 18px 40px -16px rgb(0 0 0 / 0.6);
-}
-.glass-dock.sticky { border-width: 0 0 1px; }
 /* Night sky band at the top of a dashboard, on the light sheet */
 .glass-hero {
   position: relative;

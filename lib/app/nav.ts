@@ -1,13 +1,6 @@
-// Navigation for both sides. The portal tab bar keeps to these five, nothing nested.
-// Website forms (/portal/forms) sits in the side menu and is linked from Leads.
-
-export const PORTAL_NAV = [
-  { href: "/portal", label: "Overview" },
-  { href: "/portal/leads", label: "Leads" },
-  { href: "/portal/reviews", label: "Reviews" },
-  { href: "/portal/work", label: "Work" },
-  { href: "/portal/requests", label: "Requests" },
-] as const;
+// Page lists for both sides. The menus themselves are built in app/admin/(console)/layout.tsx
+// and app/portal/layout.tsx with components/app/shell.tsx. ADMIN_NAV drives the Cmd K
+// palette and the "g then key" shortcuts.
 
 export type AdminSection = { slug: string; label: string; key: string };
 

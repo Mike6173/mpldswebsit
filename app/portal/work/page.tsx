@@ -48,13 +48,13 @@ export default async function PortalWork() {
               <h2 className="text-[22px] font-semibold">{monthLabel(m)}</h2>
               <ul className="mt-3 border-t border-line">
                 {items.map((w) => (
-                  <li key={w.id} className="grid gap-1 border-b border-line py-3 sm:grid-cols-[80px_1fr_150px] sm:gap-4">
+                  <li key={w.id} className="grid gap-1 border-b border-line py-3 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-x-4 xl:grid-cols-[80px_minmax(0,1fr)_150px]">
                     <span className="tnum text-[14px] text-ink-3">{fmtDay(`${w.date}T12:00:00`)}</span>
                     <span>
                       <span className="font-medium">{w.title}</span>
                       {w.description_client && <span className="mt-0.5 block text-[15px] text-ink-2">{w.description_client}</span>}
                     </span>
-                    <span className="text-[14px] text-ink-3 sm:text-right">{CATEGORY[w.category] ?? ""}</span>
+                    <span className="text-[14px] text-ink-3 sm:col-start-2 xl:col-start-auto xl:text-right">{CATEGORY[w.category] ?? ""}</span>
                   </li>
                 ))}
               </ul>

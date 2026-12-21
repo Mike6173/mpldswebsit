@@ -3,7 +3,7 @@ title: "How to Choose a Website Designer for Your Small Business"
 excerpt: "How to choose a website designer: check real sites they built, who owns your site, how it gets you calls, the price in writing and what happens after launch."
 category: Websites
 date: 2026-11-28
-updated: 2026-12-04
+updated: 2026-12-21
 keyword: how to choose a website designer
 service: /services/web-design
 faq:
@@ -17,7 +17,19 @@ faq:
 
 **To choose a website designer, look at real sites they have built, make sure you will own your domain and website, ask how the site will get you calls, and find out what happens after launch.** A good designer answers those questions in plain English without pushing you toward things you don't need.
 
-A website is a big decision for a small business. "Web designer" and "website designer" mean the same job: the person who plans, builds and sets up your site. Here is what to check before you hire anyone.
+A website is a big decision for a small business. "Web designer" and "website designer" mean the same job: the person who plans, builds and sets up your site. Here is where to find one and what to check before you hire anyone.
+
+## Where to find a website designer
+
+Most good small business designers come from one of these places:
+
+- **Other business owners.** Ask people you know who run a local business who built their site and whether they would hire them again.
+- **Sites you already like.** Scroll to the bottom of a local business website you like. Many have a small "Website by" credit in the footer.
+- **Google Maps.** Search "website designer near me" and look at the reviews and photos on each Business Profile, not just the star rating.
+- **Your local chamber of commerce.** Most list their member businesses online.
+- **Freelance marketplaces** like Upwork or Fiverr. They can be cheaper, but check real past sites and make sure you will still own everything.
+
+Talk to two or three before you pick one, then use the checks below.
 
 ## Look at real sites they built
 

@@ -26,6 +26,8 @@ Shopify is built for one job: selling things online. Products, inventory, checko
 
 **Not a great fit if:** you're a plumber, a lawyer or a landscaper. You'd be paying for store features you never use.
 
+If you'd rather have someone set it up for you, see my [ecommerce website design in New Jersey](/services/web-design/online-stores) page for what's included and the price.
+
 ## WordPress: the most flexible
 
 WordPress runs a huge share of the websites on the internet. The software itself is free, but you need hosting (a place for the site to live), a theme and usually a few plugins.

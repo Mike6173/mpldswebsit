@@ -4,7 +4,9 @@
 // Only describe what is visible on the live client sites. No results, numbers or claims
 // about running a client's social media unless Mike confirms it.
 
-import { SERVICE_PROJECTS, ECOMMERCE_PROJECTS, type Project } from "@/lib/site";
+import { SERVICE_PROJECTS, ECOMMERCE_PROJECTS, PRICING, NEGOTIABLE, priceLabel, type Project } from "@/lib/site";
+
+const storePrice = PRICING.find((p) => p.slug === "online-store")!;
 
 const byName = (n: string): Project => [...SERVICE_PROJECTS, ...ECOMMERCE_PROJECTS].find((p) => p.name === n)!;
 
@@ -20,6 +22,8 @@ export interface Industry {
     intro: string;
     needs: { term: string; detail: string }[];
     built: string; // one plain sentence about the real project
+    advice?: { term: string; detail: string }[]; // extra section for pages people search for by name
+    costAnswer?: string; // replaces the general "How much does it cost?" answer
   };
   social?: {
     title: string;
@@ -272,10 +276,11 @@ export const INDUSTRIES: Industry[] = [
     who: "online stores",
     projects: [byName("Modern Sober"), byName("Roma Syrups")],
     web: {
-      title: "E-commerce Web Design | Shopify Online Stores in NJ",
-      description: "Online store and Shopify web design for small brands: product pages, checkout and shipping set up right. By Mike Lopez in Marlboro, NJ.",
-      h1: "E-commerce web design",
-      intro: "An online store has one job: make it easy to find a product and buy it. Clean product pages, a simple checkout and fast load times on phones.",
+      // Dec 22, 2026: "ecommerce website design nj" had 70 impressions at position 64 and the page never used those words
+      title: "Ecommerce Website Design in NJ | Shopify Online Stores",
+      description: `Ecommerce website design for small New Jersey businesses. Shopify stores ${priceLabel(storePrice)}, with products, payments and shipping set up. (732) 533-8578.`,
+      h1: "Ecommerce website design in New Jersey",
+      intro: "An online store has one job: make it easy to find a product and buy it. I design and set up online stores for small New Jersey businesses, with clean product pages, a simple checkout and fast load times on phones.",
       needs: [
         { term: "Built on Shopify (usually)", detail: "Payments, shipping and taxes handled for you, and easy for you to update." },
         { term: "Product pages that sell", detail: "Good photos, clear descriptions and the price where people expect it." },
@@ -283,6 +288,14 @@ export const INDUSTRIES: Industry[] = [
         { term: "Found on Google", detail: "Product and collection pages set up so people can find them in search." },
       ],
       built: "I built online stores for Modern Sober, a non-alcoholic lifestyle brand, and Roma Syrups.",
+      advice: [
+        { term: "What's included", detail: `${storePrice.includes.join(". ")}. Stores start ${priceLabel(storePrice)}. ${NEGOTIABLE}` },
+        { term: "What you pay Shopify", detail: "Shopify charges its own monthly plan plus a payment processing fee on each sale. You pay them directly and the account is in your name, so the store is yours." },
+        { term: "What to have ready", detail: "A list of products with prices, sizes or options, a few good photos of each one, rough shipping weights, and your return policy. If some of that is missing, we can start with your best sellers and add the rest later." },
+        { term: "Selling locally too", detail: "If you have a shop or a counter in New Jersey, the store can offer local pickup next to shipping, so nearby customers can order online and come get it." },
+        { term: "Already have a store", detail: "You may not need a new one. If the store you have is slow, hard to use on a phone or confusing at checkout, I can often fix or redesign it instead of starting over." },
+      ],
+      costAnswer: `Online stores start ${priceLabel(storePrice)}. That covers up to 25 products loaded, with payments, shipping and taxes set up. If you have more products than that, tell me how many and I'll put the price in writing before we start. ${NEGOTIABLE}`,
     },
     social: {
       title: "Social Media for Online Stores",

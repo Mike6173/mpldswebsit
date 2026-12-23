@@ -143,12 +143,17 @@ export const TOWNS: TownData[] = [
     },
   },
   {
+    // Dec 23, 2026: "web design old bridge" (16 impressions at 18) and "old bridge seo" (11 at 20)
+    // land here, so the page says what Mike does for SEO and names more of the township.
     slug: "old-bridge-nj",
     name: "Old Bridge",
     county: MID,
+    includes: ["Laurence Harbor", "Cheesequake"],
     intro: [
-      "Old Bridge is just over the county line in Middlesex County, right next to Marlboro. A lot of its businesses sit along Route 9, Route 18 and Route 516.",
+      "Old Bridge is just over the county line in Middlesex County, right next to Marlboro. It's a big township that runs from Route 9 and Route 18 up to Laurence Harbor on Raritan Bay, with Route 516 crossing the middle and part of Cheesequake State Park on its east side.",
       "Busy road, lots of competition. A site that loads fast on a phone, shows exactly what you do and puts your phone number front and center is what gets the call.",
+      "SEO for an Old Bridge business starts with simple things: a page for each main service, your town and the sections you cover written out in plain words, and a Google Business Profile with the same name and phone number as your site. Every website I build includes that basic setup.",
+      "Already have a site that nobody finds? Call (732) 533-8578 and tell me the address. I'll look at it and tell you whether it needs a few fixes or a redesign. My prices are public on the pricing page, and every plan is up for negotiation.",
     ],
     notes: [
       { term: "Meeting in person", detail: "Yes. Old Bridge borders Marlboro." },
@@ -157,9 +162,12 @@ export const TOWNS: TownData[] = [
     ],
     nearby: ["marlboro-nj", "manalapan-nj", "matawan-nj"],
     faq: {
-      question: "Do you build websites for Old Bridge businesses?",
-      answer: "Yes. Old Bridge is next to Marlboro, where I'm based. Call (732) 533-8578 for a free quote.",
+      question: "Do you do SEO for Old Bridge businesses, or just web design?",
+      answer: "Both. Basic SEO comes with every website I build, and I can also work on a site you already have. Old Bridge is next to Marlboro, where I'm based. Call (732) 533-8578 for a free quote.",
     },
+    seoTitle: "Web Design and SEO in Old Bridge, NJ",
+    seoDescription:
+      "Web design and local SEO for Old Bridge, Laurence Harbor and Cheesequake businesses by Mike Lopez, next door in Marlboro. Call (732) 533-8578.",
   },
 ];
 
@@ -372,10 +380,29 @@ TOWNS.push(
     "Lakewood is a busy township along Route 9, home to ShoreTown Ballpark and a lot of local businesses.",
     "It's a competitive market. A fast site, clear service pages and your town name on the page help you get found.",
     "Shops, contractors, offices and service businesses"),
-  town("toms-river-nj", "Toms River", OCE,
-    "Toms River is the Ocean County seat, with Route 37, Route 9 and the Garden State Parkway running through it, a downtown on Washington Street along the river, and sections like Silverton, Gilford Park and Ortley Beach on the barrier island.",
-    "Lots of service businesses here compete for the same searches, from the shops near the Ocean County Mall to contractors working across the township. Town pages, basic SEO and a matching Google listing make a real difference.",
-    "Contractors, home service businesses, shops, restaurants and offices", ["Silverton", "Gilford Park", "Ortley Beach"]),
+  {
+    // Dec 23, 2026: "toms river seo", "web design toms river nj" and "web development toms river"
+    // (about 80 impressions over 28 days, positions 27 to 40) land here, so it uses that wording.
+    slug: "toms-river-nj",
+    name: "Toms River",
+    county: OCE,
+    includes: ["Silverton", "Gilford Park", "Ortley Beach"],
+    intro: [
+      "Toms River is the Ocean County seat, with Route 37, Route 9 and the Garden State Parkway running through it, a downtown on Washington Street along the river, and sections like Silverton and Gilford Park, plus Ortley Beach over on the barrier island.",
+      "Lots of service businesses here compete for the same searches, from the shops near the Ocean County Mall to contractors working across the township. Web design in Toms River has to do two jobs: look good on a phone, and make it clear in a few seconds what you do and how to call you.",
+      "SEO is the other half. People search for a service plus a place, so a contractor who works in Silverton and Ortley Beach should say so on the site, not just \"serving Ocean County\". Every website I build includes basic SEO: clear page titles, a page for each main service, a sitemap sent to Google and help matching your Google Business Profile to the site.",
+      "Shore businesses also have a season. If most of your calls come between Memorial Day and Labor Day, the best time to build or fix the site is winter, so Google has time to find it before the rush.",
+      "You work with me directly, not an account manager. I do the design and the web development myself, on WordPress, Shopify, Squarespace, Wix, Webflow or custom code. Call (732) 533-8578 and tell me what you need.",
+    ],
+    fit: "Contractors, home service businesses, shops, restaurants and offices",
+    faq: {
+      question: "Do you do SEO for businesses in Toms River?",
+      answer: "Yes. Basic SEO comes with every website I build, and I can also work on a site you already have, so it says clearly what you do and which parts of Toms River you cover. Call (732) 533-8578 for a free quote.",
+    },
+    seoTitle: "Web Design and SEO in Toms River, NJ",
+    seoDescription:
+      "Web design, web development and SEO for Toms River, NJ small businesses by Mike Lopez in Marlboro. Public prices. Call (732) 533-8578.",
+  },
   town("brick-nj", "Brick", OCE,
     "Brick sits on Barnegat Bay and the Metedeconk River, with Route 70 and Route 88 running through it.",
     "Shore and home service businesses here need a site that works on a phone and names the towns they cover.",

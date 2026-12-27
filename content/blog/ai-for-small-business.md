@@ -3,6 +3,7 @@ title: "How Small Businesses Can Use AI (Simple, Practical Ways)"
 excerpt: "Practical ways a small business can use AI tools like ChatGPT and Claude today: emails, quotes, social posts, customer questions and simple automations."
 category: AI & Automation
 date: 2026-11-26
+updated: 2026-12-26
 keyword: how can small businesses use ai
 service: /services/tech-consulting
 faq:
@@ -54,6 +55,8 @@ Automation means connecting your apps so things happen on their own. Examples:
 - A new blog post goes live, and it's shared to your social pages
 
 Tools like Zapier, Make and n8n connect hundreds of apps, and many can use AI in the middle, for example to sort leads by type or summarize a message.
+
+If you'd rather not set these up yourself, that's what my [business automation service](/services/business-automation) is for.
 
 ## Meeting and call notes
 

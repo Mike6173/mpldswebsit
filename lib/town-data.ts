@@ -66,23 +66,32 @@ export const TOWNS: TownData[] = [
     },
   },
   {
+    // Dec 26, 2026: this page has plenty of links but Google still has not indexed it, so it got
+    // more of its own local detail and the freelance designer wording people use nearby.
     slug: "freehold-nj",
     name: "Freehold",
     county: MON,
     intro: [
       "Freehold covers two towns: Freehold Borough, the Monmouth County seat with its downtown Main Street, and Freehold Township around it, home to Freehold Raceway Mall and busy Route 9.",
-      "Downtown shops and restaurants need a site that shows hours, a menu or products, and a map. Service businesses in the township need a site that gets calls. I build both.",
+      "The two need different websites. Downtown on Main Street, people are deciding where to eat or shop right now, so the site should open with hours, a menu or products, parking and a map. Being the county seat also means law offices and other professionals near the courthouse, who need a site that explains what they handle and makes it easy to book a call.",
+      "Out in the township, along Route 9, Route 33 and Route 537, it's more contractors, medical offices and home services. Those sites need to get calls: a phone number you can tap, a page for each service, and the towns you cover written out.",
+      "One thing trips up a lot of Freehold businesses. The borough and the township are separate towns with the same name, so say which one you're in, and use the same address on your website and your Google Business Profile.",
+      "I'm a freelance web designer one town over in Marlboro, a short drive down Route 9 or Route 79. You talk to the person building your site, my prices are public, and every plan is up for negotiation. Call (732) 533-8578.",
     ],
     notes: [
       { term: "Meeting in person", detail: "Yes. Freehold is a short drive south of Marlboro." },
       { term: "Downtown businesses", detail: "Clean sites with hours, menus or products, directions and a way to order or book." },
       { term: "Service businesses", detail: "Call buttons on every page, a quote form and pages for the towns you serve." },
+      { term: "Offices", detail: "Plain English pages for each thing you handle, and a simple way to ask for an appointment." },
     ],
     nearby: ["manalapan-nj", "marlboro-nj", "colts-neck-nj"],
     faq: {
       question: "Do you work with businesses in Freehold Borough and Freehold Township?",
       answer: "Yes, both. I'm based in Marlboro, next door. Call (732) 533-8578 or fill out the quote form for a free quote.",
     },
+    seoTitle: "Web Design in Freehold, NJ | Freelance Designer",
+    seoDescription:
+      "Freelance web design for Freehold Borough and Freehold Township businesses by Mike Lopez, next door in Marlboro. Public prices. Call (732) 533-8578.",
   },
   {
     slug: "holmdel-nj",
@@ -351,21 +360,27 @@ TOWNS.push(
       "Affordable websites for New Brunswick small businesses by Mike Lopez in Marlboro. Public prices, open to negotiation. Call (732) 533-8578.",
   },
   {
-    // Dec 11, 2026: "website designer woodbridge" and similar searches (positions 8 to 20) land
-    // here, so the page uses that wording and names more of the township.
+    // Dec 26, 2026: "web design woodbridge nj" (107 impressions over 28 days) is the biggest search
+    // here, then "web designer", "website redesign", "colonia" and "seo", so the page covers each one.
     slug: "woodbridge-nj",
     name: "Woodbridge",
     county: MID,
     includes: ["Iselin", "Colonia", "Fords"],
     intro: [
       "Woodbridge is a large township with Woodbridge Center mall, Metropark station and the Oak Tree Road shops in Iselin, plus Colonia, Fords, Avenel and Port Reading, with Route 1 and 9, the Turnpike and the Parkway all nearby.",
-      "With that much competition, local businesses need a fast site, a page that names the section of town they work in and a Google Business Profile that all match.",
-      "If you are looking for a website designer in Woodbridge, you deal with me directly, not an account manager. I build new small business websites and redesign old ones, with basic SEO included. My prices are public on the pricing page and every plan is up for negotiation. Call (732) 533-8578.",
+      "Web design for a Woodbridge business starts with the section of town you work in. People in Colonia or Iselin often search for their own section, not the whole township, so your site should name the places you really cover. That goes for a shop on Main Street and for a contractor who drives to all of them.",
+      "Already have a website? A redesign is often the better buy. I keep the pages and words that work, make it fast and easy to use on a phone, and forward old page addresses to the new ones so Google can follow you to the new site.",
+      "Local SEO is part of the job, not an add-on. Every website I build comes with clear page titles, a page for each main service, a sitemap sent to Google and help matching your Google Business Profile to the site.",
+      "If you are looking for a website designer in Woodbridge, you deal with me directly, not an account manager. My prices are public on the pricing page and every plan is up for negotiation. Call (732) 533-8578.",
     ],
     fit: "Shops, restaurants, auto businesses, offices and service businesses",
-    seoTitle: "Website Designer in Woodbridge, NJ",
+    faq: {
+      question: "Can you redesign the website I already have for my Woodbridge business?",
+      answer: "Yes. Send me the address and I'll tell you whether it needs a few fixes or a full redesign. I work with businesses in Woodbridge, Iselin, Colonia and Fords. Call (732) 533-8578 for a free quote.",
+    },
+    seoTitle: "Web Design in Woodbridge, NJ | Website Designer",
     seoDescription:
-      "Website designer for Woodbridge, Iselin, Colonia and Fords businesses. Mike Lopez in Marlboro builds sites with SEO included. Call (732) 533-8578.",
+      "Web design, redesign and local SEO for small businesses in Woodbridge, Iselin, Colonia and Fords, NJ. Public prices. Call Mike at (732) 533-8578.",
   },
   town("spotswood-nj", "Spotswood", MID,
     "Spotswood is a small borough between East Brunswick and Monroe Township.",

@@ -7,6 +7,9 @@
 import { SERVICE_PROJECTS, ECOMMERCE_PROJECTS, PRICING, NEGOTIABLE, priceLabel, type Project } from "@/lib/site";
 
 const storePrice = PRICING.find((p) => p.slug === "online-store")!;
+const starterPrice = PRICING.find((p) => p.slug === "starter-website")!;
+const businessPrice = PRICING.find((p) => p.slug === "business-website")!;
+const redesignPrice = PRICING.find((p) => p.slug === "website-redesign")!;
 
 const byName = (n: string): Project => [...SERVICE_PROJECTS, ...ECOMMERCE_PROJECTS].find((p) => p.name === n)!;
 
@@ -87,17 +90,26 @@ export const INDUSTRIES: Industry[] = [
     who: "cleaning companies",
     projects: [byName("Diverse Dynamics"), byName("One Source Solutions")],
     web: {
-      title: "Cleaning Company Web Design | Websites for Cleaners",
-      description: "Websites for cleaning and property service companies: quote forms, service pages and town pages, built to show up on Google. By Mike Lopez in NJ.",
+      // Dec 27, 2026: 84 impressions at 58.7 for cleaning, deep cleaning and janitorial wording the page barely used
+      title: "Cleaning Company Web Design & Janitorial Websites",
+      description: `Web design for cleaning companies: house cleaning, deep cleaning and janitorial. Quote forms, service pages and town pages. From ${priceLabel(starterPrice)}. (732) 533-8578.`,
       h1: "Web design for cleaning companies",
-      intro: "People shopping for a cleaning company want to know three things fast: what you clean, where you work and how to get a price. Your site should answer all three in a few seconds.",
+      intro: "People shopping for a cleaning company want to know three things fast: what you clean, where you work and how to get a price. Your site should answer all three in a few seconds. I do web design and web development for house cleaners, deep cleaning services and janitorial companies.",
       needs: [
         { term: "An easy quote form", detail: "Home or business, size, how often, and a phone number. Short enough that people actually fill it out." },
         { term: "Residential and commercial pages", detail: "Separate pages for homes and businesses, because they search differently." },
         { term: "Before and after photos", detail: "Real photos from your jobs do more than any sales line." },
         { term: "Town pages", detail: "The towns you cover named on the site, so locals find you." },
       ],
-      built: "I built sites for Diverse Dynamics, a cleaning and property services company, and One Source Solutions, which does exterior cleaning and facility maintenance.",
+      built: "I built sites for Diverse Dynamics, a cleaning and property services company, and One Source Solutions, which does exterior cleaning, floor care and janitorial work on Long Island.",
+      advice: [
+        { term: "House cleaning", detail: "Say what a regular visit covers, room by room, and what costs extra. Tell people whether you bring supplies, whether they need to be home, and how they can cancel or skip a week." },
+        { term: "Deep cleaning and move-outs", detail: "Give deep cleaning its own page. It is a bigger job than a weekly visit and people search for it by name. List what is included, like inside the oven, baseboards and grout, so nobody is surprised by the price." },
+        { term: "Janitorial and office cleaning", detail: "An office manager is comparing bids. They want to see insurance, after hours work, the kinds of buildings you clean and an easy way to book a walkthrough. A form built for homeowners will not do that job." },
+        { term: "Photos and trust", detail: "You are asking for the keys. Show your real crew, say whether you are insured, and link to your Google reviews. Skip the stock photo of a smiling model with a spray bottle." },
+        { term: "Already have a site", detail: `You may not need to start over. A redesign starts ${priceLabel(redesignPrice)}, and I keep or redirect your old page addresses so you do not lose what Google already knows about you.` },
+      ],
+      costAnswer: `A starter site is ${priceLabel(starterPrice)} for up to 5 pages, which is enough for many house cleaners. A business site is ${priceLabel(businessPrice)} for up to 12 pages, with a page for each service and pages for the towns you clean in. ${NEGOTIABLE}`,
     },
     social: {
       title: "Social Media for Cleaning Companies",
@@ -121,7 +133,7 @@ export const INDUSTRIES: Industry[] = [
     },
     faq: {
       question: "Do you build websites for cleaning companies?",
-      answer: "Yes. I built sites for Diverse Dynamics and One Source Solutions. I set up quote forms, service pages and town pages. Call (732) 533-8578.",
+      answer: "Yes. I built sites for Diverse Dynamics and One Source Solutions. The One Source site has a page for each service, including janitorial and floor cleaning, pages for the Long Island towns they cover and a free estimate form. Call (732) 533-8578.",
     },
   },
   {
@@ -133,7 +145,7 @@ export const INDUSTRIES: Industry[] = [
       title: "Window Cleaning Web Design | Websites for Window Cleaners",
       description: "Websites for window cleaning companies: commercial and residential pages, quote forms and town pages that show up on Google. By Mike Lopez in NJ.",
       h1: "Window cleaning web design",
-      intro: "Building managers and homeowners both hire window cleaners, but they look for different things. Your site should speak to each one and make getting a quote easy.",
+      intro: "Building managers and homeowners both hire window cleaners, but they look for different things. Your site should speak to each one and make getting a quote easy. I handle the web design, the web development and the Google setup.",
       needs: [
         { term: "Commercial and residential pages", detail: "Storefronts and office buildings on one page, homes on another." },
         { term: "Safety and insurance", detail: "Building managers want to see that you're insured and work safely, especially up high." },
@@ -141,6 +153,14 @@ export const INDUSTRIES: Industry[] = [
         { term: "Photos of real buildings", detail: "Jobs you've done say more than stock photos." },
       ],
       built: "I built the site for Upgrade Services, a commercial window cleaning company in New York City.",
+      advice: [
+        { term: "Pages worth having", detail: "Storefront windows, office and high-rise work, homes, post construction cleaning and interior glass are different jobs with different buyers. If you do them, give each one a page so people can find the exact thing they searched for." },
+        { term: "For building managers", detail: "Say how you reach the glass: ladders, lifts, ropes or water-fed poles. Put your insurance and safety training where they can find it without calling, since they often have to pass it along to someone else." },
+        { term: "For homeowners", detail: "Answer the small questions up front. Do you clean screens, tracks and sills? Inside and outside? Does someone have to be home? What happens if it rains?" },
+        { term: "Repeat work", detail: "Storefronts need cleaning on a schedule. Let people pick weekly, every two weeks, monthly or seasonal right on the quote form, so the first call is already about steady work." },
+        { term: "Add-on services", detail: "If you also do gutters, power washing or solar panels, list them on their own pages. Someone who found you for one may book the other." },
+      ],
+      costAnswer: `A starter site is ${priceLabel(starterPrice)} for up to 5 pages. A business site is ${priceLabel(businessPrice)} for up to 12 pages, with a page for each service and pages for the towns you serve. If you have a site already, a redesign starts ${priceLabel(redesignPrice)}. ${NEGOTIABLE}`,
     },
     social: {
       title: "Social Media for Window Cleaning Companies",
@@ -164,7 +184,7 @@ export const INDUSTRIES: Industry[] = [
     },
     faq: {
       question: "Do you build websites for window cleaning companies?",
-      answer: "Yes. I built the site for Upgrade Services, a commercial window cleaning company. I set up commercial and residential pages and a quote form. Call (732) 533-8578.",
+      answer: "Yes. I built the site for Upgrade Services, a commercial window cleaning company. The site has pages for commercial window cleaning, interior glass and post construction cleaning, plus a free consultation form. Call (732) 533-8578.",
     },
   },
   {
@@ -183,7 +203,7 @@ export const INDUSTRIES: Industry[] = [
         { term: "Residential and commercial pages", detail: "Homes, offices and stores each get their own page." },
         { term: "Town pages", detail: "The towns you paint in named on the site, so locals find you." },
       ],
-      built: "I built the site for Gradiant Services, a commercial and residential painting company.",
+      built: "I built the site for Gradiant Services, which restores and maintains metal, stone, wood and building facades, including facade painting.",
     },
     social: {
       title: "Social Media for Painting Contractors",
@@ -207,7 +227,7 @@ export const INDUSTRIES: Industry[] = [
     },
     faq: {
       question: "Do you build websites for painting contractors?",
-      answer: "Yes. I built the site for Gradiant Services, a painting company. I set up photo galleries and an estimate form. Call (732) 533-8578.",
+      answer: "Yes. I built the site for Gradiant Services, a restoration company that also paints building facades. The site has a photo gallery and a page for each type of work. I can set up an estimate form too. Call (732) 533-8578.",
     },
   },
   {

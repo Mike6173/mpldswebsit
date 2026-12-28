@@ -79,6 +79,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Wrap>
       </section>
 
+      {s.more && (
+        <section className="py-16 md:py-24">
+          <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <H2>{s.more.title}.</H2>
+              <p className="mt-5 max-w-sm text-lg leading-relaxed text-ink-2">
+                For yearly totals with hosting and a domain, read <TextLink href="/blog/how-much-does-a-small-business-website-cost">what a small business website costs</TextLink>.
+              </p>
+            </Reveal>
+            <SpecList rows={s.more.rows} cols="md:grid-cols-[240px_1fr]" />
+          </Wrap>
+        </section>
+      )}
+
       {related.length > 0 && (
         <section className="py-16 md:py-24">
           <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">

@@ -99,6 +99,8 @@ h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.02; font-weight: 600; }
 .article li { margin-bottom: 0.35rem; }
 .article a { color: var(--color-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .article strong { color: var(--color-ink); font-weight: 600; }
+.article table { width: 100%; margin: 1.25rem 0 1.75rem; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.article th, .article td { padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid rgb(0 0 0 / 0.15); text-align: left; vertical-align: top; }
 .article code { font-size: 0.95em; background: #ececea; padding: 0.05em 0.35em; border-radius: 6px; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,11 +1,14 @@
 ---
-title: "How Much Does a Small Business Website Cost in 2026?"
-excerpt: "Real 2026 prices: DIY builders, freelancers and agencies compared, what drives the cost, the monthly fees nobody mentions, and what I charge."
+title: "How Much Does a Small Business Website Cost? Real Prices"
+excerpt: "Small business website cost with real numbers: DIY, freelancer and agency prices, first year totals with hosting and domain, and what I charge."
 category: Websites
 date: 2026-11-30
+updated: 2026-12-28
 keyword: how much does a small business website cost
 service: /pricing
 faq:
+  - q: "What does a website cost in the first year, all in?"
+    a: "With me, a 5 page starter site with hosting and a domain comes to about $1,450 to $1,465 in the first year. After that it's about $250 to $265 a year. Building it yourself runs about $202 to $613 a year in plan and domain fees, plus your time."
   - q: "How much should a small business pay for a website?"
     a: "Most small businesses pay a freelancer somewhere between $1,500 and $5,000 for a 5 to 10 page site in 2026. Agencies usually charge $5,000 to $25,000 for the same size. A DIY builder costs about $16 to $49 a month plus your own time."
   - q: "What are the monthly costs of a website?"
@@ -50,6 +53,30 @@ The build price isn't the whole story. Plan for:
 For sites I build, hosting on my server is $20 a month, or $100 a month for hosting plus up to 2 hours of updates and fixes.
 
 Ask for a written list of every ongoing cost before you hire anyone, and make sure those accounts are in your name.
+
+## What the first year really adds up to
+
+A quote usually shows the build price only. Here's the full first year using my own price list, with a domain at $10 to $25 a year:
+
+| Setup | First year | Each year after |
+|---|---|---|
+| Do it yourself on a builder | About $202 to $613, plus your time | About the same |
+| Starter site with hosting | About $1,450 to $1,465 | About $250 to $265 |
+| Redesign with hosting | From about $1,200 | About $250 to $265 |
+| Business site with hosting and maintenance | About $3,460 to $3,475 | About $1,210 to $1,225 |
+
+The starter line is $1,200 for the site, $240 for twelve months of hosting, and the domain. The business line is $2,250 for the site, $1,200 for twelve months of hosting with up to 2 hours of updates a month, and the domain. Business email and an online store plan would be extra.
+
+Do the same math on any quote you get. A low build price with a high monthly fee can cost more by the second year than a higher price up front. Ask what happens if you stop paying the monthly fee, too. With some companies, the site goes away.
+
+## How to pick a budget that fits
+
+- **You just opened and money is tight.** Set up your free [Google listing](/blog/google-business-profile-setup) first. Then build a small site yourself, or have someone build a few pages and add more later.
+- **You have work, but your site is old.** Price a redesign before a new site. If the words and photos are still good, you're mostly paying for a cleaner layout and faster pages.
+- **You offer several services in several towns.** This is where a bigger site makes sense, because each service gets its own page that people can find.
+- **You only need a few fixes.** Ask for an hourly price. Mine is $60 an hour, and a small fix shouldn't turn into a whole new website.
+
+If the budget is the main worry, my [affordable website design page](/services/affordable-website-design) covers what to build first and what can wait.
 
 ## When a cheap website costs you more
 

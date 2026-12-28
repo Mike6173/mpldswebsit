@@ -1,5 +1,5 @@
 // Service pages: /services/<slug>. Plain English, short. Prices come from PRICING in lib/site.ts.
-import { PRICING, money } from "./site";
+import { PRICING, DISCOUNTS, money } from "./site";
 const price = (slug: string) => money(PRICING.find((p) => p.slug === slug)!.price);
 const STARTER = price("starter-website");
 const BUSINESS = price("business-website");
@@ -19,6 +19,7 @@ export interface Service {
   getTitle: string;
   get: { term: string; detail: string }[];
   faq: { question: string; answer: string }[];
+  more?: { title: string; rows: { term: string; detail: string }[] }; // extra section under the main list
   guide?: string; // related blog slug
   parent?: string; // focus pages: slug of the main service they belong to
 }
@@ -234,6 +235,18 @@ export const FOCUS_PAGES: Service[] = [
       { term: "Price in writing", detail: "You know the price before any work starts. No surprise bills." },
       { term: "No cutting corners on the basics", detail: "Even a small site gets a call button, a quote form, phone-friendly pages and Google setup." },
     ],
+    more: {
+      title: "What your budget gets you",
+      rows: [
+        { term: `Around ${STARTER}`, detail: "A starter site with up to 5 pages. For most small businesses that's home, services, about, contact and one page for the job you want more of. The call button, quote form, Google setup and help with your domain and business email are included." },
+        { term: `Around ${BUSINESS}`, detail: "A business site with up to 12 pages, so each service and the main towns you work in get their own page. Google Business Profile setup is included." },
+        { term: "You already have a site", detail: `A redesign starts at ${price("website-redesign")}, which is less than starting over. If it only needs a few fixes, I charge ${price("tech-help")} an hour, and I'll tell you if that's all it needs.` },
+        { term: "Not ready to spend that yet", detail: `Start with a free Google Business Profile and a simple page you build yourself on Wix or Squarespace. If you get stuck, I can help by the hour. You can also call me and we can talk about the price.` },
+        { term: "What can wait", detail: "Online booking, a store, a blog and extra town pages. They're useful later, but they add cost, and a new site can bring in calls without them." },
+        { term: "What shouldn't be cut", detail: "A domain in your own name, a phone number people can tap, a page that says exactly what you do and where, and real photos of your work." },
+        { term: "A second website", detail: `It's ${DISCOUNTS.second}% off. A second starter site would be ${money(PRICING[0].price * (1 - DISCOUNTS.second / 100))} instead of ${STARTER}.` },
+      ],
+    },
     faq: [
       { question: "What's the cheapest way to get a business website?", answer: `My starter site is ${STARTER} for up to 5 pages. Keep it small, pick a platform with a low monthly cost and use your own photos. Tell me your budget and I'll tell you what you can get for it.` },
       { question: "Is a cheap website builder good enough?", answer: "Builders like Wix and Squarespace can work fine for a small business if they're set up right. The problem is usually the setup, not the builder." },

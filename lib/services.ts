@@ -141,6 +141,18 @@ export const FOCUS_PAGES: Service[] = [
       { term: "Set up for Google", detail: "Titles, descriptions, your service area and the behind-the-scenes info Google reads, done right from the start." },
       { term: "Something you own", detail: "Your domain and accounts in your name. If you ever want to move on, you can." },
     ],
+    more: {
+      title: "Which size fits your business",
+      rows: [
+        { term: "You do one main thing", detail: `A painter, a barber or a dog groomer can do well with 5 pages: home, services, about, contact and one page for the work you want most. That's the starter site at ${STARTER}.` },
+        { term: "You offer several services", detail: `If people search for each job separately, each job needs its own page. A cleaning company might have house cleaning, office cleaning and move-outs. The business site at ${BUSINESS} has room for that, up to 12 pages.` },
+        { term: "You go to your customers", detail: "Name the towns you work in, and give the main ones their own page with something true about working there. A list of 40 town names at the bottom of the page doesn't help anybody." },
+        { term: "Customers come to you", detail: "Put your address, hours, parking and a tap-for-directions link near the top. For a restaurant or salon, the menu or price list should be a normal page, not a PDF people have to pinch and zoom." },
+        { term: "You sell products", detail: `That's a store, not a regular site. Online stores start at ${price("online-store")}. If you only sell a few things, ask me first, because a simple payment link on a regular site may be enough.` },
+        { term: "What I need from you", detail: "A phone call about your business, your logo if you have one, photos of your real work (phone photos are fine) and a list of your services. A simple site usually takes a couple of weeks once I have those." },
+        { term: "After it's live", detail: `You can edit it yourself, call me when something changes, or have me look after it. Hosting is ${price("hosting")} a month, or ${price("hosting-maintenance")} a month with up to 2 hours of updates.` },
+      ],
+    },
     faq: [
       { question: "What platform should a small business website be on?", answer: "It depends on how much you want to edit it yourself and what it has to do. Squarespace and Wix are easy to edit, WordPress is flexible, Shopify is best for selling online. I build on all of them and will tell you which one fits." },
       { question: "How many pages does a small business site need?", answer: "Usually a home page, a page for each main service, an about page and a contact page. More pages help later, like guides or the towns you serve, but you can start small and add them." },
@@ -204,10 +216,23 @@ export const FOCUS_PAGES: Service[] = [
       { term: "Fast on phones", detail: "Slow sites lose people. The new site is built to load quickly on a phone." },
       { term: "Same platform or a new one", detail: "I can redo it on WordPress, Wix, Squarespace, Shopify or GoDaddy, or move you to something that fits better." },
     ],
+    more: {
+      title: "Redesign, repair or start over",
+      rows: [
+        { term: "A few fixes will do", detail: `The site looks fine and loads fast, but the phone number is hard to find, the form is broken or the text is out of date. That's hourly work at ${price("tech-help")} an hour, not a redesign.` },
+        { term: "A redesign makes sense", detail: `Your services and photos are still right, but the site looks old, is hard to use on a phone or doesn't ask people to call. Redesigns start at ${price("website-redesign")}.` },
+        { term: "Starting over makes sense", detail: `The business has changed, there's almost nothing on the site worth keeping, or nobody can get into the account anymore. A new starter site is ${STARTER}.` },
+        { term: "Check it on your phone", detail: "Open your site on your phone with the wifi off. Count how long it takes to show up, see if you can call with one tap, then send yourself a message through the form. If any of those fail, start there." },
+        { term: "What I save first", detail: "Your page addresses, your text and photos, and the pages that already bring in visitors from Google. If you have Search Console or analytics, I look there before deciding what goes." },
+        { term: "What changes the price", detail: "How many pages you have, whether the text needs rewriting, whether you're moving to a different platform, and extras like booking or a store. You get the price in writing before I start." },
+        { term: "Lost your login", detail: "It happens a lot, especially when someone else built the site. Look for old emails or bills from the domain or hosting company. Whoever owns the domain account controls the web address, so that's the first thing to sort out." },
+      ],
+    },
     faq: [
       { question: "Will a redesign hurt my Google rankings?", answer: "It can if it's done carelessly, because old page addresses break. I keep or redirect every old address so Google follows you to the new site." },
       { question: "Can you redesign my site on the platform I already use?", answer: "Usually, yes. If your current platform is holding you back, I'll explain why and what moving would involve before doing anything." },
       { question: "Do I need a redesign or just some fixes?", answer: "Sometimes a few fixes are enough: a clearer home page, a call button, faster loading. I'll tell you honestly which one you need." },
+      { question: "How much does a website redesign cost?", answer: `My redesigns start at ${price("website-redesign")}. The final price depends on how many pages you have and whether you're changing platforms. All plans are up for negotiation, so give me a call and we can talk about price.` },
       { question: "What do you need from me?", answer: "Access to your current site and domain, and a short call about what's working and what isn't. Photos of your work help a lot." },
     ],
     guide: "how-to-choose-a-web-designer",

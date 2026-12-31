@@ -85,7 +85,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
               <H2>{s.more.title}.</H2>
               <p className="mt-5 max-w-sm text-lg leading-relaxed text-ink-2">
-                For yearly totals with hosting and a domain, read <TextLink href="/blog/how-much-does-a-small-business-website-cost">what a small business website costs</TextLink>.
+                {s.parent === "tech-consulting" ? (
+                  <>For more ideas, read <TextLink href="/blog/ai-for-small-business">how small businesses use AI</TextLink>.</>
+                ) : (
+                  <>For yearly totals with hosting and a domain, read <TextLink href="/blog/how-much-does-a-small-business-website-cost">what a small business website costs</TextLink>.</>
+                )}
               </p>
             </Reveal>
             <SpecList rows={s.more.rows} cols="md:grid-cols-[240px_1fr]" />

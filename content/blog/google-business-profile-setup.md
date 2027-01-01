@@ -23,7 +23,7 @@ If your business doesn't have one yet, this is the single biggest free step you 
 
 People call it a lot of names: a Google business listing, a Google local page, Google My Business, Google Maps listing. They all mean the same free Google Business Profile. Google renamed "Google My Business" to "Google Business Profile" a few years ago, but the setup is the same.
 
-Getting "listed on Google" can also mean showing up in the regular search results below the map. That part comes from having your own website that Google can read. The profile gets you on the map; a website gets you into the results and gives people a place to call you from.
+Getting "listed on Google" can also mean showing up in the regular search results below the map. That part comes from having your own website that Google can read. The profile gets you on the map; a website gets you into the results and gives people a place to call you from. If you're just opening, my [new business website](/services/new-business-website) page has a checklist of what to set up first and what can wait.
 
 ## How to add your business to Google Maps for free
 
@@ -66,6 +66,8 @@ Choose the **primary category** that best matches what you do, like "Plumber" or
 ## Phone and website
 
 Add your main phone number and your website. Tip: add `?utm_source=gbp` to the end of your website link. That way, your website analytics can tell which visitors came from your Google listing.
+
+No website yet? You can leave that blank and add it later. When you're ready, here's [what a small business website needs](/services/small-business-website-design) and [what I charge](/pricing).
 
 ## Verify that you own the business
 

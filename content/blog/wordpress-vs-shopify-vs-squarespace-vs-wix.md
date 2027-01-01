@@ -34,7 +34,7 @@ WordPress runs a huge share of the websites on the internet. The software itself
 
 **Good fit if:** you want a site that can grow, with a blog, service pages, town pages and strong SEO.
 
-**The catch:** WordPress needs upkeep. Plugins and the core software need regular updates, or the site gets slow or insecure. If nobody is going to look after it, that's a real problem.
+**The catch:** WordPress needs upkeep. Plugins and the core software need regular updates, or the site gets slow or insecure. If nobody is going to look after it, that's a real problem. Here's how [website hosting and maintenance](/services/website-hosting) works and how to tell if you need it.
 
 ## Squarespace and Wix: simple, all in one
 
@@ -62,7 +62,7 @@ Ask yourself three questions:
 2. **Do I want to edit the site myself, often?** If yes, Squarespace or Wix.
 3. **Is getting found on Google my main goal?** If yes, WordPress or custom, set up by someone who knows SEO.
 
-If you already have a site on one of these, you probably don't need to start over. Most of the time it can be fixed up: faster pages, better titles, your town on the page and a clear call button.
+If you already have a site on one of these, you probably don't need to start over. Most of the time it can be fixed up: faster pages, better titles, your town on the page and a clear call button. My [website redesign](/services/website-redesign) page explains when a few fixes are enough and when a redesign makes sense. If the budget is tight, see [affordable website design](/services/affordable-website-design) for what to build first.
 
 ## What matters more than the platform
 

@@ -317,6 +317,18 @@ export const FOCUS_PAGES: Service[] = [
       { term: "One person to call", detail: "No support tickets or call centers. You call (732) 533-8578 and talk to me." },
       { term: "Up for negotiation", detail: "All plans are up for negotiation. If you have more than one site or need something different, call and we can work it out." },
     ],
+    more: {
+      title: "Which plan you need, if any",
+      rows: [
+        { term: "Hosting only fits", detail: `Your site rarely changes, or you're happy to make small edits yourself. You pay ${price("hosting")} a month, which is ${money(12 * PRICING.find((p) => p.slug === "hosting")!.price)} a year, and if something comes up you can still call me at ${price("tech-help")} an hour.` },
+        { term: "Maintenance fits", detail: `Your prices, photos, hours or services change most months, or your site runs on plugins that need updating. Two hours of hourly help would be ${money(2 * PRICING.find((p) => p.slug === "tech-help")!.price)}, so if you use the time most months, the ${price("hosting-maintenance")} plan costs less.` },
+        { term: "You don't need either", detail: "Your site is on Squarespace, Wix or Shopify and you're comfortable changing it. Hosting is already part of what you pay them, so don't pay for it twice." },
+        { term: "What two hours covers", detail: "Small jobs like swapping photos, changing prices, adding a service to a list, posting holiday hours or fixing a form. A new section or a whole new page may take longer. If it will, I tell you the price before I start." },
+        { term: "Domain and hosting", detail: "Two different things, often on two different bills. The domain is your web address. Hosting is where the site itself lives. If the domain runs out, your site and any email that uses it stop working, so keep it in your own name with a card that's up to date." },
+        { term: "Moving from another host", detail: "Don't cancel the old hosting first. The safe order is to copy the site, test the copy, point the domain at it, then cancel the old plan once everything works. If your email runs through the old host, sort that out before anything gets switched." },
+        { term: "What to ask any host", detail: "What does it cost after the first year? Who do I call when the site is down? Are backups included, and how do I get one? Can I take my site with me if I leave? Ask me the same questions." },
+      ],
+    },
     faq: [
       { question: "How much does website hosting cost for a small business?", answer: `My hosting is ${price("hosting")} a month. Hosting with maintenance is ${price("hosting-maintenance")} a month and includes up to 2 hours of updates and fixes. Your domain name is separate, usually around $10 to $25 a year.` },
       { question: "What's the difference between hosting and maintenance?", answer: "Hosting keeps your site online. Maintenance means someone also keeps it updated and makes your changes, like new photos, prices or services, so you don't have to." },

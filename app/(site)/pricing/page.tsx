@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Wrap, H2, PageHead, Breadcrumbs, Buttons, ClosingCTA, FaqList, JsonLd, faqSchema, TextLink } from "@/components/blocks";
+import { Wrap, H2, PageHead, Breadcrumbs, Buttons, ClosingCTA, FaqList, SpecList, JsonLd, faqSchema, TextLink } from "@/components/blocks";
 import { Reveal } from "@/components/motion";
 import { PRICING, DISCOUNTS, priceLabel, money, STARTING_PRICE, NEGOTIABLE, SITE_URL, BRAND, PHONE, PHONE_HREF } from "@/lib/site";
 
@@ -13,6 +13,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
   openGraph: { title, description, url: `${SITE_URL}/pricing` },
 };
+
+const price = (slug: string) => money(PRICING.find((p) => p.slug === slug)!.price);
+
+const fits = [
+  { term: "You just opened", detail: `The starter website at ${price("starter-website")}. Five pages is enough for a home page, your services, some photos, a bit about you and a way to get in touch. You can add pages later.` },
+  { term: "You do several services", detail: `The business website at ${price("business-website")}. Each service gets its own page, and so do the towns you serve, so people searching for one specific job can land on the page about it.` },
+  { term: "You sell products", detail: `An online store, from ${price("online-store")}. If you only sell a few things in person and don't want to ship, a regular website with photos and a phone number may be all you need.` },
+  { term: "You have a site already", detail: `A redesign from ${price("website-redesign")} if the words and photos are still good. If it's only a broken form or an old phone number, pay for an hour or two at ${price("tech-help")} an hour instead.` },
+  { term: "You have a site, but no time", detail: `Hosting and maintenance at ${price("hosting-maintenance")} a month if the site needs regular changes, social media at ${price("social-media")} a month if your pages have gone quiet, or an automation from ${price("automation")} if the same task keeps eating your evenings.` },
+  { term: "What raises a price", detail: "More pages, more products, booking or payment features, text that has to be written from scratch, and connecting other software." },
+  { term: "What keeps it down", detail: "Having your photos, logo and service list ready, starting with fewer pages, and picking one person to approve things. Tell me your budget when you call and I'll say what fits in it." },
+];
 
 const faq = [
   {
@@ -94,6 +106,18 @@ export default function PricingPage() {
               <a href={PHONE_HREF} className="shrink-0 rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-white transition-transform duration-300 hover:-translate-y-0.5">Call {PHONE}</a>
             </div>
           </Reveal>
+        </Wrap>
+      </section>
+
+      <section className="pb-20 md:pb-28">
+        <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <H2>Which one fits you.</H2>
+            <p className="mt-5 max-w-sm text-lg leading-relaxed text-ink-2">
+              Not sure? Call <a href={PHONE_HREF} className="underline underline-offset-4">{PHONE}</a> and tell me what you do. If you don&apos;t need the bigger one, I&apos;ll say so.
+            </p>
+          </Reveal>
+          <SpecList rows={fits} cols="md:grid-cols-[240px_1fr]" />
         </Wrap>
       </section>
 
